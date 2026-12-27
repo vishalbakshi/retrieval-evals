@@ -1,0 +1,207 @@
+{
+ "001": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "002": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "003": {
+  "label": "YES",
+  "sure": true,
+  "why": "States years 1999 and 2002"
+ },
+ "004": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "005": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "006": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "007": {
+  "label": "YES",
+  "sure": true,
+  "why": "States year range 1914-1935"
+ },
+ "008": {
+  "label": "NO",
+  "sure": true,
+  "why": "Says there is no precise date"
+ },
+ "009": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "010": {
+  "label": "NO",
+  "sure": true,
+  "why": "Number is part of a film title"
+ },
+ "011": {
+  "label": "NO",
+  "sure": true,
+  "why": "Annual event, no date given"
+ },
+ "012": {
+  "label": "NO",
+  "sure": false,
+  "why": "Month only, no day or year"
+ },
+ "013": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "014": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "015": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "016": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "017": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "018": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "019": {
+  "label": "YES",
+  "sure": true,
+  "why": "States years 2003-04"
+ },
+ "020": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "021": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "022": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "023": {
+  "label": "NO",
+  "sure": true,
+  "why": "Duration only, not a date"
+ },
+ "024": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "025": {
+  "label": "YES",
+  "sure": false,
+  "why": "Names year 2000, but only as an upper bound"
+ },
+ "026": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "027": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "028": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "029": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "030": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "031": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "032": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "033": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "034": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "035": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "036": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "037": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "038": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "039": {
+  "label": "NO",
+  "sure": false,
+  "why": "Month only, no day or year"
+ },
+ "040": {
+  "label": "YES",
+  "sure": true,
+  "why": "States a specific year or full date"
+ },
+ "041": {
+  "label": "NO",
+  "sure": false,
+  "why": "Month only, no day or year"
+ }
+}

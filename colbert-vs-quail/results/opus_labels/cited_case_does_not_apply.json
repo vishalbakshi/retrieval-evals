@@ -1,0 +1,3002 @@
+{
+ "001": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Cites Nocon and abuse of discretion standard as governing."
+ },
+ "002": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies the Dunn curtilage factors to the courtyard."
+ },
+ "003": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes Celotex as the summary judgment standard."
+ },
+ "004": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the well established summary judgment standard with supporting cites."
+ },
+ "005": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the reasonableness standard for reviewing sentences."
+ },
+ "006": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Only begins a general rule on clearly established law."
+ },
+ "007": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes the probable cause standard approvingly."
+ },
+ "008": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Cites Marks for the narrowest grounds rule."
+ },
+ "009": {
+  "label": "NO",
+  "score": 0.15,
+  "sure": true,
+  "why": "Says prior tort litigation positions still inform judicial estoppel here."
+ },
+ "010": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Cites other courts as reaching similar conclusions."
+ },
+ "011": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the standard of review for Commerce determinations."
+ },
+ "012": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Case background followed by the Rule 56 standard."
+ },
+ "013": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States pleading standards with supporting cites."
+ },
+ "014": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Procedural history and the AEDPA review standard."
+ },
+ "015": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the limited agency review standard."
+ },
+ "016": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Dissent disagrees with majority but invokes AEDPA standard as controlling."
+ },
+ "017": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Only defines what a new rule is."
+ },
+ "018": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites Celotex burden shifting for summary judgment."
+ },
+ "019": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the nonmoving party's summary judgment burden."
+ },
+ "020": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States how facts are viewed under the standard."
+ },
+ "021": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Applies McDonnell Douglas; employees, not cases, are found dissimilar."
+ },
+ "022": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the searching and careful agency review standard."
+ },
+ "023": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites Iqbal and Browning for the pleading standard."
+ },
+ "024": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the Anderson summary judgment standard."
+ },
+ "025": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Short statement of the pleading standard."
+ },
+ "026": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Only a see also cite to Bell Atlantic."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Recites the pleading standard on legal conclusions."
+ },
+ "028": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Notes Conley abrogated but applies Twombly as the standard."
+ },
+ "029": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Facts and the summary judgment standard only."
+ },
+ "030": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Facts and the motion to dismiss standard only."
+ },
+ "031": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the certificate of appealability requirement."
+ },
+ "032": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Describes the Supreme Court's Brown holding without distinguishing it."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Describes the EEOC factors that Sutton cited."
+ },
+ "034": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Fragment stating what a petitioner must show."
+ },
+ "035": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Follows Structural Panels and states the due process test."
+ },
+ "036": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the disability definition."
+ },
+ "037": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the pleading plausibility standard."
+ },
+ "038": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Facts and the frivolousness dismissal standard."
+ },
+ "039": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Disability rules and the substantial evidence standard."
+ },
+ "040": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Facts followed by the summary judgment standard."
+ },
+ "041": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the prima facie discrimination rule from cited cases."
+ },
+ "042": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the deliberate indifference test with supporting cites."
+ },
+ "043": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the Iqbal plausibility standard."
+ },
+ "044": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Finds the indictments meet the required standard."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Hearing findings and the IDEA review standard."
+ },
+ "046": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Finds defenses not unique, but never expressly distinguishes Steamfitters."
+ },
+ "047": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies the actual malice standard to the evidence."
+ },
+ "048": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Only cites Celotex for its holding."
+ },
+ "049": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Citations to Williams and Lockyer as support."
+ },
+ "050": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the mootness rule citing Lewis."
+ },
+ "051": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Quotes Williams as the governing reading of the statute."
+ },
+ "052": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the Gwaltney mootness burden as controlling."
+ },
+ "053": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Explains weight given to state appellate decisions generally."
+ },
+ "054": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the purpose of typicality and commonality."
+ },
+ "055": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Asylum facts and the BIA review standard."
+ },
+ "056": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "States the American Rule and an exception to it."
+ },
+ "057": {
+  "label": "YES",
+  "score": 0.58,
+  "sure": false,
+  "why": "Notes Manderschied assumed regulations in force, which were abolished here."
+ },
+ "058": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Footnotes citing Russello for statutory interpretation."
+ },
+ "059": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Motion to dismiss standard and Section 10(b) text."
+ },
+ "060": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the agency review standard."
+ },
+ "061": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies the Farmer Eighth Amendment standard to the facts."
+ },
+ "062": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Reports what Ernst & Ernst declared about 10(b)."
+ },
+ "063": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Reviews Board decisions and states the APA standard."
+ },
+ "064": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites Ernst and states the scienter pleading rule."
+ },
+ "065": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the bankruptcy discharge recordkeeping rule."
+ },
+ "066": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies incredibility and plain error standards."
+ },
+ "067": {
+  "label": "NO",
+  "score": 0.4,
+  "sure": false,
+  "why": "Describes Upjohn's facts pointedly but never says it is inapplicable."
+ },
+ "068": {
+  "label": "YES",
+  "score": 0.77,
+  "sure": false,
+  "why": "Says \"Unlike in Mid-West Paper\" there was no market here."
+ },
+ "069": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Describes the complaint and the pleading standard."
+ },
+ "070": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies the Godinez competence standard to Rosa."
+ },
+ "071": {
+  "label": "NO",
+  "score": 0.33,
+  "sure": false,
+  "why": "Conley language disavowed, but by the Supreme Court, not distinguished."
+ },
+ "072": {
+  "label": "NO",
+  "score": 0.14,
+  "sure": true,
+  "why": "Applies McDonough as the controlling juror test."
+ },
+ "073": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Applies Zafiro and finds its severance test unmet."
+ },
+ "074": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites Reeves and Hicks as supporting authority."
+ },
+ "075": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": true,
+  "why": "Says Davis governs and requires reconsidering earlier unnamed holdings."
+ },
+ "076": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Cites cases supporting treatment of inadmissible evidence."
+ },
+ "077": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Cites cases for deference to agency interpretations."
+ },
+ "078": {
+  "label": "NO",
+  "score": 0.16,
+  "sure": true,
+  "why": "Finds preclusion exceptions unmet while applying the cited tests."
+ },
+ "079": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Insists the cited authorities are persuasive on a nearly identical issue."
+ },
+ "080": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Citation fragment with no argument."
+ },
+ "081": {
+  "label": "NO",
+  "score": 0.11,
+  "sure": true,
+  "why": "Rejects California's limitations argument, not a cited case."
+ },
+ "082": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Cites cases supporting a specific definition of the right."
+ },
+ "083": {
+  "label": "NO",
+  "score": 0.3,
+  "sure": false,
+  "why": "Defendants urge applying Howey; no rejection appears in the excerpt."
+ },
+ "084": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies Hill and finds counsel deficient."
+ },
+ "085": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Finds no cause and prejudice, citing a due process rule."
+ },
+ "086": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Anders review applying Rule 11 and Gall standards."
+ },
+ "087": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the Anderson summary judgment burden."
+ },
+ "088": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States when the close nexus test is met."
+ },
+ "089": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Surveys circuit approaches and states the plain error test."
+ },
+ "090": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "States the general preemption rules from Michigan Canners."
+ },
+ "091": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the subjective component of asylum fear."
+ },
+ "092": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Background and the summary judgment standard only."
+ },
+ "093": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the reasonable suspicion standard with support."
+ },
+ "094": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Only introduces a DOJ argument about released information."
+ },
+ "095": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States public forum speech rules with supporting cites."
+ },
+ "096": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the standard for upholding a jury verdict."
+ },
+ "097": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States what the second prong requires."
+ },
+ "098": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the Supreme Court's dismissal standard."
+ },
+ "099": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States how a constitutional amendment has been construed."
+ },
+ "100": {
+  "label": "NO",
+  "score": 0.12,
+  "sure": true,
+  "why": "Rejects estoppel under the cited rule, then quotes ERISA."
+ },
+ "101": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Contrasts statutory definitions, not a cited case's reasoning."
+ },
+ "102": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Cites cases denying general jurisdiction as support for same result."
+ },
+ "103": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Only quotes the statutory definition of violent felony."
+ },
+ "104": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the discrimination inquiry by quoting precedent approvingly."
+ },
+ "105": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Rejects plaintiff's FOIA contention, not a cited case."
+ },
+ "106": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Adopts Culver's reasoning and cites Crown, Cork for limitations law."
+ },
+ "107": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the substantial evidence standard."
+ },
+ "108": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Explains the Basic fraud-on-the-market theory without rejecting it."
+ },
+ "109": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites procedural history and the Rule 41(b) standard."
+ },
+ "110": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the time, place, manner test as governing law."
+ },
+ "111": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites case history and summary judgment standard."
+ },
+ "112": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Cites cases supporting the scope of grand jury secrecy."
+ },
+ "113": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Questions following Jackson, but relies on the cited Flores-Ortega."
+ },
+ "114": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the constitutional rule for short suspensions."
+ },
+ "115": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the non-moving party's burden only."
+ },
+ "116": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites jurisdictional proof and summary judgment standards."
+ },
+ "117": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Describes Elrod and Perry reasoning without distinguishing them."
+ },
+ "118": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the general discovery relevance rule."
+ },
+ "119": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites procedural history and summary judgment standard."
+ },
+ "120": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Finds a statutory exception inapplicable, not a cited case."
+ },
+ "121": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Follows Arambula-Ruiz in upholding admission of prior conviction."
+ },
+ "122": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites transfer motion background and the governing statute."
+ },
+ "123": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only introduces the summary judgment standard."
+ },
+ "124": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Discusses state law claims and defines core proceedings."
+ },
+ "125": {
+  "label": "NO",
+  "score": 0.13,
+  "sure": true,
+  "why": "Applies the normal construction rule, noting Dewsnup only as exception."
+ },
+ "126": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Bare supporting citations on federal habeas review."
+ },
+ "127": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites summary judgment standards for FOIA cases."
+ },
+ "128": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Defines viewpoint discrimination using quoted precedent."
+ },
+ "129": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only a fragment of the Rule 56 burden."
+ },
+ "130": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Relies on Goepel and explains complete preemption exception."
+ },
+ "131": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the contract ambiguity rule."
+ },
+ "132": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites materiality and summary judgment standards."
+ },
+ "133": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites disability findings and substantial evidence standard."
+ },
+ "134": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only quotes unfair labor practice statute."
+ },
+ "135": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Rejects defendant's evidence claims and states review standard."
+ },
+ "136": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Describes Rosson's holding without distinguishing it."
+ },
+ "137": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites Anders to explain the required procedure."
+ },
+ "138": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Uses K Mart to support its plain language reading."
+ },
+ "139": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the non-moving party's summary judgment burden."
+ },
+ "140": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Summarizes a party's contention and summary judgment standard."
+ },
+ "141": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the Rule 12(b)(6) standard."
+ },
+ "142": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Applies the cited excessive force test to the facts."
+ },
+ "143": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the Rule 9(b) pleading requirement."
+ },
+ "144": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Cites Schriro in support of the AEDPA limits."
+ },
+ "145": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Borrows the Sullivan malice definition as guidance."
+ },
+ "146": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the basic due process requirement."
+ },
+ "147": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Applies due process test and rejects petitioner's remand argument."
+ },
+ "148": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the certificate of appealability standard."
+ },
+ "149": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites facts and general standing requirements."
+ },
+ "150": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Fragment applies a quoted phrase to defendants' trade show attendance."
+ },
+ "151": {
+  "label": "NO",
+  "score": 0.12,
+  "sure": true,
+  "why": "Rejects plaintiff's attempt to escape the AGC holding."
+ },
+ "152": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Recites dismissal and standing standards."
+ },
+ "153": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Explains the interpretive role of the Explanatory Notes."
+ },
+ "154": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states the petitioner's burden."
+ },
+ "155": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Rejects plaintiff's record argument, not a cited case."
+ },
+ "156": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Uses Jones as support and states conditions of confinement test."
+ },
+ "157": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Applies the cited fact versus law distinction."
+ },
+ "158": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Follows cited cases on the merged jurisdiction inquiry."
+ },
+ "159": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites background and summary judgment standard."
+ },
+ "160": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the root requirement of due process."
+ },
+ "161": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Recites filing details and introduces a statutory provision."
+ },
+ "162": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states the challenging party's burden."
+ },
+ "163": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Summarizes double jeopardy ruling and indictment history."
+ },
+ "164": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States review standard and introduces the Lemon test."
+ },
+ "165": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites discovery disputes and Rule 26(c) standard."
+ },
+ "166": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lists the miscarriage of justice factors."
+ },
+ "167": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Describes Heller's holding without saying it is inapplicable."
+ },
+ "168": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the moving party's summary judgment burden."
+ },
+ "169": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Cites Catawba to support reading the complaint liberally."
+ },
+ "170": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Finds preclusion unmet but does not distinguish the cited case."
+ },
+ "171": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Describes Lever Brothers approvingly on arbitration injunctions."
+ },
+ "172": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites Celotex summary judgment burdens."
+ },
+ "173": {
+  "label": "NO",
+  "score": 0.36,
+  "sure": false,
+  "why": "Finds special needs exception unmet, without clearly distinguishing a case."
+ },
+ "174": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites bankruptcy history and review standard."
+ },
+ "175": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies cited standing rules to find no standing."
+ },
+ "176": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states the Rule 56 mandate."
+ },
+ "177": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Dismisses a claim and recites summary judgment standard."
+ },
+ "178": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the complaint pleading standard."
+ },
+ "179": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the Rule 12(b)(6) standard."
+ },
+ "180": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Follows cited cases on authentication and quotes Confrontation Clause."
+ },
+ "181": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the non-moving party's burden."
+ },
+ "182": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Explains statutory limits on jurisdiction, not a distinguished case."
+ },
+ "183": {
+  "label": "YES",
+  "score": 0.86,
+  "sure": false,
+  "why": "Court expressly rejects Blacksmith's reliance upon McClellan."
+ },
+ "184": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Lists the Rosciszewski attorney fee factors as guidance."
+ },
+ "185": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Cites Whren in support of upholding the stop."
+ },
+ "186": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites testimony and substantial evidence standard."
+ },
+ "187": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cites cases for the deferential review standard."
+ },
+ "188": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Bare supporting citations without any distinction."
+ },
+ "189": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the Twombly pleading standard."
+ },
+ "190": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Lists mortgage differences and the class predominance question."
+ },
+ "191": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Adopts Street's summary judgment principles."
+ },
+ "192": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Recites parties' jurisdiction arguments and minimum contacts test."
+ },
+ "193": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the due process minimum contacts test."
+ },
+ "194": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Agrees state decision was reasonable; no case is distinguished."
+ },
+ "195": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Upholds state court's Strickland application, followed by footnotes."
+ },
+ "196": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Recites Harrington and Strickland as governing law."
+ },
+ "197": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only introduces the summary judgment standard."
+ },
+ "198": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the certificate of appealability standard."
+ },
+ "199": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites facts, claims and summary judgment standard."
+ },
+ "200": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Describes the deliberative process privilege."
+ },
+ "201": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "States a limit on separate claims; no case is distinguished."
+ },
+ "202": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies the certificate of appealability standard to the motion."
+ },
+ "203": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites and applies the qualified immunity standard."
+ },
+ "204": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Fragment only describes Griffin's burden at the final stage."
+ },
+ "205": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Cites a Supreme Court observation on welfare benefits approvingly."
+ },
+ "206": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes statutory remedies; only statutory exceptions are called not relevant."
+ },
+ "207": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the summary judgment burden with supporting citations."
+ },
+ "208": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the summary judgment burden as governing."
+ },
+ "209": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Gives background and ERISA preemption text; no case is distinguished."
+ },
+ "210": {
+  "label": "NO",
+  "score": 0.33,
+  "sure": false,
+  "why": "Forgay-Conrad doctrine found inapplicable, but only in a side footnote."
+ },
+ "211": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Adopts the Pacor test as the Fifth Circuit's own test."
+ },
+ "212": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives case history and the motion to dismiss standard."
+ },
+ "213": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "String citation of supporting speech cases."
+ },
+ "214": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Defines genuine issue under Rule 56."
+ },
+ "215": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Describes when extraordinary writs are available, citing cases as support."
+ },
+ "216": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the minimum contacts standard; only defendant contests jurisdiction."
+ },
+ "217": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces the Clayton Act Section 7 standard."
+ },
+ "218": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": true,
+  "why": "Notes Ex parte Young's limits but applies it to allow relief."
+ },
+ "219": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies the deference standard for counsel's investigation."
+ },
+ "220": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces a ground for setting aside a procurement decision."
+ },
+ "221": {
+  "label": "YES",
+  "score": 0.9,
+  "sure": false,
+  "why": "Says \"Unlike in Tumey v. Ohio,\" though the final citation differs."
+ },
+ "222": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the certificate of appealability standard."
+ },
+ "223": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives procedural history and the summary judgment standard."
+ },
+ "224": {
+  "label": "YES",
+  "score": 0.6,
+  "sure": false,
+  "why": "Describes Cheek as defendant's cite, apparently to distinguish it; text cuts off."
+ },
+ "225": {
+  "label": "NO",
+  "score": 0.13,
+  "sure": true,
+  "why": "Rejects Ohio's mootness argument; cited cases support the court."
+ },
+ "226": {
+  "label": "NO",
+  "score": 0.14,
+  "sure": true,
+  "why": "Concurs with Moore, then turns to the reliability test."
+ },
+ "227": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Approves the unanimity instruction and starts a supporting quote."
+ },
+ "228": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives background and the motion to dismiss standard."
+ },
+ "229": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes a claim construction rule approvingly."
+ },
+ "230": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Discounts claimed merger benefits, then quotes a rule as controlling."
+ },
+ "231": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Footnotes give facts and quote a statute."
+ },
+ "232": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Uses the Petition Clause baseless litigation rule as supporting analogy."
+ },
+ "233": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces the summary judgment standard."
+ },
+ "234": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Defines a claim under the Bankruptcy Code."
+ },
+ "235": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes FOIA exemptions being applied."
+ },
+ "236": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the statutory definition of refugee."
+ },
+ "237": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Says Perkins is plainly significant and applies it to Lockhart."
+ },
+ "238": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives lease facts and the summary judgment standard."
+ },
+ "239": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Sets out party arguments, then the summary judgment standard."
+ },
+ "240": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Applies the harmless error standard and its factors."
+ },
+ "241": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the certificate of appealability standard."
+ },
+ "242": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives procedural background and starts a jurisdiction quote."
+ },
+ "243": {
+  "label": "NO",
+  "score": 0.18,
+  "sure": true,
+  "why": "Says the proceeding fails a quoted standard; no case is distinguished."
+ },
+ "244": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies the quoted arbitration policy to deny the injunction."
+ },
+ "245": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Follows the cited Rule 60(b) cases against the defendants."
+ },
+ "246": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites cases on actual authority as support."
+ },
+ "247": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites Section 1983 and qualified immunity standards."
+ },
+ "248": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Explains the text and history of Section 1981."
+ },
+ "249": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the personal jurisdiction standard."
+ },
+ "250": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites summary judgment and APA review standards."
+ },
+ "251": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the plausibility pleading standard."
+ },
+ "252": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Says the egregious conduct standard governs \"as here.\""
+ },
+ "253": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Cites Rothman as similar and lists other supporting cases."
+ },
+ "254": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces the moving party's burden."
+ },
+ "255": {
+  "label": "NO",
+  "score": 0.15,
+  "sure": true,
+  "why": "Applies the mootness rule; the \"There was not\" is unclear."
+ },
+ "256": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Introduces Artuz on \"properly filed\" without distinguishing it."
+ },
+ "257": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States Rule 23 class certification requirements."
+ },
+ "258": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States when a sentence is outside the permissible range."
+ },
+ "259": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Interprets the statutory definition of insolvent, not a case."
+ },
+ "260": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives facts and summary judgment principles."
+ },
+ "261": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the AEDPA standard."
+ },
+ "262": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the due process minimum contacts standard."
+ },
+ "263": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Explains the McDonnell Douglas burden framework."
+ },
+ "264": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the ineffective assistance test."
+ },
+ "265": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives contract facts and the pleading standard."
+ },
+ "266": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the due process property interest test."
+ },
+ "267": {
+  "label": "NO",
+  "score": 0.32,
+  "sure": false,
+  "why": "Statistica called superseded, but the quoted AFGE case is adopted."
+ },
+ "268": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Applies Flores-Ortega and the certificate standard."
+ },
+ "269": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Finds warranty allegations insufficient under the quoted pleading standard."
+ },
+ "270": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the choice of law result and summary judgment standard."
+ },
+ "271": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Summarizes the district court's rulings; notes one case was reversed."
+ },
+ "272": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the municipal liability rule approvingly."
+ },
+ "273": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Explains why plain error review applies."
+ },
+ "274": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives procedural history and the AEDPA standard."
+ },
+ "275": {
+  "label": "NO",
+  "score": 0.21,
+  "sure": false,
+  "why": "\"These claims do not\" meet a quoted test; too short to tell."
+ },
+ "276": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the hostile work environment test."
+ },
+ "277": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the preemption rule."
+ },
+ "278": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Follows Polk County and Monell to reject Miranda's claims."
+ },
+ "279": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies the limit on records for prior convictions."
+ },
+ "280": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Lists the Baker v. Carr political question factors."
+ },
+ "281": {
+  "label": "NO",
+  "score": 0.24,
+  "sure": false,
+  "why": "Finds tolling grounds absent, but applies the cited rule."
+ },
+ "282": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Explains the plausibility standard."
+ },
+ "283": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Rejects defendants' factual argument, not a cited case."
+ },
+ "284": {
+  "label": "NO",
+  "score": 0.29,
+  "sure": false,
+  "why": "Questions one proposition from Brown but accepts the related logic."
+ },
+ "285": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the obviousness test with supporting cases."
+ },
+ "286": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Describes the complaint and the Rule 10b-5 requirement."
+ },
+ "287": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Finds waiver and cites the Supreme Court as support."
+ },
+ "288": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces the hostile work environment elements."
+ },
+ "289": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies Lujan's burden to the Bredas."
+ },
+ "290": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Introduces a rule for broad arbitration clauses."
+ },
+ "291": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Rejects defendant's mootness argument using the cited rule."
+ },
+ "292": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies antitrust conspiracy law and introduces the per se rule."
+ },
+ "293": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Says the Chevron test is applicable."
+ },
+ "294": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the substantial connection rule for jurisdiction."
+ },
+ "295": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes the FAA and its policy."
+ },
+ "296": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives background and the plausibility standard."
+ },
+ "297": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Follows the Seventh Circuit's Daubert instruction."
+ },
+ "298": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the two ways to plead scienter."
+ },
+ "299": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Gives background and the general appellate jurisdiction rule."
+ },
+ "300": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies Basic's materiality test and introduces scienter."
+ },
+ "301": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Recites review standard and Commerce Clause background; nothing distinguished."
+ },
+ "302": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the first prong of the Abbott Laboratories test."
+ },
+ "303": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the Supreme Court's standard for instructional error claims."
+ },
+ "304": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies the Rakas expectation of privacy requirement to Hernandez."
+ },
+ "305": {
+  "label": "NO",
+  "score": 0.11,
+  "sure": true,
+  "why": "Discusses state procedural rules and comity; no case is distinguished."
+ },
+ "306": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Says the collateral order doctrine applies by analogy here."
+ },
+ "307": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Applies takings law against Forest; does not distinguish a case."
+ },
+ "308": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Case history followed by the summary judgment standard."
+ },
+ "309": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Employment facts followed by the summary judgment standard."
+ },
+ "310": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Procedural history and the certificate of appealability standard."
+ },
+ "311": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Defines unreasonable application of federal law; no distinction drawn."
+ },
+ "312": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Relies on Stanford to find the warrant sufficiently particular."
+ },
+ "313": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Summarizes party allegations and the summary judgment standard."
+ },
+ "314": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Only introduces a threshold question."
+ },
+ "315": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the objective reasonableness inquiry."
+ },
+ "316": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the two-part Strickland test."
+ },
+ "317": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the Storer language is directly applicable."
+ },
+ "318": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Relies on a very similar earlier case to support disclosure."
+ },
+ "319": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Describes FCC decision and the deferential review standard."
+ },
+ "320": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Says the clearly erroneous standard fits this case well."
+ },
+ "321": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Routine certificate of appealability standard."
+ },
+ "322": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Reframes the issue but applies the cited warrant cases."
+ },
+ "323": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Concludes the mootness exception should be applied here."
+ },
+ "324": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Only asks whether Powell precludes subrogation; does not argue it."
+ },
+ "325": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the arbitrary and capricious review standard."
+ },
+ "326": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Patent dispute background and the summary judgment standard."
+ },
+ "327": {
+  "label": "NO",
+  "score": 0.11,
+  "sure": true,
+  "why": "Finds conduct not flagrant under the test; no case distinguished."
+ },
+ "328": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the parents' burden for private placement."
+ },
+ "329": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "FOIA case background followed by the legal standard heading."
+ },
+ "330": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Calls Abbott Laboratories the leading discussion of ripeness."
+ },
+ "331": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the Rule 54(b) standard."
+ },
+ "332": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Remand language and footnotes on sentencing guidelines."
+ },
+ "333": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Begins stating the rule on claims against individual officials."
+ },
+ "334": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Employment facts and the summary judgment standard."
+ },
+ "335": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the court's summary judgment task."
+ },
+ "336": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Quotes when a conflict of interest matters more."
+ },
+ "337": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites Celotex and Anderson summary judgment rules."
+ },
+ "338": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Supervised release history and the Anders brief standard."
+ },
+ "339": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Relies on cited cases to find numerosity satisfied."
+ },
+ "340": {
+  "label": "NO",
+  "score": 0.44,
+  "sure": false,
+  "why": "Says an official could have distinguished Bay Area Peace Navy."
+ },
+ "341": {
+  "label": "YES",
+  "score": 0.57,
+  "sure": false,
+  "why": "Says factual differences from Araiza may lead to different outcomes."
+ },
+ "342": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Follows Second Circuit precedent on motive allegations."
+ },
+ "343": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States Article III standing rules from Baker v. Carr."
+ },
+ "344": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lists complaint counts and the summary judgment standard."
+ },
+ "345": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Footnotes citing Friends of the Earth without distinguishing it."
+ },
+ "346": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Contract dispute facts and the transfer statute."
+ },
+ "347": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Routine certificate of appealability standard."
+ },
+ "348": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States asylum credibility review standards."
+ },
+ "349": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the Endangered Species Act duty of agencies."
+ },
+ "350": {
+  "label": "YES",
+  "score": 0.66,
+  "sure": false,
+  "why": "Limits Department of Commerce to apportionment and rejects the unreviewability argument."
+ },
+ "351": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recites the summary judgment standard."
+ },
+ "352": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Follows Mendoza and states substantial evidence review."
+ },
+ "353": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Competency history and the Brady rule."
+ },
+ "354": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States substantial evidence review of credibility findings."
+ },
+ "355": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Applies the qualified immunity standard to Deputy Gainer."
+ },
+ "356": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Summarizes Lin's arguments and the review standard."
+ },
+ "357": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Explains Hope's fair notice rule without distinguishing it."
+ },
+ "358": {
+  "label": "YES",
+  "score": 0.9,
+  "sure": false,
+  "why": "Expressly concludes that Stern is inapplicable to Fire Eagle's claim."
+ },
+ "359": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the elements of Section 20(a) liability."
+ },
+ "360": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the plain error test."
+ },
+ "361": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States de novo review and the standing requirement."
+ },
+ "362": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Relationship facts and the summary judgment standard."
+ },
+ "363": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Routine certificate of appealability standard."
+ },
+ "364": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Invokes Mullane's due process requirement in answering Hanson's criticism."
+ },
+ "365": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": false,
+  "why": "Distinguishes Carter and McManus on their facts and statutes."
+ },
+ "366": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Relies on Landgraf and Sipes to reject retroactivity."
+ },
+ "367": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Pay dispute facts and the summary judgment standard."
+ },
+ "368": {
+  "label": "NO",
+  "score": 0.13,
+  "sure": true,
+  "why": "Likens the case to Kolender; only defendant opposes facial challenge."
+ },
+ "369": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Recites the appellant's conspiracy allegations only."
+ },
+ "370": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States general preemption rules."
+ },
+ "371": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Introduces appellate jurisdiction; no case distinguished."
+ },
+ "372": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Bare see also citation with no argument."
+ },
+ "373": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Bare citation to Smith v. Phillips with no argument."
+ },
+ "374": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the threshold conditions for section 2 liability."
+ },
+ "375": {
+  "label": "NO",
+  "score": 0.29,
+  "sure": false,
+  "why": "UST characterizes the cases below, but the text cuts off."
+ },
+ "376": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States pleading standards and the public concern test."
+ },
+ "377": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Introduces Eleventh Amendment issues and quotes its text."
+ },
+ "378": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "States the demanding hostile work environment standard."
+ },
+ "379": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Explains Simmons, on which Moore relies, without yet distinguishing it."
+ },
+ "380": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes Anderson on deference to credibility findings."
+ },
+ "381": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Says established Supreme Court principles govern the issue."
+ },
+ "382": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the facial plausibility pleading standard."
+ },
+ "383": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Awards copyright damages and states the fee factors."
+ },
+ "384": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Bankruptcy appeal background and the summary judgment standard."
+ },
+ "385": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Applies the Daubert analysis to the experts' testimony."
+ },
+ "386": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States when an action is dismissed as frivolous."
+ },
+ "387": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Routine certificate of appealability standard."
+ },
+ "388": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the McDonnell Douglas burden shifting steps."
+ },
+ "389": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the PSLRA pleading requirements."
+ },
+ "390": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the collateral order doctrine from Cohen."
+ },
+ "391": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Affirms denial of amendment and introduces judicial estoppel."
+ },
+ "392": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Insurance suit background and the motion to dismiss standard."
+ },
+ "393": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Routine certificate of appealability standard."
+ },
+ "394": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Says Love Church's claim is similar to Warth and fails."
+ },
+ "395": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Explains limited jurisdiction over qualified immunity appeals."
+ },
+ "396": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Relies on cited cases to exercise personal jurisdiction."
+ },
+ "397": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the hard look and APA review standards."
+ },
+ "398": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Rejects takings claims and introduces the due process claims."
+ },
+ "399": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Recites securities fraud allegations only."
+ },
+ "400": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Defines substantial evidence."
+ },
+ "401": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites cases for choice of law and standard of review."
+ },
+ "402": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Standard summary judgment rule, citing Anderson approvingly."
+ },
+ "403": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Fragment only introduces a Second Circuit fraud-intent rule."
+ },
+ "404": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Applies fraud precedents broadly; only voices concern about overreach."
+ },
+ "405": {
+  "label": "NO",
+  "score": 0.24,
+  "sure": false,
+  "why": "Party argues DelCostello exception should apply; court's answer not shown."
+ },
+ "406": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies the cited exception and judicial immunity rule."
+ },
+ "407": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Background and start of jury trial legal standard."
+ },
+ "408": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate summary judgment burden."
+ },
+ "409": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cites Chalik in support of false oath finding."
+ },
+ "410": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Facts followed by the summary judgment standard."
+ },
+ "411": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Only background on a transfer motion."
+ },
+ "412": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the fraud pleading standard."
+ },
+ "413": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate summary judgment standard."
+ },
+ "414": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Parties' arguments, then the motion to dismiss standard."
+ },
+ "415": {
+  "label": "NO",
+  "score": 0.22,
+  "sure": false,
+  "why": "Gillette invokes Gillespie doctrine; only its limited scope is noted."
+ },
+ "416": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces a nondischargeability dispute only."
+ },
+ "417": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Dismisses pattern claim, then states summary judgment standard."
+ },
+ "418": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "String of supporting citations on preliminary injunctions."
+ },
+ "419": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Fragment states a test to be asked."
+ },
+ "420": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Procedural history and general infringement rule."
+ },
+ "421": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Compares Wright as support for the stop."
+ },
+ "422": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "States the coercion test to be applied."
+ },
+ "423": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Baltimore Gas is used to support rejecting the NRC argument."
+ },
+ "424": {
+  "label": "YES",
+  "score": 0.71,
+  "sure": false,
+  "why": "'The instant case, however' contrasts with Agent Orange class action."
+ },
+ "425": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Statute found inapplicable; Celotex cited in support."
+ },
+ "426": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Facts, arguments and the summary judgment standard."
+ },
+ "427": {
+  "label": "YES",
+  "score": 0.69,
+  "sure": false,
+  "why": "Says estoppel fails here, unlike conduct in First Circuit's case."
+ },
+ "428": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Finds jurisdiction, then states transfer standard."
+ },
+ "429": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Procedural history and jurisdiction motion standard."
+ },
+ "430": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States habeas review standard."
+ },
+ "431": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies the RICO standing requirement from cited cases."
+ },
+ "432": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Explains right to counsel, relying on Powell."
+ },
+ "433": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Begins quoting the debt collection statute."
+ },
+ "434": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": true,
+  "why": "Applies the conflict test and finds it unmet."
+ },
+ "435": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Case background and summary judgment standard."
+ },
+ "436": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States the prejudice requirement only."
+ },
+ "437": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Antitrust background and summary judgment standard."
+ },
+ "438": {
+  "label": "YES",
+  "score": 0.86,
+  "sure": true,
+  "why": "Says Hill is not in point and Potwora rule does not apply."
+ },
+ "439": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies Rule 56(e) burden to Hargens."
+ },
+ "440": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces a PSLRA pleading quotation."
+ },
+ "441": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Jury instruction and general qualified immunity rule."
+ },
+ "442": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies summary judgment burden against the plaintiff."
+ },
+ "443": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes the agreed lodestar method."
+ },
+ "444": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Parties' arguments and motion to dismiss standard."
+ },
+ "445": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "General claim construction rule on prosecution history."
+ },
+ "446": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Explains Whiting Pools and its limits without distinguishing it."
+ },
+ "447": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States preliminary injunction test."
+ },
+ "448": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Introduces Pearson's holding on qualified immunity order."
+ },
+ "449": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate certificate of appealability standard."
+ },
+ "450": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Summarizes summary judgment trilogy as governing."
+ },
+ "451": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Finds the FBI search met the standard."
+ },
+ "452": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate Rule 56(e) burden."
+ },
+ "453": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate Twombly pleading standard."
+ },
+ "454": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States when prison discipline implicates liberty."
+ },
+ "455": {
+  "label": "NO",
+  "score": 0.44,
+  "sure": false,
+  "why": "'Not such a case' to Mendez, but then follows fee precedent."
+ },
+ "456": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate plausibility standard."
+ },
+ "457": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies Gall sentencing review."
+ },
+ "458": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States Strickland prejudice prong."
+ },
+ "459": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Applies Liteky and finds no judicial bias."
+ },
+ "460": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Applies ripeness cases; Sanders supports lack of jurisdiction."
+ },
+ "461": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "States arbitration policy and its consent limit generally."
+ },
+ "462": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Says Bone cannot show instruction error; no case distinguished."
+ },
+ "463": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate dismissal standard."
+ },
+ "464": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate plausibility standard."
+ },
+ "465": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Criticizes shotgun pleading, then states summary judgment standard."
+ },
+ "466": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Defines substantial evidence."
+ },
+ "467": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": true,
+  "why": "Describes Teague's narrow exception without saying it is inapplicable."
+ },
+ "468": {
+  "label": "NO",
+  "score": 0.4,
+  "sure": false,
+  "why": "Rejects defendants' reading of earlier decision; other cases support."
+ },
+ "469": {
+  "label": "NO",
+  "score": 0.19,
+  "sure": false,
+  "why": "Declines law of the case doctrine, following cited Hill."
+ },
+ "470": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Explains agency duties and introduces Exemption 4."
+ },
+ "471": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States jurisdiction motion standard."
+ },
+ "472": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States plausibility standard."
+ },
+ "473": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Rejects cumulative error, states certificate standard."
+ },
+ "474": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes the Fifth Amendment."
+ },
+ "475": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes municipal liability rule as governing."
+ },
+ "476": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Contrasts Lake's facts with 'in the present case' closing instructions."
+ },
+ "477": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States APA review standard."
+ },
+ "478": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Quotes the Supremacy Clause."
+ },
+ "479": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Applies standard sentencing review."
+ },
+ "480": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Rejects defendants' evidence argument, not a cited case."
+ },
+ "481": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate summary judgment role."
+ },
+ "482": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Introduces ADA claim and statute."
+ },
+ "483": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Boilerplate certificate of appealability standard."
+ },
+ "484": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "States mandamus requirements."
+ },
+ "485": {
+  "label": "YES",
+  "score": 0.6,
+  "sure": false,
+  "why": "Expressly rejects WYDA's conclusion because contract meaning is undisputed here."
+ },
+ "486": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Applies plain error review."
+ },
+ "487": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Applies Mullane and finds the notice inadequate."
+ },
+ "488": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Explains unreasonable application standard generally."
+ },
+ "489": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Quotes Title VII."
+ },
+ "490": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "States the limit on liberal pro se reading."
+ },
+ "491": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cites arbitration cases approvingly."
+ },
+ "492": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Finds Lujan's requirements met."
+ },
+ "493": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "States investigation duty with a cut-off qualification."
+ },
+ "494": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies Miranda custody law to the minor."
+ },
+ "495": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Dispute is over a statute applying, not a case."
+ },
+ "496": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States ready-for-patenting test."
+ },
+ "497": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Applies Strickland and finds the test unmet."
+ },
+ "498": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States Strickland test."
+ },
+ "499": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Describes lenient Section 16 standing with supporting cases."
+ },
+ "500": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Rejects defenses and finds typicality, citing cases in support."
+ }
+}

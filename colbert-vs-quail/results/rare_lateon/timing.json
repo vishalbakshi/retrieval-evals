@@ -1,0 +1,131 @@
+{
+ "gpu": "Tesla T4",
+ "load_s": 35.411335322,
+ "model": "lightonai/LateOn",
+ "query_length": 32,
+ "document_length": 512,
+ "window": 500,
+ "stride": 400,
+ "versions": {
+  "pylate": "1.6.0",
+  "torch": "2.11.0",
+  "sentence-transformers": "5.3.0",
+  "transformers": "5.3.0"
+ },
+ "corpora": {
+  "support_messages": {
+   "documents": 3442,
+   "windows": 3554,
+   "docs_split": 112,
+   "doc_vectors": 413737,
+   "queries": 3,
+   "chunk_s": 0.4261725169999977,
+   "encode_docs_s": 46.832310740000004,
+   "query_vectors": [
+    8,
+    11
+   ],
+   "encode_queries_s": 0.0334461939999926,
+   "score_s": 0.14962427700000092
+  },
+  "citation_contexts": {
+   "documents": 500,
+   "windows": 505,
+   "docs_split": 5,
+   "doc_vectors": 84066,
+   "queries": 3,
+   "chunk_s": 0.10544764900001269,
+   "encode_docs_s": 11.707594338000007,
+   "query_vectors": [
+    9,
+    13,
+    15
+   ],
+   "encode_queries_s": 0.034746469000012326,
+   "score_s": 0.011403678000007744
+  },
+  "sales_calls": {
+   "documents": 985,
+   "windows": 2886,
+   "docs_split": 985,
+   "doc_vectors": 949494,
+   "queries": 6,
+   "chunk_s": 0.7306297119999954,
+   "encode_docs_s": 117.46159665,
+   "query_vectors": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "encode_queries_s": 0.033753197000010005,
+   "score_s": 0.0679570699999772
+  },
+  "claims": {
+   "documents": 500,
+   "windows": 500,
+   "docs_split": 0,
+   "doc_vectors": 6606,
+   "queries": 3,
+   "chunk_s": 0.07820896600000538,
+   "encode_docs_s": 1.0757934350000085,
+   "query_vectors": [
+    5,
+    10,
+    12
+   ],
+   "encode_queries_s": 0.03221784100000491,
+   "score_s": 0.010709964000000127
+  },
+  "reviews": {
+   "documents": 5000,
+   "windows": 5950,
+   "docs_split": 747,
+   "doc_vectors": 1494387,
+   "queries": 24,
+   "chunk_s": 1.0508757409999987,
+   "encode_docs_s": 187.27482887499997,
+   "query_vectors": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "encode_queries_s": 0.04391827099999546,
+   "score_s": 0.19103246700001364
+  },
+  "reports": {
+   "documents": 500,
+   "windows": 4868,
+   "docs_split": 498,
+   "doc_vectors": 2091066,
+   "queries": 150,
+   "chunk_s": 1.6955569739999987,
+   "encode_docs_s": 258.906180515,
+   "query_vectors": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    19,
+    20
+   ],
+   "encode_queries_s": 0.2641467650000777,
+   "score_s": 1.142000822
+  }
+ },
+ "function_s": 679.326534464
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ flow</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #141414); --ink: light-dark(#000, #eee); --gray: light-dark(#666, #a6a6a6); --rule: light-dark(#000, #777);
+    --sel: #ff33ff; --before: #c9f7ff; --after: #fff2a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; max-width: 1400px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 32px; align-content: start; }
+  .th { color: var(--gray); align-self: end; }
+  .rowhead { font-weight: 700; padding-top: 8px; grid-column: 1 / -1; }
+  .cell { position: relative; display: flex; flex-direction: column; gap: 6px; }
+  .cell.arrow::before { content: "→"; position: absolute; left: -23px; top: 6px; }
+  .last { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .line { grid-column: 1 / -1; border-top: 1px solid var(--gray); margin-top: 8px; }
+  button { font: inherit; color: inherit; background: none; cursor: pointer; }
+  .box { width: 100%; text-align: left; border: 1px solid var(--rule); padding: 6px 10px; }
+  .box:hover { outline: 1px solid var(--rule); }
+  .more:hover { text-decoration: underline; }
+  .box small { display: block; color: var(--gray); font-size: 12px; }
+  .note { color: var(--gray); font-size: 12px; }
+  .sel .note, .before .note, .after .note { color: #000; }
+  .more { border: 0; padding: 0 2px; font-size: 12px; }
+  .extras { font-size: 12px; color: var(--gray); }
+  .extras button { color: var(--ink); }
+  .sel { background: var(--sel); } .before { background: var(--before); } .after { background: var(--after); }
+  .sel, .before, .after, .sel small, .before small, .after small, .extras .sel, .extras .before, .extras .after { color: #000; }
+  #detail { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; border-left: 1px solid var(--rule); padding-left: 16px; overflow-wrap: anywhere; }
+  #detail h2 { font-size: 1em; margin: 16px 0 6px; }
+  #detail .tip { color: var(--gray); font-size: 12px; margin: 10px 0 0; }
+  #detail .ask { white-space: pre-wrap; margin: 0 0 8px; }
+  #detail .ask:last-child { margin: 0; }
+  #detail .ex { border: 1px solid var(--gray); padding: 6px 10px; margin: 0 0 8px; }
+  .yes { color: light-dark(#00692b, #7bd88f); } .no { color: light-dark(#b00020, #ff8a8a); }
+  #detail p { margin: 0 0 6px; }
+  #detail table { border-collapse: collapse; width: 100%; overflow-wrap: normal; }
+  #detail th { color: var(--gray); font-size: 12px; font-weight: 400; }
+  #detail th, #detail td { text-align: left; vertical-align: top; padding: 2px 10px 2px 0; }
+  #detail th:not(:first-child), #detail td:not(:first-child) { text-align: right; padding-right: 0; padding-left: 10px; white-space: nowrap; }
+  .key { color: #000; padding: 0 4px; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 900px) {
+    body { display: block; }
+    #detail { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--rule); padding: 12px 0 0; margin-top: 16px; }
+    .grid, .last { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+    .th { display: none; }
+    .cell.arrow { margin-top: 12px; }
+    .cell.arrow::before { content: "↓"; left: 10px; top: -20px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<div id="detail" aria-live="polite"></div>
+<script src="examples.js"></script>
+<script>
+const DATA = __DATA__;
+const F = DATA.flow, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const script = s => DATA.symbols[`${s}:${s}`];
+const boxes = [];
+let picked = null;
+
+// colbert_modal.py runs once per question set, so each of its boxes keeps only that set's files.
+function add(parent, b, cls) {
+  const s = script(b.script), mine = f => !b.set || f.includes("rare") === (b.set === "rare");
+  const el = document.createElement("button");
+  el.className = cls;
+  el.innerHTML = b.text ? `${esc(b.text).replace(/\(.*\)$/, "<span class=\"note\">$&</span>")}<small>${esc(b.script)}</small>` : esc(b.script);
+  const box = { ...b, el, reads: s.reads.filter(mine), writes: s.writes.filter(mine), imports: s.imports };
+  el.onclick = () => pick(picked === box ? null : box);
+  boxes.push(box); parent.append(el);
+}
+function div(cls, text) { const d = document.createElement("div"); d.className = cls; if (text) d.textContent = text; return d; }
+
+const grid = $("grid");
+grid.append(...F.columns.map(c => div("th", c)));
+for (const r of F.rows) {
+  grid.append(div("rowhead", r.title));
+  r.steps.forEach((step, i) => {
+    const cell = div("cell" + (i ? " arrow" : ""));
+    step.forEach(b => add(cell, b, "box"));
+    if (i === r.steps.length - 1 && r.more.length) {
+      const x = div("extras", "also: "); r.more.forEach(m => add(x, { script: m }, "more")); cell.append(x);
+    }
+    grid.append(cell);
+  });
+}
+grid.append(div("line"), div("rowhead", F.last.title));
+const last = div("last");
+F.last.steps.forEach((b, i) => { const c = div("cell" + (i ? " arrow" : "")); add(c, b, "box"); last.append(c); });
+grid.append(last);
+
+// "a feeds b" when b reads a file a writes, or b imports a.
+const feeds = (a, b) => a !== b && (a.writes.some(f => b.reads.includes(f)) || b.imports.includes(a.script));
+
+// A card from pipeline.json: paragraphs, a table or a link.
+function cardHTML(c) {
+  const cells = (tag, xs) => `<tr>${xs.map(x => `<${tag}>${esc(x)}</${tag}>`).join("")}</tr>`;
+  const body = c.rows ? `<table>${c.head.some(Boolean) ? cells("th", c.head) : ""}${c.rows.map(x => cells("td", x)).join("")}</table>`
+    : c.link ? `<a href="${esc(c.link[1])}" target="_top">${esc(c.link[0])}</a>`
+    : c.text.map(t => `<p class="ask">${esc(t)}</p>`).join("");
+  return `<h2>${esc(c.title)}</h2><div class="ex">${body}</div>`;
+}
+
+// Real examples come from examples.js. Without that file the panel just skips them.
+function example(name) {
+  const E = window.EXAMPLES, x = E && E.boxes[name];
+  if (!x) return "";
+  const card = (title, html) => `<h2>${title}</h2><div class="ex">${html}</div>`;
+  return `<p class="tip">Note: ${esc(E.note)}</p>` +
+    card("Query", x.asks.map(([k, v]) => `<p class="ask"><b>${esc(k)}:</b> ${esc(v.replace(/^.*/, "\"$&\""))}</p>`).join("") + (x.tip ? `<p class="tip">(${esc(x.tip)})</p>` : "")) +
+    `<h2>Gold answer (Qwen3 32B)</h2>` +
+    x.rows.map(r => `<div class="ex"><b class="${r.yes ? "yes" : "no"}">${r.yes ? "YES, a match" : "NO"}</b><br>${esc(r.text)}</div>`).join("") +
+    card("Match", esc(x.share));
+}
+
+function pick(box) {
+  picked = box;
+  for (const b of boxes) {
+    b.el.classList.toggle("sel", b === box);
+    b.el.classList.toggle("before", !!box && b !== box && feeds(b, box));
+    b.el.classList.toggle("after", !!box && b !== box && feeds(box, b) && !feeds(b, box));
+    b.el.setAttribute("aria-pressed", b === box);
+  }
+  if (!box) {
+    $("detail").innerHTML = `<p>Click a step to see what feeds it and what uses it.</p><p><a href="code_map.html">Full map</a>: every function and file.</p>`;
+    return;
+  }
+  $("detail").innerHTML =
+    `<p><b>${esc(box.script)}</b> &nbsp; <span class="key before">feeds it</span> <span class="key after">uses it</span></p>` +
+    (DATA.cards[box.set ? `${box.script}|${box.set}` : box.script] || []).map(cardHTML).join("") + example(box.script);
+  $("detail").scrollTop = 0;
+  if (matchMedia("(max-width: 900px)").matches) $("detail").scrollIntoView({ behavior: "smooth" });
+}
+addEventListener("keydown", e => { if (e.key === "Escape") pick(null); });
+pick(null);
+</script>
+</body>
+</html>

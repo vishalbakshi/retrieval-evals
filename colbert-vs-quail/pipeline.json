@@ -1,0 +1,185 @@
+{
+  "cards": {
+    "prep_rare.py": [
+      {"title": "Where the 63 come from", "text": ["QUAIL-B, Quail's own benchmark. These are questions where few rows match, so finding the right ones is harder.", "5 yes/no questions: from the 6 of its 33 that are under 20% YES. The one left out has only 45 texts.", "8 \"positive about X\": from 12 movie aspects, such as the soundtrack.", "50 medical reactions: a random 50 of the 726 with at least 5 matches and under 20% YES."]},
+      {"title": "Not part of the 15 movie questions", "text": ["Those are separate questions. Only the \"positive about X\" ones search the same 5,000 reviews."]}],
+    "prep_react.py": [
+      {"title": "Where the 10 come from", "text": ["A random 10 of the 50 medical reactions in the row above, so they are part of the 63. They were picked without looking at scores.", "Same 500 reports and answer key. Only Quail's question changes."]}],
+    "colbert_modal.py|movie": [
+      {"title": "How it works", "text": ["Cut 5,000 reviews into 6,012 windows of up to 500 tokens.", "Turn every token into a vector, once.", "Each query token finds its closest match in a window. The matches add up to a score, and a review keeps its best window."]},
+      {"title": "Example: \"soundtrack\"", "head": ["", "Rank of 5,000"], "rows": [["Review that praises the soundtrack (YES)", "7"], ["Review about the acting (NO)", "1,935"]]},
+      {"title": "Cost", "text": ["Under 1 cent on a T4 GPU for all 15 questions. Nearly all of it is reading the reviews once."]}],
+    "quail_modal.py": [
+      {"title": "How it works", "text": ["You write a SQL query with Quail's AI.SCORE function, and Qwen3 4B reads all 5,000 reviews to answer it."]},
+      {"title": "AI.SCORE: all 15 questions", "text": ["Gives every review a decimal score (a float) from 0 to 1. The ranks, top 25s, ranking scores and costs all come from it.", "Most scores are close to 0 or 1. For the soundtrack question, only 63 of 5,000 are between 0.1 and 0.9."]},
+      {"title": "Example: does it discuss the soundtrack?", "head": ["", "Score", "Rank of 5,000"], "rows": [["Review that praises the soundtrack (YES)", "0.99998", "162"], ["Review that mentions the music once (YES)", "0.69738", "610"], ["Review about the acting (NO)", "0.00003", "1,131"]]},
+      {"title": "Why rank 162 is fine", "text": ["686 reviews are YES, so many real matches score close to 1."]},
+      {"title": "Cost", "text": ["AI.SCORE: about 1.6 cents per question on an H100 GPU, or 24 cents for all 15."]}],
+    "evaluate.py": [
+      {"title": "How it works", "text": ["Compare ColBERT's ranking with the answer key.", "20% of the reviews pick the best wording and the YES/NO cutoff. The other 80% give the results."]},
+      {"title": "Ranking score", "text": ["How often a random YES row ranks above a random NO row. 0.50 is a coin flip, 1.00 is perfect."]},
+      {"title": "ColBERT's results", "head": ["", "Soundtrack", "Average of 15"], "rows": [["Ranking score", "0.95", "0.82"], ["Top 25 that match the key", "100%", "99.7%"]]}],
+    "compare.py": [
+      {"title": "How it works", "text": ["Score both tools on the same reviews, the 80% not used for choosing wording and cutoffs."]},
+      {"title": "Average of 15 questions", "head": ["", "ColBERT", "Quail"], "rows": [["Ranking score", "0.82", "0.93"], ["Top 25 that match the key", "99.7%", "99.5%"]]},
+      {"title": "What it means", "text": ["The top 25 is a tie. Quail is better further down the list, and has the higher ranking score on all 15 questions."]}],
+    "baselines.py": [
+      {"title": "Why", "text": ["Check that ColBERT beats simple methods."]},
+      {"title": "Average ranking score", "head": ["", "15 questions"], "rows": [["ColBERT, keywords", "0.81"], ["Longest review first", "0.65"], ["Shimmer (trained BM25 replacement), keywords", "0.69"], ["BM25 (plain word matching), keywords", "0.60"]]},
+      {"title": "What it means", "text": ["Longer reviews discuss more topics, so length alone beats plain word matching here. Shimmer also counts related words, which puts it just ahead of length."]}],
+    "models.py": [
+      {"title": "Why", "text": ["Check whether a bigger ColBERT model does better."]},
+      {"title": "Average ranking score", "head": ["", "Size", "15 questions"], "rows": [["answerai-colbert-small", "33M", "0.82"], ["LateOn", "149M", "0.80"], ["mLateOn", "307M", "0.80"]]},
+      {"title": "What it means", "text": ["Bigger didn't help here. All three got the same 500-token windows, which may not suit the larger ones."]}],
+    "cascade.py": [
+      {"title": "Why", "text": ["ColBERT is cheap and Quail is accurate. Let ColBERT pick the reviews that Quail reads."]},
+      {"title": "Average of 15 questions", "head": ["Quail reads", "F1", "Cost"], "rows": [["All 5,000", "0.84", "100%"], ["ColBERT's top 3,000", "0.79", "72%"], ["ColBERT's top 2,000", "0.72", "53%"], ["ColBERT's top 1,000", "0.58", "30%"]]},
+      {"title": "What it means", "text": ["It saves money but misses matches. F1 combines how many YES answers are right with how many matches are found."]},
+      {"title": "Note", "text": ["Simulated from saved scores, not run as a live pipeline."]}],
+    "check_join.py": [
+      {"title": "How it works", "text": ["Turn each tool's scores into YES or NO with a cutoff. Quail's scores come from AI.SCORE.", "20% of the reviews pick the cutoff. The other 80% give the results."]},
+      {"title": "YES/NO accuracy (F1), 15 questions", "head": ["ColBERT", "Quail"], "rows": [["0.69", "0.84"]]}],
+    "colbert_modal.py|rare": [
+      {"title": "How it works", "text": ["The same steps as the movie questions, on six sets of texts: support messages, court excerpts, sales calls, claims, reviews and medical reports."]},
+      {"title": "Example: \"date year\"", "head": ["", "Rank of 500"], "rows": [["Claim that gives a film's year (YES)", "13"], ["Claim about a basketball arena (NO)", "273"]]},
+      {"title": "Cost", "text": ["About 2 cents on a T4 GPU for all 63 questions."]}],
+    "quail_rare_modal.py": [
+      {"title": "How it works", "text": ["Qwen3 4B reads every row, again through Quail's AI.SCORE function."]},
+      {"title": "AI.SCORE: all 63 questions", "text": ["Gives every row a decimal score (a float) from 0 to 1. All the results here come from it.", "13 questions are written straight into the prompt. The other 50 are medical reactions, where each prompt gets the report and the reaction name as two documents."]},
+      {"title": "Example: does it contain a date?", "head": ["", "Score", "Rank of 500"], "rows": [["Claim that gives a film's year (YES)", "0.99995", "28"], ["Claim with \"between 2002 and 2010\" (YES)", "0.58792", "63"], ["Claim about a basketball arena (NO)", "0.00002", "255"]]},
+      {"title": "Cost", "text": ["AI.SCORE: about 18 cents on an H100 GPU for all 63 questions."]}],
+    "evaluate_rare.py": [
+      {"title": "Average ranking score", "head": ["", "BM25", "Shimmer", "ColBERT", "Quail"], "rows": [["5 yes/no questions", "0.71", "0.74", "0.80", "0.98"], ["8 \"positive about X\"", "0.67", "0.75", "0.79", "0.82"], ["50 medical reactions", "0.71", "0.80", "0.82", "0.70"]]},
+      {"title": "What it means", "text": ["Quail wins the first two groups but loses on medical reactions, where it got two documents. The next row tests a fix."]},
+      {"title": "Watch out", "text": ["One yes/no question, customer frustration, has mistakes in its answer key. That pulls ColBERT's 0.80 down."]}],
+    "find_rare.py": [
+      {"title": "Why", "text": ["Finding a few matches among many rows is harder, so this looks for questions with few matches."]},
+      {"title": "What it found", "text": ["6 of the benchmark's 33 yes/no questions have under 20% YES rows. This project uses 5 of them, plus 8 movie topics and 50 medical reactions."]}],
+    "frustration_check.py": [
+      {"title": "Why", "text": ["ColBERT scored 0.45 on \"is the customer frustrated?\", worse than a coin flip. That looked wrong."]},
+      {"title": "Who wrote the 76 YES rows", "head": ["", "Rows"], "rows": [["Customer", "38"], ["System output, like usernames and prices", "31"], ["Support agent", "7"]]},
+      {"title": "Ranking score", "head": ["", "ColBERT", "Quail"], "rows": [["All rows", "0.45", "0.95"], ["Customer messages only", "0.73", "0.92"]]},
+      {"title": "What it means", "text": ["The key wrongly marks system output as frustrated customers. Quail still wins, by less."]}],
+    "quail_react_modal.py": [
+      {"title": "How it works", "text": ["Quail reads the same 500 reports again for 10 of the 50 reactions, now with the reaction name in the query."]},
+      {"title": "AI.SCORE: all 10 reactions", "text": ["Gives every report a decimal score (a float) from 0 to 1. All the results here come from it."]},
+      {"title": "Example: dysuria, ranking score", "head": ["Two documents", "Name in the query"], "rows": [["0.65", "0.80"]]},
+      {"title": "Cost", "text": ["AI.SCORE: about 26 cents on an H100 GPU for 10 reactions."]}],
+    "evaluate_react.py": [
+      {"title": "Average ranking score, 10 reactions", "head": ["", ""], "rows": [["BM25", "0.74"], ["Quail, two documents", "0.76"], ["Shimmer", "0.84"], ["ColBERT", "0.86"], ["Quail, name in the query", "0.90"]]},
+      {"title": "What it means", "text": ["The wording of the prompt decided who won. I don't know if the cause is the small model, the wording or this setup."]}],
+    "make_side_by_side.py": [
+      {"title": "Why", "text": ["Average scores hide mistakes. This page lets you read the actual rows."]},
+      {"title": "What it shows", "text": ["38 questions. For each one, the top 25 from BM25, Shimmer, ColBERT and Quail as short excerpts, the answer key, and where the other tools ranked the row.", "Yellow marks the exact keywords for BM25, the keywords and related words for Shimmer, and the closest matching words for ColBERT. Quail only returns a score, so it has none.", "Each movie review and medical report links to its full text.", "The 7 stream questions have a fifth column: Opus 5.6 at medium effort, the closest thing here to ground truth. It judged every row the other four found, without seeing the key, the scores or the tool. For \"Claim contains a date\" and \"Cited case does not apply\" it read all 500 rows, so it gets a ranking score there."]},
+      {"title": "See it", "link": ["Open the Evals tab", "../../index.html#colbert-vs-quail/evals"]}],
+    "make_blind.py": [
+      {"title": "Why", "text": ["An AI model wrote the answer key, so it needs a second opinion."]},
+      {"title": "How it works", "text": ["Take ColBERT's and Quail's top 25 for the five rare yes/no questions, 210 rows in all.", "Shuffle them, and hide the key, the scores and which tool picked each row.", "Claude then labels every row YES or NO."]}],
+    "claude_vs_key.py": [
+      {"title": "Agreement", "text": ["Claude agreed with the key on 165 of 210 rows (79%). It was unsure on 47."]},
+      {"title": "YES rows in the top 25s, out of 125", "head": ["", "ColBERT", "Quail"], "rows": [["By the answer key", "68", "99"], ["By Claude", "87", "105"]]},
+      {"title": "What it means", "text": ["Quail stays ahead, but by less."]},
+      {"title": "Watch out", "text": ["Claude is a second AI opinion, not a human one."]}]
+  },
+  "flow": {
+    "columns": ["Get questions and texts", "Score every row", "Compare with the answer key"],
+    "rows": [
+      {"title": "15 movie questions", "steps": [
+        [{"script": "prep.py", "text": "Export 5,000 reviews and the answer key (YES or NO for each review, written by Qwen3 32B)"}],
+        [{"script": "colbert_modal.py", "set": "movie", "text": "ColBERT ranks the reviews (by how close their words are in meaning to the question)"}, {"script": "quail_modal.py", "text": "Quail reads every review (with AI.SCORE, Qwen3 4B scores each one against the question)"}],
+        [{"script": "evaluate.py", "text": "Score ColBERT"}, {"script": "compare.py", "text": "ColBERT vs Quail"}]],
+       "more": ["baselines.py", "models.py", "cascade.py", "check_join.py"]},
+      {"title": "63 rare questions", "steps": [
+        [{"script": "prep_rare.py", "text": "Export questions where under 20% of rows match (a match is a row the answer key marks YES)"}],
+        [{"script": "colbert_modal.py", "set": "rare", "text": "ColBERT ranks the rows"}, {"script": "quail_rare_modal.py", "text": "Quail reads every row (AI.SCORE)"}],
+        [{"script": "evaluate_rare.py", "text": "BM25 and Shimmer vs ColBERT vs Quail (BM25 is plain word matching, Shimmer is its trained replacement)"}]],
+       "more": ["find_rare.py", "frustration_check.py"]},
+      {"title": "10 medical reactions", "steps": [
+        [{"script": "prep_react.py", "text": "Put the reaction name into Quail's query"}],
+        [{"script": "quail_react_modal.py", "text": "Quail again, with the new wording (AI.SCORE. ColBERT's scores are reused from the row above)"}],
+        [{"script": "evaluate_react.py", "text": "New wording vs old (ranking score 0.90 vs 0.76. ColBERT got 0.86)"}]],
+       "more": []}
+    ],
+    "last": {"title": "Read the rows", "steps": [
+      {"script": "make_side_by_side.py", "text": "Build the Evals page: each tool's top 25"},
+      {"script": "make_blind.py", "text": "Hide the answers so Claude can label the rows"},
+      {"script": "claude_vs_key.py", "text": "Claude's labels vs the answer key"}]}
+  },
+  "stages": [
+    {"title": "1. Prepare data", "scripts": ["prep.py", "find_rare.py", "prep_rare.py", "prep_react.py"]},
+    {"title": "2. Score on a GPU", "scripts": ["colbert_modal.py", "colbert_matches_modal.py", "quail_prompts.py", "quail_modal.py", "quail_rare_modal.py", "quail_react_modal.py"]},
+    {"title": "3. Compare", "scripts": ["bm25.py", "shimmer.py", "evaluate.py", "baselines.py", "compare.py", "check_join.py", "cascade.py", "models.py", "evaluate_rare.py", "evaluate_react.py", "frustration_check.py"]},
+    {"title": "4. Read the rows", "scripts": ["make_side_by_side.py", "make_blind.py", "make_blind_opus.py", "claude_vs_key.py", "make_examples.py", "source_links.py"]}
+  ],
+  "scripts": {
+    "prep.py": {"run": "uv run prep.py", "reads": ["QUAIL-B"], "writes": ["data/questions.json", "data/corpus.json", "data/tables.json"]},
+    "find_rare.py": {"run": "uv run find_rare.py", "reads": ["QUAIL-B"], "writes": ["data/all_questions.json"]},
+    "prep_rare.py": {"run": "uv run prep_rare.py", "reads": ["QUAIL-B"], "writes": ["data/rare_questions.json", "data/rare_corpus.json", "data/rare_quail.json"]},
+    "prep_react.py": {"run": "uv run prep_react.py", "reads": ["data/rare_questions.json", "data/rare_quail.json"], "writes": ["data/react_quail.json"]},
+    "colbert_modal.py": {"run": "uv run modal run --detach colbert_modal.py --run full", "reads": ["data/questions.json", "data/corpus.json", "data/rare_questions.json", "data/rare_corpus.json"], "writes": ["results/<movie>/scores.json", "results/<movie>/windows.json", "results/<movie>/timing.json", "results/<rare>/scores.json", "results/<rare>/windows.json", "results/<rare>/timing.json"]},
+    "colbert_matches_modal.py": {"run": "MODAL_IMAGE_BUILDER_VERSION=2025.06 uv run modal run colbert_matches_modal.py", "reads": ["QUAIL-B", "data/questions.json", "data/corpus.json", "data/rare_questions.json", "data/rare_corpus.json", "results/<movie>/scores.json", "results/<movie>/windows.json", "results/<rare>/scores.json", "results/<rare>/windows.json"], "writes": ["results/colbert_matches.json"]},
+    "quail_prompts.py": {"run": null},
+    "bm25.py": {"run": null},
+    "shimmer.py": {"run": "uv run --with \"model2vec[sparse]==0.13.0\" shimmer.py", "reads": ["QUAIL-B", "data/questions.json", "data/corpus.json", "data/rare_questions.json", "data/rare_corpus.json"], "writes": ["results/shimmer.json"]},
+    "quail_modal.py": {"run": "uv run modal run --detach quail_modal.py --mode full", "reads": ["data/tables.json"], "writes": ["results/quail_full/"]},
+    "quail_rare_modal.py": {"run": "uv run modal run --detach quail_rare_modal.py --mode full", "reads": ["data/rare_quail.json"], "writes": ["results/quail_rare_full/"]},
+    "quail_react_modal.py": {"run": "uv run modal run --detach quail_react_modal.py --mode full", "reads": ["data/react_quail.json"], "writes": ["results/quail_react_full/"]},
+    "evaluate.py": {"run": "uv run evaluate.py full", "reads": ["data/questions.json", "results/<movie>/scores.json"], "writes": ["results/<movie>/metrics.json"]},
+    "baselines.py": {"run": "uv run baselines.py", "reads": ["QUAIL-B", "data/corpus.json", "results/shimmer.json"], "writes": ["results/full/baselines.json"]},
+    "compare.py": {"run": "uv run compare.py", "reads": ["data/tables.json", "results/<movie>/timing.json", "results/quail_full/"], "writes": ["results/comparison*.json"]},
+    "check_join.py": {"run": "uv run check_join.py", "reads": ["results/quail_full/"], "writes": []},
+    "cascade.py": {"run": "uv run cascade.py", "reads": ["data/tables.json", "results/<movie>/timing.json", "results/quail_full/"], "writes": ["results/cascade*.json"]},
+    "models.py": {"run": "uv run models.py", "reads": ["data/questions.json", "results/<movie>/metrics.json", "results/<movie>/scores.json"], "writes": ["results/models.json"]},
+    "evaluate_rare.py": {"run": "uv run evaluate_rare.py", "reads": ["data/rare_questions.json", "data/rare_corpus.json", "results/<rare>/scores.json", "results/<rare>/timing.json", "results/quail_rare_full/", "results/shimmer.json"], "writes": ["results/rare.json"]},
+    "evaluate_react.py": {"run": "uv run evaluate_react.py", "reads": ["data/rare_questions.json", "data/rare_corpus.json", "results/rare.json", "results/quail_react_full/"], "writes": ["results/react.json"]},
+    "frustration_check.py": {"run": "uv run frustration_check.py", "reads": ["QUAIL-B", "data/rare_questions.json", "results/<rare>/scores.json", "results/quail_rare_full/"], "writes": ["results/frustration_check.json"]},
+    "make_side_by_side.py": {"run": "uv run make_side_by_side.py", "reads": ["QUAIL-B", "data/questions.json", "data/corpus.json", "data/rare_questions.json", "data/rare_corpus.json", "results/<movie>/scores.json", "results/<movie>/timing.json", "results/<rare>/scores.json", "results/<rare>/timing.json", "results/colbert_matches.json", "results/shimmer.json", "results/quail_full/", "results/quail_rare_full/", "results/quail_react_full/", "results/claude_labels/map.json", "results/claude_labels/*.labels.json", "results/opus_labels/map.json", "results/opus_labels/*.json", "explorers/side_by_side.template.html", "explorers/notes.template.html", "results/source_links.json"], "writes": ["explorers/notes.html", "explorers/side_by_side.html", "explorers/side_by_side_excerpts.html"]},
+    "make_blind_opus.py": {"run": "python3 make_blind_opus.py <folder>", "reads": ["explorers/side_by_side.html"], "writes": ["results/opus_labels/map.json"]},
+    "make_blind.py": {"run": "uv run make_blind.py <folder>", "reads": ["explorers/side_by_side.html", "data/rare_quail.json"], "writes": ["results/claude_labels/map.json"]},
+    "make_examples.py": {"run": "uv run make_examples.py", "reads": ["data/questions.json", "data/corpus.json", "data/rare_questions.json", "data/rare_corpus.json", "data/rare_quail.json", "data/react_quail.json", "results/<movie>/metrics.json"], "writes": ["explorers/examples.js"]},
+    "source_links.py": {"run": "uv run source_links.py <folder>", "reads": ["data/rare_corpus.json", "explorers/side_by_side.html"], "writes": ["results/source_links.json"]},
+    "claude_vs_key.py": {"run": "uv run claude_vs_key.py", "reads": ["explorers/side_by_side.html"], "writes": ["results/claude_labels/summary.json"]}
+  },
+  "files": {
+    "QUAIL-B": {"stage": 0, "outside": true, "doc": "Quail's benchmark, installed as the quail-b Python package. Texts, questions and an answer key written by Qwen3 32B."},
+    "data/questions.json": {"stage": 0, "doc": "15 movie questions and the fact-check claims, each with three wordings and its answer key."},
+    "data/corpus.json": {"stage": 0, "doc": "The reviews and evidence passages, as text."},
+    "data/tables.json": {"stage": 0, "doc": "The reviews and movie aspects, as tables for Quail."},
+    "data/all_questions.json": {"stage": 0, "doc": "Every yes/no question in the benchmark with its share of matches. For reading only: no script uses it."},
+    "data/rare_questions.json": {"stage": 0, "doc": "63 questions where under 20% of rows match."},
+    "data/rare_corpus.json": {"stage": 0, "doc": "The texts for the rare questions."},
+    "data/rare_quail.json": {"stage": 0, "doc": "The rare questions written as Quail SQL, with their tables."},
+    "data/react_quail.json": {"stage": 0, "doc": "10 medical reactions, with the reaction written into the question."},
+    "results/<movie>/scores.json": {"stage": 1, "paths": ["results/full/scores.json", "results/lateon/scores.json", "results/mlateon/scores.json"], "doc": "ColBERT's score for every text and question. Movie runs: full, lateon, mlateon."},
+    "results/<movie>/windows.json": {"stage": 1, "paths": ["results/full/windows.json", "results/lateon/windows.json", "results/mlateon/windows.json"], "doc": "Which 500-token window of each text scored best."},
+    "results/<movie>/timing.json": {"stage": 1, "paths": ["results/full/timing.json", "results/lateon/timing.json", "results/mlateon/timing.json"], "doc": "GPU seconds per step, used for the cost numbers."},
+    "results/<rare>/scores.json": {"stage": 1, "paths": ["results/rare_small/scores.json", "results/rare_lateon/scores.json"], "doc": "The same for the rare questions. Rare runs: rare_small, rare_lateon."},
+    "results/<rare>/windows.json": {"stage": 1, "paths": ["results/rare_small/windows.json", "results/rare_lateon/windows.json"], "doc": "Which window scored best, for the rare questions."},
+    "results/<rare>/timing.json": {"stage": 1, "paths": ["results/rare_small/timing.json", "results/rare_lateon/timing.json"], "doc": "GPU seconds per step, for the rare questions."},
+    "results/colbert_matches.json": {"stage": 1, "doc": "Where each keyword's closest match is in ColBERT's top 25 rows, and how similar it is."},
+    "results/quail_full/": {"stage": 1, "paths": ["results/quail_full/log.json"], "doc": "Quail's yes/no answers, scores, timing and cost for the 15 movie questions."},
+    "results/quail_rare_full/": {"stage": 1, "paths": ["results/quail_rare_full/log.json"], "doc": "The same for the rare questions."},
+    "results/quail_react_full/": {"stage": 1, "paths": ["results/quail_react_full/log.json"], "doc": "The same for the 10 medical reactions."},
+    "results/<movie>/metrics.json": {"stage": 2, "paths": ["results/full/metrics.json", "results/lateon/metrics.json", "results/mlateon/metrics.json"], "doc": "ColBERT against the answer key, per question and wording."},
+    "results/full/baselines.json": {"stage": 2, "doc": "BM25, Shimmer and review length on the same questions."},
+    "results/comparison*.json": {"stage": 2, "paths": ["results/comparison.json", "results/comparison_lateon.json", "results/comparison_mlateon.json"], "doc": "ColBERT against Quail on the 15 movie questions."},
+    "results/cascade*.json": {"stage": 2, "paths": ["results/cascade.json", "results/cascade_lateon.json", "results/cascade_mlateon.json"], "doc": "ColBERT first, then Quail: accuracy and cost at each cut."},
+    "results/models.json": {"stage": 2, "doc": "The three ColBERT models side by side."},
+    "results/shimmer.json": {"stage": 2, "doc": "Shimmer's score for every text and question, and which words it counted in its top 25."},
+    "results/rare.json": {"stage": 2, "doc": "BM25, Shimmer, ColBERT and Quail on the 63 rare questions."},
+    "results/react.json": {"stage": 2, "doc": "Two prompt formats on the 10 medical reactions."},
+    "results/frustration_check.json": {"stage": 2, "doc": "Who is speaking in the frustrated rows, with corrected scores."},
+    "explorers/notes.template.html": {"stage": 3, "doc": "The Notes tab without its table. Written by hand."},
+    "explorers/notes.html": {"stage": 3, "doc": "The page in the Notes tab: what the labels, scores and highlights mean, and the sources."},
+    "explorers/side_by_side.template.html": {"stage": 3, "doc": "The page without its data. Written by hand."},
+    "explorers/side_by_side_excerpts.html": {"stage": 3, "doc": "The page in the Evals tab: each tool's top 25 rows as short excerpts."},
+    "explorers/side_by_side.html": {"stage": 3, "doc": "The same page with the full texts. It stays local."},
+    "explorers/examples.js": {"stage": 3, "doc": "The examples shown in the Code tab."},
+    "results/opus_labels/map.json": {"stage": 3, "doc": "Which shuffled row number is which text, for Opus 5.6."},
+    "results/opus_labels/*.json": {"stage": 3, "paths": ["results/opus_labels/cited_case_does_not_apply.json", "results/opus_labels/claim_contains_a_date.json", "results/opus_labels/customer_is_frustrated.json", "results/opus_labels/discusses_the_soundtrack.json", "results/opus_labels/liked_the_pacing.json", "results/opus_labels/names_an_actor.json", "results/opus_labels/patient_had_hypovolaemia.json", "results/opus_labels/rep_offers_a_discount.json"], "after": "results/opus_labels/map.json", "doc": "Opus 5.6's label, score and reason for each shuffled row that make_blind_opus.py writes. No script makes these."},
+    "results/claude_labels/map.json": {"stage": 3, "doc": "Which shuffled row number is which text."},
+    "results/claude_labels/*.labels.json": {"stage": 3, "paths": ["results/claude_labels/contains_date.labels.json", "results/claude_labels/customer_commits.labels.json", "results/claude_labels/customer_frustrated.labels.json", "results/claude_labels/reasoning_does_not_apply.labels.json", "results/claude_labels/rep_offers_discount.labels.json"], "after": "results/claude_labels/map.json", "doc": "Claude's labels for the shuffled rows that make_blind.py writes. No script makes these."},
+    "results/source_links.json": {"stage": 3, "doc": "Where each movie review and medical report is online: its Hugging Face row, and the paper's PubMed ID. No texts."},
+    "results/claude_labels/summary.json": {"stage": 3, "doc": "How often Claude agreed with the answer key."}
+  }
+}

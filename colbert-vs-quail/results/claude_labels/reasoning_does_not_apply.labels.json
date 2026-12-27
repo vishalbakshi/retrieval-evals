@@ -1,0 +1,222 @@
+{
+ "001": {
+  "label": "YES",
+  "sure": true,
+  "why": "Potwora/James rule does not apply to damages suits; Hill not in point"
+ },
+ "002": {
+  "label": "YES",
+  "sure": false,
+  "why": "Implies Manderschied rested on regulations since abolished; excerpt cuts off early"
+ },
+ "003": {
+  "label": "YES",
+  "sure": false,
+  "why": "Rejects reliance on McClellan, but more disagreement than distinguishing"
+ },
+ "004": {
+  "label": "NO",
+  "sure": true,
+  "why": "Third-party beneficiary analysis; no cited case distinguished"
+ },
+ "005": {
+  "label": "YES",
+  "sure": false,
+  "why": "Rejects WYDA, noting contract meaning undisputed here; partly plain disagreement"
+ },
+ "006": {
+  "label": "NO",
+  "sure": false,
+  "why": "'Not such a case' refers to exception in quoted standard, not case's reasoning"
+ },
+ "007": {
+  "label": "NO",
+  "sure": true,
+  "why": "Summary judgment and FOIA standards only"
+ },
+ "008": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies tolling standard and finds it unmet"
+ },
+ "009": {
+  "label": "NO",
+  "sure": true,
+  "why": "Follows Structural Panels on financial harm"
+ },
+ "010": {
+  "label": "NO",
+  "sure": true,
+  "why": "Pleading standard only"
+ },
+ "011": {
+  "label": "NO",
+  "sure": true,
+  "why": "Quotes Baker political question factors"
+ },
+ "012": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies Warth as analogous"
+ },
+ "013": {
+  "label": "NO",
+  "sure": false,
+  "why": "Describes Cheek cited by defendant; any distinguishing falls outside excerpt"
+ },
+ "014": {
+  "label": "NO",
+  "sure": true,
+  "why": "Supporting citations only"
+ },
+ "015": {
+  "label": "NO",
+  "sure": true,
+  "why": "Fragment stating discrimination question"
+ },
+ "016": {
+  "label": "NO",
+  "sure": true,
+  "why": "Cases used as support for no general jurisdiction"
+ },
+ "017": {
+  "label": "NO",
+  "sure": true,
+  "why": "Background and infringement standard"
+ },
+ "018": {
+  "label": "YES",
+  "sure": true,
+  "why": "Contrasts Agent Orange: instant case, however, has individualized issues"
+ },
+ "019": {
+  "label": "NO",
+  "sure": true,
+  "why": "Plain-language statutory argument citing K Mart as support"
+ },
+ "020": {
+  "label": "NO",
+  "sure": true,
+  "why": "Qualified immunity principles cited as support"
+ },
+ "021": {
+  "label": "YES",
+  "sure": true,
+  "why": "Distinguishes Carter and McManus on facts and statute"
+ },
+ "022": {
+  "label": "NO",
+  "sure": false,
+  "why": "Says Forgay-Conrad doctrine lacks basis here; doctrine unmet, not case distinguished"
+ },
+ "023": {
+  "label": "NO",
+  "sure": true,
+  "why": "Statutory limitations argument; no case distinguished"
+ },
+ "024": {
+  "label": "NO",
+  "sure": true,
+  "why": "Hostile work environment standard"
+ },
+ "025": {
+  "label": "NO",
+  "sure": false,
+  "why": "Estoppel tests unmet; contrast with First Circuit case only implied"
+ },
+ "026": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says factual differences from Araiza may lead to different outcome"
+ },
+ "027": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies standard to insufficient evidence"
+ },
+ "028": {
+  "label": "NO",
+  "sure": true,
+  "why": "Rejects a party's attempt to limit AGC"
+ },
+ "029": {
+  "label": "NO",
+  "sure": true,
+  "why": "Extends collateral order doctrine by analogy"
+ },
+ "030": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies sufficiency and suppression law"
+ },
+ "031": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies Polk County and Monell"
+ },
+ "032": {
+  "label": "NO",
+  "sure": true,
+  "why": "General arbitration law"
+ },
+ "033": {
+  "label": "NO",
+  "sure": true,
+  "why": "Parties' allegations; no case discussed"
+ },
+ "034": {
+  "label": "NO",
+  "sure": true,
+  "why": "Follows cited Rule 60(b) cases"
+ },
+ "035": {
+  "label": "NO",
+  "sure": true,
+  "why": "Shotgun pleading background"
+ },
+ "036": {
+  "label": "NO",
+  "sure": true,
+  "why": "Follows Hill; declines law of the case doctrine"
+ },
+ "037": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies ripeness and immunity cases"
+ },
+ "038": {
+  "label": "NO",
+  "sure": true,
+  "why": "Applies Liteky"
+ },
+ "039": {
+  "label": "NO",
+  "sure": true,
+  "why": "Says authorities should have been persuasive"
+ },
+ "040": {
+  "label": "YES",
+  "sure": false,
+  "why": "Argues following Jackson is improper given Flores-Ortega; superseded more than distinguished"
+ },
+ "041": {
+  "label": "NO",
+  "sure": true,
+  "why": "Employees not similarly situated; no case distinguished"
+ },
+ "042": {
+  "label": "YES",
+  "sure": true,
+  "why": "Unlike Tumey, prosecutor's salary not affected by fees"
+ },
+ "043": {
+  "label": "YES",
+  "sure": true,
+  "why": "Concludes Stern is inapplicable"
+ },
+ "044": {
+  "label": "NO",
+  "sure": true,
+  "why": "Procedural background and standard of review"
+ }
+}

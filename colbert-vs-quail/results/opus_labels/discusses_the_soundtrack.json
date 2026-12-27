@@ -1,0 +1,356 @@
+{
+ "001": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Praises a magnificent soundtrack and names the featured artists, Faultline, Chris Martin and Vama Veche."
+ },
+ "002": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Reviewer was drawn by Elton John's soundtrack and calls it outstanding."
+ },
+ "003": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Calls Jimmie Haskell's soundtrack perhaps the strongest element and describes its themes and styles."
+ },
+ "004": {
+  "label": "YES",
+  "score": 0.89,
+  "sure": true,
+  "why": "Says the soundtrack is nothing special and contrasts it with loud music video type soundtracks."
+ },
+ "005": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Says the soundtrack was very effective, guiding without being overwhelming."
+ },
+ "006": {
+  "label": "YES",
+  "score": 0.8,
+  "sure": true,
+  "why": "Says the reviewer was impressed with the quality of the soundtrack, though only in passing."
+ },
+ "007": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Discusses the waltz, Desplat's score and the soundtrack album at length and recommends it."
+ },
+ "008": {
+  "label": "YES",
+  "score": 0.82,
+  "sure": true,
+  "why": "Says they found the movie soundtrack to be lagging, a brief but explicit criticism."
+ },
+ "009": {
+  "label": "YES",
+  "score": 0.83,
+  "sure": true,
+  "why": "Says the 1950s soundtrack is fun to hear, in one short remark."
+ },
+ "010": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Discusses the Sons of the Pioneers soundtrack, its folkloric character and how music conducts the film."
+ },
+ "011": {
+  "label": "YES",
+  "score": 0.9,
+  "sure": true,
+  "why": "Says the slick soundtrack betrays the murder ballad tone of the film."
+ },
+ "012": {
+  "label": "YES",
+  "score": 0.8,
+  "sure": true,
+  "why": "Lists the cool 80's soundtrack as a reason for preferring this film."
+ },
+ "013": {
+  "label": "YES",
+  "score": 0.81,
+  "sure": true,
+  "why": "States that the soundtrack is great as well, in one short sentence."
+ },
+ "014": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives a full paragraph to the soundtrack, its songs and Barman's own contribution."
+ },
+ "015": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives a paragraph to the splendid soundtrack, naming artists and individual tracks."
+ },
+ "016": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Describes the soundtrack's classical and rock music and says it adds a timeless quality."
+ },
+ "017": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Says the synthesizer based soundtrack is even worse than the one in Deathstalker."
+ },
+ "018": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Compares movie and Broadway songs and voices at length and would recommend buying the movie soundtrack."
+ },
+ "019": {
+  "label": "YES",
+  "score": 0.85,
+  "sure": true,
+  "why": "Says the soundtrack for that movie was very popular in the Soviet Union."
+ },
+ "020": {
+  "label": "YES",
+  "score": 0.71,
+  "sure": false,
+  "why": "Only two words, annoying soundtrack, in a list of the film's faults."
+ },
+ "021": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Calls the FASTWAY soundtrack incredible, fitting the plot, and a reason to watch."
+ },
+ "022": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Calls the soundtrack outstanding and lists several of its bands."
+ },
+ "023": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Describes Bruno Nicolai's pleasant score as mixing easy-listening tunes with psychedelic rock numbers."
+ },
+ "024": {
+  "label": "YES",
+  "score": 0.73,
+  "sure": false,
+  "why": "Only says the soundtrack is OK, a very brief evaluation."
+ },
+ "025": {
+  "label": "YES",
+  "score": 0.86,
+  "sure": true,
+  "why": "Mostly asks about the movie's music, whether a soundtrack exists and the name of a song."
+ },
+ "026": {
+  "label": "YES",
+  "score": 0.79,
+  "sure": false,
+  "why": "Calls the songs awful and forgettable and criticises Mehbooba Mehbooba, without using the word soundtrack."
+ },
+ "027": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Recommends the movie not least for its phat soundtrack with excellent music throughout."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Discusses music tightly integrated with the images and praises an amazing soundtrack and score."
+ },
+ "029": {
+  "label": "YES",
+  "score": 0.69,
+  "sure": false,
+  "why": "Mentions hearing the soundtrack beforehand and that it sounded different, only as a reason for expectations."
+ },
+ "030": {
+  "label": "YES",
+  "score": 0.84,
+  "sure": true,
+  "why": "Says this musical film's songs are so bad and AR Rahman should have done the music."
+ },
+ "031": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Praises the techno/trance soundtrack repeatedly and raises the rating because of it."
+ },
+ "032": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Calls the soundtrack catchy foreign pop that blends well with the sex scenes."
+ },
+ "033": {
+  "label": "YES",
+  "score": 0.74,
+  "sure": false,
+  "why": "Only lists a very good soundtrack among the film's strengths."
+ },
+ "034": {
+  "label": "YES",
+  "score": 0.81,
+  "sure": false,
+  "why": "Whole post asks about a song in the dance scene and mentions checking the soundtrack."
+ },
+ "035": {
+  "label": "YES",
+  "score": 0.89,
+  "sure": true,
+  "why": "Says the soundtrack shows off some great old Australian talent."
+ },
+ "036": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Loves the soundtrack and says it makes the film the beauty that it is."
+ },
+ "037": {
+  "label": "YES",
+  "score": 0.82,
+  "sure": true,
+  "why": "States that the soundtrack was atrocious despite the film's good things."
+ },
+ "038": {
+  "label": "YES",
+  "score": 0.85,
+  "sure": true,
+  "why": "Criticises Dean Friedman's dire elevator-rock soundtrack as one of the film's failings."
+ },
+ "039": {
+  "label": "YES",
+  "score": 0.84,
+  "sure": true,
+  "why": "Says including Joy Division on the soundtrack of this wretched film is insulting."
+ },
+ "040": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Assesses the soundtrack's songs and its score separately, mocking the use of Orgy."
+ },
+ "041": {
+  "label": "YES",
+  "score": 0.83,
+  "sure": true,
+  "why": "Adds that the film has a killer soundtrack, a notable part of a very short review."
+ },
+ "042": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Praises great music and the wonderful Pink Floyd soundtrack, noting its rare tracks."
+ },
+ "043": {
+  "label": "YES",
+  "score": 0.87,
+  "sure": true,
+  "why": "Praises the musical and vocal background and asks how to get the song, noting no soundtrack exists."
+ },
+ "044": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Loves the soundtrack, the only one they ever really wanted, and praises the songs."
+ },
+ "045": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Calls the soundtrack particularly noteworthy and discusses Duelling Banjos and the softer banjo music."
+ },
+ "046": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Says Pink Floyd's wonderful soundtrack is the only thing to enjoy."
+ },
+ "047": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Says the remade rock soundtrack is the only good part and names specific songs."
+ },
+ "048": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Discusses R D Burman's well composed music, the choice of composer, and names two songs."
+ },
+ "049": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Calls Don Julian's soundtrack a gem that is frequently used in rap songs."
+ },
+ "050": {
+  "label": "YES",
+  "score": 0.72,
+  "sure": false,
+  "why": "Only mentions an amazing soundtrack in a parenthesis about production values."
+ },
+ "051": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Calls the soundtrack amazing and says the music adds to the romantic mood and relationship."
+ },
+ "052": {
+  "label": "YES",
+  "score": 0.68,
+  "sure": false,
+  "why": "Only names the manipulative soundtrack in a list of things that rang false."
+ },
+ "053": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Praises the soundtrack, lists its artists and describes Street Life over the title sequence."
+ },
+ "054": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Compares the soundtrack to Kenny G and says the title song rips off Paul Simon."
+ },
+ "055": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Discusses the musical score at length, its threatening violins and being overly ambitious."
+ },
+ "056": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Discusses Rahman's awesome music, many named songs and how they are used in the film."
+ },
+ "057": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Describes a stunning sound track of staccato beats, haunting violins and dreamlike vocals."
+ },
+ "058": {
+  "label": "YES",
+  "score": 0.76,
+  "sure": false,
+  "why": "Discusses the hit title song, forgettable other songs and Day's vocals, without calling it a soundtrack."
+ },
+ "059": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Discusses the fast-paced indie rock soundtrack and how it tries to mask the film's mood."
+ }
+}

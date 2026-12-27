@@ -1,0 +1,518 @@
+{
+ "001": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Coolio, Casper Van Dien, Erika Eleniak and Udo Kier as cast members."
+ },
+ "002": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Compares an actor to Jack Black and cites John Wayne; also mentions an actress called Aimee."
+ },
+ "003": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Joey Lawrence, Dorie Barton, Chad Allen, Jeff Conaway and Jack McGee."
+ },
+ "004": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Blair Underwood, Sean Connery, Laurence Fishburne and others in their roles."
+ },
+ "005": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Michael J Fox and Paul Reubens making pre-fame appearances."
+ },
+ "006": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": false,
+  "why": "Only hints at an actor through his character name Ben Cartwright; no performer's real name is given."
+ },
+ "007": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Robert Duvall, Glenn Close, Wilford Brimley and Jason Presson."
+ },
+ "008": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Conrad Veidt, Sabu, John Justin, June Duprez and Rex Ingram."
+ },
+ "009": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Praises the late Richard Farnsworth's performance."
+ },
+ "010": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Says Jeremy Sumpter is perfect for the role."
+ },
+ "011": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Sigourney Weaver, Jon Voight, Tim Blake Nelson and Henry Winkler."
+ },
+ "012": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Names Betty Chandler as Allyson and Rosie Holotik as Charlotte."
+ },
+ "013": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the film stars George C Scott."
+ },
+ "014": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Mentions the 2001 version featuring Crispin Glover."
+ },
+ "015": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Refers only to 'big name actors' without naming any."
+ },
+ "016": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jason Connery, Jon Finch, Orson Welles and Laurence Olivier."
+ },
+ "017": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Heather Graham, Casey Affleck, Goran Visnjic and Patricia Velazquez."
+ },
+ "018": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Says it stars MacClaine and Garr, identified by surname."
+ },
+ "019": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Lists Robert Young, Randolph Scott, Dean Jagger, John Carradine and many others."
+ },
+ "020": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Annie Potts, Mark Hamill and Danny Bonaduce."
+ },
+ "021": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Steven Seagal, Anna-Louis Plowman, Max Ryan and others."
+ },
+ "022": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Complains about the director and unnamed actors; no person is named."
+ },
+ "023": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Horst Buchholz, Luke Perry, Olivia d'Abo and Roger Moore."
+ },
+ "024": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "No person is named anywhere in the review."
+ },
+ "025": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Dean Jagger, Virginia Gilmore, Randolph Scott and Robert Young."
+ },
+ "026": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jason Evers, Virgina Leith, Leslie Daniels and others in the cast."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Mentions the actor who plays Adri but says his name was forgotten."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Praises Lo Lieh portraying a hero."
+ },
+ "029": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Reviewer says they did not bother to learn the actors' names."
+ },
+ "030": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Clint Eastwood, John Malkovich, Tobin Bell and Rene Russo."
+ },
+ "031": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Criticizes the acting generally and names nobody."
+ },
+ "032": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Robert Englund, Johnny Depp, Lisa Zane and Yaphet Kotto."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions 'bigger name actors' but never names them."
+ },
+ "034": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Ulma Thurman and John Travolta."
+ },
+ "035": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Calls Jay Underwood the only 'name' actor."
+ },
+ "036": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Vince Vaughn, Anne Heche, Viggo Mortensen and Julianne Moore."
+ },
+ "037": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Daniel Day Lewis, Brenda Fricker, Hugh O'Conner and Ray McAnally."
+ },
+ "038": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Nancy McKeon, Dianne Weist, Randy Quaid and Brian Dennehy."
+ },
+ "039": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Names performer Johanna Watts, though unsure of surname, and lead actor David."
+ },
+ "040": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Peter Cushing, Christopher Lee, John Pertwee and Ingrid Pitt."
+ },
+ "041": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Lists cast members Burguess, Gardner and Wallach as veteran actors."
+ },
+ "042": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Christine McIntyre, Dee Green, Emil Sitka and the Stooges."
+ },
+ "043": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Denzel Washington, Christopher Walken, Dakota Fanning and others."
+ },
+ "044": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Lists Brian Dennehy, Ed Lauter, Geoffrey Lewis, Richard Moll and more."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "No person is named in this anime review."
+ },
+ "046": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jeff Cameron, Jack Betts, Gordon Mitchell and Klaus Kinski."
+ },
+ "047": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Omar Sharif, Claire Bloom, Rex Harrison and Jan Niklas."
+ },
+ "048": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Steve Zahn, Karl Urban and Robert Duvall."
+ },
+ "049": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names John Cusack, Bridget Fonda and Pacino."
+ },
+ "050": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Says Alisan Porter is a really good actor."
+ },
+ "051": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Robert Donat, Greer Garson, Peter O'Toole and Petula Clark."
+ },
+ "052": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Barbara Stanwyck, SZ Sakall, Sidney Greenstreet and Dennis Morgan."
+ },
+ "053": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Names Jack Nance, Meat Loaf and Flea as actors making appearances."
+ },
+ "054": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Pernell Roberts, Dan Blocker, Michael Landon and Lorne Greene."
+ },
+ "055": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Mentions Wesley Snipes by name, though only when comparing with another film."
+ },
+ "056": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Says Jason Scott Lee is the only thing that does not suck."
+ },
+ "057": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Names only directors; the 'third rate German actor' is left unnamed."
+ },
+ "058": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Vivian Schilling, Joe Estevez, Gregg Thomsen and Robert D'Zar."
+ },
+ "059": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jennifer Beals and Yancy Butler."
+ },
+ "060": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Calls the cast spectacular but names no one."
+ },
+ "061": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Ryan O'Neal, Carol Burnett and Harvey Korman."
+ },
+ "062": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Lists Otto Waalkes, Ralf Schmitz, Nina Hagen and others as actors."
+ },
+ "063": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Danny Glover, Tony Danza, Joseph Gordon-Levitt and Christopher Lloyd."
+ },
+ "064": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Michael Keaton, Joe Piscopo and Danny DeVito."
+ },
+ "065": {
+  "label": "NO",
+  "score": 0.44,
+  "sure": false,
+  "why": "Only Steven Tyler is named, a musician identified by his band, though he appears in the film."
+ },
+ "066": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names John Cusack, Hilary Duff, Marisa Tomei and Ben Kingsley."
+ },
+ "067": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives a rundown of all 18 actors by full name."
+ },
+ "068": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Orson Welles, Rita Hayworth, Everett Sloane and Glenn Anders."
+ },
+ "069": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jake Gyllenhaal, Meryl Streep and Alan Arkin."
+ },
+ "070": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Gene Kelly, Frank Sinatra, Kathryn Grayson and Dean Stockwell."
+ },
+ "071": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Names actor Morgan Freeman and James Earl Jones, though as narrators."
+ },
+ "072": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Jay Baruchel and Alice Eve."
+ },
+ "073": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names James Stewart, John Wayne, Will Geer and Dan Duryea."
+ },
+ "074": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Peter Ustinov, Maggie Smith, Karl Malden and Bob Newhart."
+ },
+ "075": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Mentions Nicholas Cage and Jennifer Aniston, though as stars not in the movie."
+ },
+ "076": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Jokes about Angie Harmon's nostrils and left ear as framed on screen."
+ },
+ "077": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Praises Shaun Toub's acting by name."
+ },
+ "078": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Elio Germano, Daniel Auteuil, Monica Belucci and Omero Antonutti."
+ },
+ "079": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Maureen O'Hara, Errol Flynn, Anthony Quinn and Mildred Natwick."
+ },
+ "080": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Elijah Wood, Eugene Hutz and Boris Leskin."
+ },
+ "081": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Morgan Freeman, Kevin Spacey and Justin Timberlake."
+ },
+ "082": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Only a character name, Squid Calimari, is given; no performer is named."
+ },
+ "083": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Miriam Hopkins, Claude Rains, Richard Ainley and Victor Jory."
+ },
+ "084": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Names Julian Sands, Richard E. Grant and Lori Singer."
+ },
+ "085": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Calls O'Neal a bad actor and Francis Capra even worse."
+ },
+ "086": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Names up and coming actor David Arquette."
+ }
+}

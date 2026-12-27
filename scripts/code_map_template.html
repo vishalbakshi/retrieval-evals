@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ code map</title>
+<style>
+  /* Plain text. Color only means something: four highlighters. */
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fff, #141414); --hover: light-dark(#f4f4f4, #242424);
+    --yellow: #ffd400; --magenta: #ff00ff; --orange: #ff8c00; --cyan: #00e5ff;
+    --sel: rgba(255, 0, 255, .8);  /* what you clicked: magenta at 80% */
+    --d1: #fff2a6;          /* faint construction yellow: uses it directly */
+    --d2: #ffe2bf;          /* faint orange: downstream, 2+ steps away */
+    --up: #c9f7ff;          /* faint cyan: what it consumes */
+    --ink: light-dark(#000, #eee); --gray: light-dark(#666, #a6a6a6); --rule: light-dark(#000, #666);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --explorer: 260px;
+    --gap: 24px;            /* space between file columns */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 13px/1.45 var(--mono); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0 2px; cursor: pointer; }
+  button:hover { text-decoration: underline; }
+  button.on { font-weight: 700; text-decoration: underline; }
+
+  /* ---------- explorer ---------- */
+  #explorer { position: fixed; left: 0; top: 0; bottom: 0; width: var(--explorer); border-right: 1px solid var(--rule); overflow: auto; padding: 8px 0 24px; white-space: nowrap; }
+  #explorer .hd { padding: 0 10px 6px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
+  .row { display: block; padding: 0 10px; cursor: default; }
+  .row .caret { display: inline-block; width: 1.2em; cursor: pointer; user-select: none; }
+  .row.dir .label { cursor: pointer; }
+  .row.mapped .label { font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .row.other .label { color: var(--gray); }
+  .row.tsym .label { cursor: pointer; }
+  body.selecting .row.tsym { opacity: .35; }
+  body.selecting .row.tsym.sel, body.selecting .row.tsym.d1, body.selecting .row.tsym.d2, body.selecting .row.tsym.up { opacity: 1; }
+  .row .label:hover { background: var(--hover); }
+  .kids.closed { display: none; }
+
+  /* ---------- file columns ---------- */
+  #main { position: fixed; left: var(--explorer); right: 0; top: 0; bottom: 0; }
+  #toolbar { position: absolute; top: 0; left: 0; right: 0; height: 32px; padding: 6px 10px; border-bottom: 1px solid var(--rule); display: flex; gap: 14px; white-space: nowrap; overflow: hidden; }
+  #toolbar .grp { display: flex; gap: 4px; flex: none; }
+  #toolbar #stamp { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; }
+  #toolbar .muted { color: var(--gray); }
+  #cols { position: absolute; top: 33px; left: 0; right: 0; bottom: 0; display: flex; gap: var(--gap); padding: 0 16px; }
+  .col { flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 16px 0 40vh; scrollbar-width: thin; }
+
+  .card { background: var(--bg); border: 1px solid var(--rule); margin-bottom: 28px; }
+  .card.flash { outline: 4px solid var(--yellow); }
+  .card-head { padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+  .card-head .title { font-weight: 700; }
+  .card-head .mdoc { color: var(--gray); }
+  .card-body { padding: 2px 0 6px; }
+  .section { padding: 8px 10px 0; color: var(--gray); }
+  .section::before { content: "# "; }
+  .sym { margin: 2px 0; padding: 3px 10px; cursor: pointer; }
+  .sym:hover { background: var(--hover); }
+  .code { white-space: pre-wrap; word-break: break-word; }
+  .nm { font-weight: 700; }
+  .dec, .doc { color: var(--gray); }
+  .doc { white-space: pre-wrap; margin-top: 2px; }
+  .link { cursor: pointer; }
+  /* flow order: 1 = what goes in first */
+  .sym { position: relative; }
+  body.selecting .sym { padding-left: 38px; }
+  .ord { position: absolute; left: 8px; top: 4px; min-width: 1.6em; height: 1.6em; line-height: 1.45em; padding: 0 3px;
+         border: 1.5px solid var(--ink); border-radius: .8em; text-align: center; font-size: 11px; font-weight: 700; background: var(--bg); }
+  /* focus mode lays items out in flow order */
+  .col, .card-body { display: flex; flex-direction: column; }
+  .col > .card { flex: none; }
+  body.nodocs .doc, body.nodocs .card-head .mdoc { display: none; }
+  body.nofields .fields { display: none; }
+  body.nobodies .body { display: none; }
+  .body { margin: 4px 0 2px 2.2em; padding-left: 8px; border-left: 2px solid var(--gray); white-space: pre; overflow-x: auto; }
+  .stub { font-weight: 400; font-size: 11px; color: var(--gray); border: 1px dashed var(--gray); padding: 0 4px; margin-left: 6px; }
+  #toolbar a { color: inherit; text-decoration: none; padding: 0 2px; }
+  #toolbar a.on { font-weight: 700; text-decoration: underline; }
+
+  /* focus mode: only the clicked item and its relations stay */
+  body.selecting .sym:not(.sel):not(.d1):not(.d2):not(.up) { display: none; }
+  body.selecting .section, body.selecting .card-head .mdoc { display: none; }
+  .card.hidden { display: none; }
+  .sym.sel, .row.sel .label { background: var(--sel); }
+  .row.d1 .label { background: var(--d1); }
+  .row.d2 .label { background: var(--d2); }
+  .row.up .label { background: var(--up); }
+  /* on the canvas, related items show only the name that links them back */
+  .link.hl-sel { background: var(--sel); }   /* direct user: the clicked item's name */
+  .link.hl-via { background: var(--yellow); } /* downstream: the in-between item it goes through */
+  /* fallback when no linked name is visible: the item's own name in its explorer color */
+  .nm.own-d1 { background: var(--d1); } .nm.own-d2 { background: var(--d2); } .nm.own-up { background: var(--up); }
+
+
+  /* ---------- optional text panels ---------- */
+  .panel { position: absolute; background: var(--bg); border: 1px solid var(--rule); padding: 6px 10px; }
+  #legend { top: 42px; right: 10px; }
+  #legend .hl { padding: 0 3px; }
+  #info { bottom: 10px; left: 10px; max-width: 680px; display: none; }
+  body.nolegend #legend, body.noinfo #info { display: none !important; }
+  #info .chip { cursor: pointer; padding: 0 3px; margin-right: 6px; display: inline-block; }
+  #info .kind { color: var(--gray); }
+  /* highlighters are light, so text on them is always black */
+  .sym.sel, .row.sel .label, .row.d1 .label, .row.d2 .label, .row.up .label, .link.hl-sel, .link.hl-via,
+  .nm.own-d1, .nm.own-d2, .nm.own-up, #info .chip, .hl { color: #000; }
+  .sym.sel .doc, .sym.sel .stub, .sym.sel .muted, .sym.sel .body { color: #000; }
+  .sym.sel .ord { color: var(--ink); }
+  .lbl { display: block; margin-top: 3px; }
+  .ref { display: block; padding-left: 2ch; }
+  .stage { font-weight: 700; padding: 0 0 10px; order: -1; }
+  .files .link:hover, .doc .link:hover { text-decoration: underline; }
+  .muted { color: var(--gray); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  @media (max-width: 900px) {
+    #explorer { display: none; }
+    #main { left: 0; }
+    #cols { overflow-x: auto; }
+    .col { flex: 0 0 300px; }
+    #toolbar { overflow-x: auto; }
+  }
+</style>
+</head>
+<body class="nobodies nolegend noinfo">
+<nav id="explorer"></nav>
+
+<div id="main">
+  <div id="toolbar">
+    <span class="grp"><span class="muted">downstream:</span><button data-mode="direct">direct</button><button data-mode="all" class="on">all</button></span>
+    <span class="grp"><button data-toggle="fields" class="on">reads/writes</button><button data-toggle="docs" class="on">descriptions</button><button data-toggle="bodies">code</button><button data-toggle="legend">legend</button><button data-toggle="info">info</button></span>
+    <span class="grp muted" id="stamp"></span>
+  </div>
+  <div id="cols"></div>
+  <div id="legend" class="panel"></div>
+  <div id="info" class="panel"></div>
+</div>
+
+<script>
+const DATA = __DATA__;
+const $ = s => document.querySelector(s);
+const main = $("#main"), colsEl = $("#cols");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+let selected = null, mode = "all";
+const symEls = {}, treeRows = {}, cards = {};
+const HL = ["sel", "d1", "d2", "up"];
+let columns = [];
+
+// ---------- cards, one column per pipeline stage ----------
+const fileLink = f => `<span class="link" data-sym="file:${esc(f)}">${esc(f)}</span>`;
+const scriptLink = s => `<span class="link" data-sym="${esc(s)}:${esc(s)}">${esc(s)}</span>`;
+
+function symHTML(s) {
+  const lines = (label, xs, link) => xs.length ? `<span class="lbl muted">${label}</span>` + xs.map(x => `<span class="ref">${link(x)}</span>`).join("") : "";
+  const body = s.body ? `<div class="body">${esc(s.body)}</div>` : "";
+  let code;
+  if (s.kind === "script") {
+    const [before, after] = s.run.split(s.name);
+    code = `<span class="muted">$</span> ${esc(before)}<span class="nm">${esc(s.name)}</span>${esc(after)}` +
+      `<span class="fields files">${lines("reads", s.reads, fileLink)}${lines("runs first", s.imports, scriptLink)}${lines("writes", s.writes, fileLink)}</span>` + body;
+  } else if (s.kind === "file") {
+    const tag = s.outside ? "outside this repo" : s.ignored ? "not in git" : "";
+    code = `<span class="nm">${esc(s.name)}</span>` + (tag ? `<span class="stub">${tag}</span>` : "") +
+      `<span class="fields files">${lines("made by", s.madeBy, scriptLink)}</span>`;
+  } else if (s.kind === "function") {
+    code = `def <span class="nm">${esc(s.name)}</span>(${esc(s.params)})` + body;
+  } else {
+    code = `<span class="nm">${esc(s.name)}</span> = ${esc(s.value)}`;
+  }
+  return `<div class="code">${code}</div>` + (s.doc ? `<div class="doc">${esc(s.doc.split("\n")[0])}</div>` : "");
+}
+
+function buildColumns() {
+  columns = DATA.columns.map(c => {
+    const col = document.createElement("div");
+    col.className = "col";
+    col.innerHTML = `<div class="stage">${esc(c.title)}</div>`;
+    for (const f of c.cards) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="card-head"><div class="title">${esc(f.title)}</div></div>`;
+      const body = document.createElement("div");
+      body.className = "card-body";
+      for (const id of f.items) {
+        const d = document.createElement("div");
+        d.className = "sym"; d.dataset.id = id; d.tabIndex = 0; d.innerHTML = symHTML(DATA.symbols[id]);
+        symEls[id] = d;
+        body.appendChild(d);
+      }
+      card.appendChild(body);
+      col.appendChild(card);
+      cards[f.id] = card;
+    }
+    colsEl.appendChild(col);
+    return col;
+  });
+}
+
+// ---------- explorer ----------
+function buildExplorer() {
+  const nav = $("#explorer");
+  nav.innerHTML = `<div class="hd">${esc(DATA.root)}/</div>`;
+  const toggle = (row, kids) => {
+    kids.classList.toggle("closed");
+    row.querySelector(".caret").textContent = kids.classList.contains("closed") ? ">" : "v";
+  };
+  const walk = (nodes, depth, parent) => {
+    for (const n of nodes) {
+      const pad = `style="padding-left:${10 + depth * 16}px"`;
+      const row = document.createElement("div");
+      if (n.children) {
+        const open = true;
+        row.className = "row dir";
+        row.innerHTML = `<span ${pad}><span class="caret">${open ? "v" : ">"}</span><span class="label">${esc(n.name)}/</span></span>`;
+        const kids = document.createElement("div");
+        kids.className = "kids" + (open ? "" : " closed");
+        row.addEventListener("click", () => toggle(row, kids));
+        parent.appendChild(row); parent.appendChild(kids);
+        walk(n.children, depth + 1, kids);
+      } else if (n.card) {
+        row.className = "row mapped";
+        row.innerHTML = `<span ${pad}><span class="caret">></span><span class="label">${esc(n.name)}</span></span>`;
+        const kids = document.createElement("div");
+        kids.className = "kids closed";
+        (treeRows[`${n.card}:${n.card}`] ||= []).push(row);
+        row.querySelector(".caret").addEventListener("click", () => toggle(row, kids));
+        row.querySelector(".label").addEventListener("click", () => showCard(n.card));
+        parent.appendChild(row); parent.appendChild(kids);
+        for (const id of DATA.columns.flatMap(c => c.cards).find(c => c.id === n.card).items) {
+          const s = DATA.symbols[id];
+          if (s.kind === "script") continue;
+          const r = document.createElement("div");
+          r.className = "row tsym";
+          r.innerHTML = `<span style="padding-left:${10 + (depth + 1) * 16 + 19}px"><span class="label">${esc(s.name)}</span></span>`;
+          r.addEventListener("click", () => select(s.id, { reveal: true }));
+          kids.appendChild(r);
+          (treeRows[s.id] ||= []).push(r);
+        }
+      } else {
+        const id = n.symbol;
+        row.className = id ? "row tsym" : "row other";
+        row.innerHTML = `<span ${pad}><span class="caret"></span><span class="label">${esc(n.name)}</span></span>`;
+        if (id) { row.addEventListener("click", () => select(id, { reveal: true })); (treeRows[id] ||= []).push(row); }
+        parent.appendChild(row);
+      }
+    }
+  };
+  walk(DATA.tree, 0, nav);
+}
+
+function showCard(mod) {
+  if (selected) select(null);
+  const card = cards[mod], col = card.parentElement;
+  col.scrollTo({ top: card.offsetTop - 16, behavior: "smooth" });
+  card.classList.add("flash");
+  setTimeout(() => card.classList.remove("flash"), 900);
+}
+
+// ---------- selection ----------
+const usersOf = {}, usesOf = {};
+for (const e of DATA.edges) { (usersOf[e.used] ||= []).push(e); (usesOf[e.user] ||= []).push(e); }
+
+function mark(id, cls) {
+  symEls[id].classList.add(cls);
+  for (const r of treeRows[id] || []) r.classList.add(cls);
+}
+
+// Keep an item at the same spot on screen across a show/hide, so nothing jumps.
+function pin(id) {
+  const el = symEls[id];
+  if (!el || !el.offsetParent) return null;
+  const col = el.closest(".col");
+  const top = el.getBoundingClientRect().top - col.getBoundingClientRect().top;
+  if (top < -el.offsetHeight || top > col.clientHeight) return null;  // off screen: scroll to it instead
+  return { el, col, top };
+}
+function restore(pinned) {
+  if (!pinned || !pinned.el.offsetParent) return;
+  const now = pinned.el.getBoundingClientRect().top - pinned.col.getBoundingClientRect().top;
+  const want = pinned.col.scrollTop + now - pinned.top;
+  if (want < 0) {
+    // not enough content above it: pad the column top instead of letting it jump
+    pinned.col.style.paddingTop = 16 - want + "px";
+    pinned.col.scrollTop = 0;
+  } else pinned.col.scrollTop = want;
+}
+
+// a marked name only counts if the docstrings/fields toggles leave it on screen
+const shown = x => !(document.body.classList.contains("nodocs") && x.closest(".doc")) &&
+                   !(document.body.classList.contains("nofields") && x.closest(".fields"));
+
+function select(id, { reveal = false } = {}) {
+  const anchorId = id || selected;
+  const pinned = reveal ? null : pin(anchorId);
+  selected = id;
+  for (const c of columns) c.style.paddingTop = "";
+  document.body.classList.toggle("selecting", !!id);
+  for (const el of [...Object.values(symEls), ...Object.values(treeRows).flat()]) el.classList.remove(...HL);
+  document.querySelectorAll(".link.hl-sel, .link.hl-via").forEach(x => x.classList.remove("hl-sel", "hl-via"));
+  document.querySelectorAll(".nm.own-d1, .nm.own-d2, .nm.own-up").forEach(x => x.classList.remove("own-d1", "own-d2", "own-up"));
+  document.querySelectorAll(".ord").forEach(x => x.remove());
+  document.querySelectorAll(".sym, .card").forEach(x => { x.style.order = ""; });
+
+  if (!id) {
+    $("#info").style.display = "none";
+    for (const c of Object.values(cards)) c.classList.remove("hidden");
+    restore(pinned);
+    return;
+  }
+
+  const depth = { [id]: 0 }, queue = [id];
+  while (queue.length) {
+    const cur = queue.shift();
+    if (mode === "direct" && depth[cur] >= 1) continue;
+    for (const e of usersOf[cur] || []) if (!(e.user in depth)) { depth[e.user] = depth[cur] + 1; queue.push(e.user); }
+  }
+  const ups = usesOf[id] || [];
+  for (const [sid, dpt] of Object.entries(depth)) mark(sid, dpt === 0 ? "sel" : dpt === 1 ? "d1" : "d2");
+  for (const e of ups) if (!(e.used in depth)) mark(e.used, "up");
+  numberFlow(id, depth, ups);
+  // magenta means the clicked item, so its name is marked wherever it appears
+  for (const [sid, dpt] of Object.entries(depth)) {
+    if (dpt === 1) symEls[sid].querySelectorAll(`.link[data-sym="${id}"]`).forEach(x => x.classList.add("hl-sel"));
+    // downstream: yellow on the name of the item one step closer that it goes through
+    else if (dpt > 1) for (const e of usesOf[sid] || [])
+      if (depth[e.used] === dpt - 1)
+        symEls[sid].querySelectorAll(`.link[data-sym="${e.used}"]`).forEach(x => x.classList.add("hl-via"));
+  }
+  // the link is a call or use in the body, so the name isn't in the signature.
+  // First choice: yellow on another related item the signature does show (decide -> Decision).
+  // Last resort: the item's own name, same faint color as the explorer.
+  for (const [sid, dpt] of Object.entries(depth)) {
+    if (dpt === 0 || [...symEls[sid].querySelectorAll(".link.hl-sel, .link.hl-via")].some(shown)) continue;
+    const vias = [...symEls[sid].querySelectorAll(".link[data-sym]")]
+      .filter(x => shown(x) && x.dataset.sym !== sid && depth[x.dataset.sym] >= 1 && depth[x.dataset.sym] <= dpt);
+    const best = Math.min(...vias.map(x => depth[x.dataset.sym]));
+    const picked = vias.filter(x => depth[x.dataset.sym] === best);
+    if (picked.length) picked.forEach(x => x.classList.add("hl-via"));
+    else symEls[sid].querySelector(".nm").classList.add(dpt === 1 ? "own-d1" : "own-d2");
+  }
+  // what the clicked item consumes: faint cyan on its name, unless it is also downstream
+  for (const e of ups) if (!(e.used in depth)) symEls[e.used].querySelector(".nm").classList.add("own-up");
+  for (const c of Object.values(cards)) c.classList.toggle("hidden", !c.querySelector(".sym.sel, .sym.d1, .sym.d2, .sym.up"));
+
+  // clicked item stays put; other columns start at their first related item
+  columns.forEach((c, i) => { if (!pinned || c !== pinned.col) c.scrollTop = 0; });
+  if (pinned) restore(pinned);
+  else {
+    const el = symEls[id], col = el.closest(".col");
+    col.scrollTop = el.offsetTop - col.clientHeight * 0.3;
+  }
+
+  const s = DATA.symbols[id];
+  const kindOf = (u, v) => (DATA.edges.find(e => e.user === u && e.used === v) || {}).kind;
+  const chip = (sid, cls, kind) => `<span class="chip" style="background:var(--${cls})" data-sym="${sid}">${esc(DATA.symbols[sid].name)}</span>` +
+    (kind ? `<span class="kind">${kind}</span> ` : "");
+  const direct = Object.keys(depth).filter(k => depth[k] === 1);
+  const far = Object.keys(depth).filter(k => depth[k] > 1);
+  $("#info").innerHTML =
+    `<div><span style="background:var(--sel);font-weight:700">${esc(s.name)}</span> <span class="kind">${esc(s.kind)}${s.kind === "file" ? "" : " in " + esc(s.module)}</span></div>` +
+    `<div>used by ${direct.length} directly: ${direct.map(d => chip(d, "d1", kindOf(d, id))).join("") || "none"}</div>` +
+    (mode === "all" ? `<div>${far.length} more, 2+ steps away: ${far.map(d => chip(d, "d2")).join("") || "none"}</div>` : "") +
+    `<div>uses ${ups.length}: ${ups.map(e => chip(e.used, "up", e.kind)).join("") || "none"}</div>`;
+  $("#info").style.display = "block";
+}
+
+// Order data moves in: what the clicked item takes in, then the item, then what it
+// returns, then whatever uses it, step by step. Producers of a clicked type come first.
+function numberFlow(id, depth, ups) {
+  const rank = {};
+  const inputs = ups.filter(e => e.kind !== "output").map(e => e.used);
+  const outputs = ups.filter(e => e.kind === "output").map(e => e.used);
+  const producers = (usersOf[id] || []).filter(e => e.kind === "output" && depth[e.user] === 1).map(e => e.user);
+  const self = inputs.length || producers.length ? 2 : 1;
+  const off = outputs.length ? 1 : 0;
+  for (const u of [...inputs, ...producers]) rank[u] = 1;
+  rank[id] = self;
+  for (const u of outputs) if (!(u in rank)) rank[u] = self + 1;
+  for (const [sid, d] of Object.entries(depth)) if (d > 0 && !(sid in rank)) rank[sid] = self + off + d;
+  const steps = [...new Set(Object.values(rank))].sort((a, b) => a - b);
+  const circle = n => Object.assign(document.createElement("span"), { className: "ord", textContent: n });
+  const cardStep = new Map();
+  for (const [sid, r] of Object.entries(rank)) {
+    const n = steps.indexOf(r) + 1, el = symEls[sid], card = el.closest(".card");
+    el.prepend(circle(n));
+    el.style.order = n;
+    cardStep.set(card, Math.min(cardStep.get(card) ?? n, n));
+  }
+  for (const [card, n] of cardStep) card.style.order = n;
+}
+
+// ---------- input ----------
+colsEl.addEventListener("click", ev => {
+  const link = ev.target.closest("[data-sym]");
+  const sym = ev.target.closest(".sym");
+  if (link) select(link.dataset.sym, { reveal: !symEls[link.dataset.sym].offsetParent });
+  else if (sym) select(sym.dataset.id === selected ? null : sym.dataset.id);
+  else if (!ev.target.closest(".card")) select(null);
+});
+$("#info").addEventListener("click", ev => { const c = ev.target.closest("[data-sym]"); if (c) select(c.dataset.sym); });
+$("#toolbar").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.mode) {
+    mode = b.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b));
+    if (selected) select(selected);
+  }
+  if (b.dataset.toggle) {
+    b.classList.toggle("on");
+    const cls = { fields: "nofields", docs: "nodocs", bodies: "nobodies", legend: "nolegend", info: "noinfo" }[b.dataset.toggle];
+    const pinned = pin(selected);
+    document.body.classList.toggle(cls, !b.classList.contains("on"));
+    if (selected) select(selected);  // which names are visible changed, so redo the marks
+    restore(pinned);
+  }
+});
+addEventListener("keydown", ev => {
+  if (ev.key === "Escape") select(null);
+  if (ev.key === "Enter" && ev.target.classList.contains("sym")) ev.target.click();
+});
+
+// ---------- start ----------
+$("#stamp").textContent = `${Object.keys(DATA.symbols).length} items, ${DATA.edges.length} links. Click anything to see what it uses and what uses it.`;
+$("#legend").innerHTML =
+  `<div><span class="hl" style="background:var(--sel)">clicked</span></div>` +
+  `<div><span class="hl" style="background:var(--d1)">uses it, or is made by it</span></div>` +
+  `<div><span class="hl" style="background:var(--d2)">downstream, 2+ steps</span></div>` +
+  `<div><span class="hl" style="background:var(--up)">what it uses</span></div>`;
+buildColumns();
+buildExplorer();
+</script>
+</body>
+</html>

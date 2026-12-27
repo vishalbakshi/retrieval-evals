@@ -1,0 +1,192 @@
+{
+ "001": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says really frustrating, rejects transfer, presses for refund"
+ },
+ "002": {
+  "label": "YES",
+  "sure": false,
+  "why": "Pushes back on refusal, but politely"
+ },
+ "003": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says really disappointing and presses against refusal"
+ },
+ "004": {
+  "label": "NO",
+  "sure": true,
+  "why": "Plain agreement"
+ },
+ "005": {
+  "label": "YES",
+  "sure": false,
+  "why": "Objects and asks for exception; mild tone"
+ },
+ "006": {
+  "label": "YES",
+  "sure": true,
+  "why": "No explanation for hours, calls delay unacceptable"
+ },
+ "007": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "008": {
+  "label": "YES",
+  "sure": false,
+  "why": "Keeps pressing for resolution after apparent refusal; polite"
+ },
+ "009": {
+  "label": "NO",
+  "sure": false,
+  "why": "Mostly a clarifying question, slight pushback"
+ },
+ "010": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says really frustrated, pushes agent on lookup"
+ },
+ "011": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "012": {
+  "label": "YES",
+  "sure": false,
+  "why": "Thanks agent but wishes compensation were more"
+ },
+ "013": {
+  "label": "YES",
+  "sure": true,
+  "why": "Complains agent only quotes policies"
+ },
+ "014": {
+  "label": "NO",
+  "sure": false,
+  "why": "Slightly skeptical, but mainly a new request"
+ },
+ "015": {
+  "label": "YES",
+  "sure": true,
+  "why": "Wants to file complaint about unfair policy"
+ },
+ "016": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "017": {
+  "label": "NO",
+  "sure": false,
+  "why": "Frustrated, but at own mistake, and apologises"
+ },
+ "018": {
+  "label": "YES",
+  "sure": true,
+  "why": "Frustrated at repeating the customer ID"
+ },
+ "019": {
+  "label": "YES",
+  "sure": false,
+  "why": "Says so frustrating, but target is unclear situation"
+ },
+ "020": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "021": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says process is getting quite frustrating"
+ },
+ "022": {
+  "label": "YES",
+  "sure": true,
+  "why": "Calls it really poor customer service"
+ },
+ "023": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated with the delay, apologises to agent"
+ },
+ "024": {
+  "label": "YES",
+  "sure": true,
+  "why": "Calls service ridiculous and unacceptable"
+ },
+ "025": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says agent is not helping at all"
+ },
+ "026": {
+  "label": "YES",
+  "sure": true,
+  "why": "Rejects transfer and repeats refund demand"
+ },
+ "027": {
+  "label": "YES",
+  "sure": true,
+  "why": "Presses against refusal, threatens complaint"
+ },
+ "028": {
+  "label": "YES",
+  "sure": false,
+  "why": "Resists transfer and presses again; no overt frustration"
+ },
+ "029": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "030": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says so frustrating, wants a human quickly"
+ },
+ "031": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated, but partly at not finding own email"
+ },
+ "032": {
+  "label": "YES",
+  "sure": false,
+  "why": "Objects to refusal, though polite pleading"
+ },
+ "033": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at damaged delivery, not at agent"
+ },
+ "034": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says so frustrating and gives up on request"
+ },
+ "035": {
+  "label": "YES",
+  "sure": true,
+  "why": "Sarcastic thanks for nothing"
+ },
+ "036": {
+  "label": "NO",
+  "sure": true,
+  "why": "Thanks the agent"
+ },
+ "037": {
+  "label": "YES",
+  "sure": false,
+  "why": "Frustrated at flight delay in opening message, not clearly at agent"
+ },
+ "038": {
+  "label": "YES",
+  "sure": false,
+  "why": "Mild doubt that agent will help"
+ }
+}

@@ -1,0 +1,3002 @@
+{
+ "001": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Statement about a field of study, no time reference."
+ },
+ "002": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives only a recording place, no date."
+ },
+ "003": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Marriage claim without any date."
+ },
+ "004": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Casting claim without any date."
+ },
+ "005": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes show type only."
+ },
+ "006": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Never' is not a date or year."
+ },
+ "007": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says he is a person."
+ },
+ "008": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Recording music, no time given."
+ },
+ "009": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cast claim with no release year."
+ },
+ "010": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Adaptation source only, no date."
+ },
+ "011": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions world history but no date."
+ },
+ "012": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Nomination stated without a year."
+ },
+ "013": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic claim only."
+ },
+ "014": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 1985."
+ },
+ "015": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Dozen' is part of a title, no date."
+ },
+ "016": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives full date October 25, 2002."
+ },
+ "017": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 2010."
+ },
+ "018": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States release in 1986."
+ },
+ "019": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "'First album' is an order, not a date."
+ },
+ "020": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Food claim with no time reference."
+ },
+ "021": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Earnings claim with no date."
+ },
+ "022": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "'Four times' is a count, not a date."
+ },
+ "023": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Only a weekday, Sunday, with no specific date."
+ },
+ "024": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Travel claim without a date."
+ },
+ "025": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Competition claim without a date."
+ },
+ "026": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Sentence mentioned without a date."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Eight' is part of a title, no date."
+ },
+ "028": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Ownership claim, numerals are in names."
+ },
+ "029": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives full date August 11, 1991."
+ },
+ "030": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Claim about being real, no date."
+ },
+ "031": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Chemistry claim with no date."
+ },
+ "032": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Nationality claim with no date."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Music video appearance without a date."
+ },
+ "034": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'At least one' is a count, not a date."
+ },
+ "035": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Award-winning description without a year."
+ },
+ "036": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Sequel claim without a date."
+ },
+ "037": {
+  "label": "YES",
+  "score": 0.88,
+  "sure": false,
+  "why": "Year 1980 appears in the film title's parenthetical."
+ },
+ "038": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "039": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Song and album named without a date."
+ },
+ "040": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Source series named without a date."
+ },
+ "041": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Hosting claim with no date."
+ },
+ "042": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Classification claim with no date."
+ },
+ "043": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "044": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Naming claim with no date."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Award claim without a year."
+ },
+ "046": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Definition with no time reference."
+ },
+ "047": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic claim only."
+ },
+ "048": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names producer and director, no year."
+ },
+ "049": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Border claim with no date."
+ },
+ "050": {
+  "label": "YES",
+  "score": 0.89,
+  "sure": false,
+  "why": "Year 2017 appears in the film title's parenthetical."
+ },
+ "051": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Constitution claim with no date."
+ },
+ "052": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Three' counts regions, not a date."
+ },
+ "053": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Induction stated without a year."
+ },
+ "054": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Role claim with no date."
+ },
+ "055": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Release mentioned without when."
+ },
+ "056": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Two' counts series, not a date."
+ },
+ "057": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Albums released, no date given."
+ },
+ "058": {
+  "label": "NO",
+  "score": 0.11,
+  "sure": true,
+  "why": "Renaissance is a broad era, not a specific year."
+ },
+ "059": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "TV appearance without a date."
+ },
+ "060": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Acting claim with no date."
+ },
+ "061": {
+  "label": "NO",
+  "score": 0.42,
+  "sure": false,
+  "why": "'1990s' is a decade, not a specific year."
+ },
+ "062": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Temple location only, no date."
+ },
+ "063": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "States '1984 film'."
+ },
+ "064": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Dawn' is part of a game title."
+ },
+ "065": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "066": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "'First named' gives order, not a date."
+ },
+ "067": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that it is a series."
+ },
+ "068": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Nomination stated without a year."
+ },
+ "069": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States release in 2016."
+ },
+ "070": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Creator claim with no date."
+ },
+ "071": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "072": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Medical claim with no date."
+ },
+ "073": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "074": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'Zero' counts middle names, not a date."
+ },
+ "075": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Award claim with no year."
+ },
+ "076": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Identity claim with no date."
+ },
+ "077": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes the medium, no date."
+ },
+ "078": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Historical rule stated without a date."
+ },
+ "079": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Nickname claim with no date."
+ },
+ "080": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 1797."
+ },
+ "081": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that it is a movie."
+ },
+ "082": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that he boxed."
+ },
+ "083": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "'50 First Dates' is a title, not a calendar date."
+ },
+ "084": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives a place, no date."
+ },
+ "085": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation claim with no date."
+ },
+ "086": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic claim only."
+ },
+ "087": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Film appearances named without years."
+ },
+ "088": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Middle name claim with no date."
+ },
+ "089": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives full date June 25th, 1979."
+ },
+ "090": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says he is a person."
+ },
+ "091": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic claim only."
+ },
+ "092": {
+  "label": "YES",
+  "score": 0.81,
+  "sure": false,
+  "why": "Names the year 2000, though only as a bound."
+ },
+ "093": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "'3' is part of a film title."
+ },
+ "094": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Economic description with no date."
+ },
+ "095": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Product claim with no date."
+ },
+ "096": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Claim about winning, no date."
+ },
+ "097": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States founding in 1979."
+ },
+ "098": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "License claim with no date."
+ },
+ "099": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that it was a song."
+ },
+ "100": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Director's gender only, no date."
+ },
+ "101": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "May appears only in a film title, not a date."
+ },
+ "102": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions Emmy nominations with no date or year."
+ },
+ "103": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives full birth date April 10, 1976."
+ },
+ "104": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes islands with no time reference."
+ },
+ "105": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a criminal charge without any date."
+ },
+ "106": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Only the vague word today, no specific date."
+ },
+ "107": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States the telenovela's writer, no date."
+ },
+ "108": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "General statement about ice hockey, no date."
+ },
+ "109": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States team's league, no date."
+ },
+ "110": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he co-founded a band, no date."
+ },
+ "111": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives birth year 1959."
+ },
+ "112": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Statement about religion with no date."
+ },
+ "113": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Number three counts awards, not a date."
+ },
+ "114": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a show type, no date."
+ },
+ "115": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States source novel, no date."
+ },
+ "116": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions critical reception, no date."
+ },
+ "117": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions singer ranking, no date."
+ },
+ "118": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives release year 1993."
+ },
+ "119": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives death year 1977."
+ },
+ "120": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Statement about comedy, no date."
+ },
+ "121": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "35th is an ordinal for president, not a date."
+ },
+ "122": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "States the year 2005 for reviews."
+ },
+ "123": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes Boston's location, no date."
+ },
+ "124": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Population share only, no date."
+ },
+ "125": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a workforce, no date."
+ },
+ "126": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Plot statement with no date."
+ },
+ "127": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "III is a sequel number, not a date."
+ },
+ "128": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Names the 2015 Champions League Final."
+ },
+ "129": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives full end date May 19, 1994."
+ },
+ "130": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes phalanx use, no date."
+ },
+ "131": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Follower comparison with no date."
+ },
+ "132": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names producers only, no date."
+ },
+ "133": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Gives only a decade, 1970s, not a specific year."
+ },
+ "134": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States occupation, no date."
+ },
+ "135": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a location, no date."
+ },
+ "136": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes an order's interests, no date."
+ },
+ "137": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States nationality, no date."
+ },
+ "138": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes film genre, no date."
+ },
+ "139": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States occupation, no date."
+ },
+ "140": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a star's nationality, no date."
+ },
+ "141": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions an elected official, no date."
+ },
+ "142": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives full birth date November 26, 1977."
+ },
+ "143": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions shareholding with no date."
+ },
+ "144": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives place of murders, no date."
+ },
+ "145": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Medical description with no date."
+ },
+ "146": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Ancient is a vague era, not a date."
+ },
+ "147": {
+  "label": "NO",
+  "score": 0.39,
+  "sure": false,
+  "why": "Gives only a decade, 1990s, not a specific year."
+ },
+ "148": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives full birth date June 28, 1948."
+ },
+ "149": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a movie appearance, no date."
+ },
+ "150": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States membership, no date."
+ },
+ "151": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Career statement with no date."
+ },
+ "152": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "The number 1 is a population, not a date."
+ },
+ "153": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives award year 1984."
+ },
+ "154": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a work's type, no date."
+ },
+ "155": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a TV series, no date."
+ },
+ "156": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a British drama, no date."
+ },
+ "157": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives headquarters location, no date."
+ },
+ "158": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes Pluto's size, no date."
+ },
+ "159": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a Grammy win without a year."
+ },
+ "160": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Linguistic description with no date."
+ },
+ "161": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Film series statement, no date."
+ },
+ "162": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States film genre, no date."
+ },
+ "163": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names the film's star, no date."
+ },
+ "164": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States show's nationality, no date."
+ },
+ "165": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States occupation, no date."
+ },
+ "166": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Gives birthplace but no birth date."
+ },
+ "167": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States occupation, no date."
+ },
+ "168": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives birth year 1701."
+ },
+ "169": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "240,000 is an object count, not a date."
+ },
+ "170": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Gives explicit years 1914-1935."
+ },
+ "171": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States he is a person, no date."
+ },
+ "172": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "First refers to series order, not a date."
+ },
+ "173": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic statement with no date."
+ },
+ "174": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a national tree, no date."
+ },
+ "175": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a nomination without a year."
+ },
+ "176": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Two counts works, not a date."
+ },
+ "177": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Character description with no date."
+ },
+ "178": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Comic book statement with no date."
+ },
+ "179": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States nationality and occupation, no date."
+ },
+ "180": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a film role, no date."
+ },
+ "181": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Names the 1960 presidential election."
+ },
+ "182": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Four counts character groups, not a date."
+ },
+ "183": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Award title includes the year 2014."
+ },
+ "184": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Says first country, but gives no date."
+ },
+ "185": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives reign years 1611 to 1632."
+ },
+ "186": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives establishment year 2005."
+ },
+ "187": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Twenty One is a band name, not a date."
+ },
+ "188": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a television role, no date."
+ },
+ "189": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a former title, no date."
+ },
+ "190": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Succession statement without any date."
+ },
+ "191": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Gives film year 1937."
+ },
+ "192": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions co-stars, no date."
+ },
+ "193": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a nomination without a year."
+ },
+ "194": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Twice counts wins, no date given."
+ },
+ "195": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Days of Future Past is a title, not a date."
+ },
+ "196": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a film role, no date."
+ },
+ "197": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a television series, no date."
+ },
+ "198": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Two World Cups counted without years."
+ },
+ "199": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "States until 2011, an explicit year."
+ },
+ "200": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions funding source, no date."
+ },
+ "201": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Gives only a decade, the 1980s, not a specific year."
+ },
+ "202": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions Beatles sales by RIAA metrics, no date."
+ },
+ "203": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Third volume is an ordinal, not a date."
+ },
+ "204": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Being a baby gives no date or year."
+ },
+ "205": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says he supports charities."
+ },
+ "206": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Names the Renaissance era but no date or year."
+ },
+ "207": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states nationality."
+ },
+ "208": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Contemporary is vague and no date is given."
+ },
+ "209": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says Zeus is an angel."
+ },
+ "210": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The number 10 is part of a film title."
+ },
+ "211": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says Julius Caesar is a book."
+ },
+ "212": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a video game."
+ },
+ "213": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names the network but not when it aired."
+ },
+ "214": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a company division."
+ },
+ "215": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Multiple Wimbledons mentioned without any years."
+ },
+ "216": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 1793 explicitly."
+ },
+ "217": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes sibling relationships."
+ },
+ "218": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes a comedy style."
+ },
+ "219": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "220": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "The year 1968 appears in the film's identifier."
+ },
+ "221": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions a festival premiere without saying when."
+ },
+ "222": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States March 2010 explicitly."
+ },
+ "223": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 2017 explicitly."
+ },
+ "224": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says Ronin is a film."
+ },
+ "225": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "November is only part of a film title."
+ },
+ "226": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says never hit a home run, no date."
+ },
+ "227": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a team but no years."
+ },
+ "228": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a soap opera, no date."
+ },
+ "229": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a film's nationality."
+ },
+ "230": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "States the year 1969 explicitly."
+ },
+ "231": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only links an actress to a film series."
+ },
+ "232": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a director."
+ },
+ "233": {
+  "label": "NO",
+  "score": 0.36,
+  "sure": false,
+  "why": "Gives only a decade, the 2010s, not a specific year."
+ },
+ "234": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes succession of networks without dates."
+ },
+ "235": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "236": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only credits a film composer."
+ },
+ "237": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "238": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Mentions lacking a precise date, gives none."
+ },
+ "239": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Three years is a duration, not a date."
+ },
+ "240": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names who portrayed a character."
+ },
+ "241": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a series genre."
+ },
+ "242": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives a place, not a time."
+ },
+ "243": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says he directed a work."
+ },
+ "244": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes palace decoration."
+ },
+ "245": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only discusses psychological findings."
+ },
+ "246": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states nationality and occupation."
+ },
+ "247": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Yet to be released gives no actual date."
+ },
+ "248": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "249": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only gives an alternative term."
+ },
+ "250": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes the writer's gender."
+ },
+ "251": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions supporting roles."
+ },
+ "252": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says Journey is a band."
+ },
+ "253": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Refused to ever act, no date given."
+ },
+ "254": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a cast member."
+ },
+ "255": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions naturalization without a date."
+ },
+ "256": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions contributions to aerodynamics."
+ },
+ "257": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes rivers in Ethiopia."
+ },
+ "258": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a band role."
+ },
+ "259": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes diet content."
+ },
+ "260": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only says CP affects people."
+ },
+ "261": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions co-founding a band without a date."
+ },
+ "262": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions a film appearance."
+ },
+ "263": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes an actress, no date."
+ },
+ "264": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a company he worked with."
+ },
+ "265": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only credits an editor."
+ },
+ "266": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a co-star."
+ },
+ "267": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Millions is a sales count, not a date."
+ },
+ "268": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a location."
+ },
+ "269": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a series genre."
+ },
+ "270": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a board membership."
+ },
+ "271": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions band membership."
+ },
+ "272": {
+  "label": "YES",
+  "score": 0.88,
+  "sure": true,
+  "why": "States a calendar date, March 10, though without a year."
+ },
+ "273": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only lists cast members."
+ },
+ "274": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names an author."
+ },
+ "275": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states nationality."
+ },
+ "276": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a director."
+ },
+ "277": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a first name."
+ },
+ "278": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "279": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only makes a geographic claim."
+ },
+ "280": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only denies an occupation."
+ },
+ "281": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states where albums sold."
+ },
+ "282": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a home venue."
+ },
+ "283": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes a planet's composition."
+ },
+ "284": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 1954 explicitly."
+ },
+ "285": {
+  "label": "NO",
+  "score": 0.2,
+  "sure": false,
+  "why": "Names only the month October, no day or year."
+ },
+ "286": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only discusses a character's ability."
+ },
+ "287": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a cast member."
+ },
+ "288": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a country of origin."
+ },
+ "289": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions academic disciplines."
+ },
+ "290": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only describes an empire's strength."
+ },
+ "291": {
+  "label": "NO",
+  "score": 0.31,
+  "sure": false,
+  "why": "Gives only a decade, the seventies, not a year."
+ },
+ "292": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a place of origin."
+ },
+ "293": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Five is a count of majors, not a date."
+ },
+ "294": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only mentions refusing a role."
+ },
+ "295": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Mentions birth but gives no date."
+ },
+ "296": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "297": {
+  "label": "NO",
+  "score": 0.32,
+  "sure": false,
+  "why": "The 1900's is a century or decade, not specific."
+ },
+ "298": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only makes a geographic claim."
+ },
+ "299": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states an occupation."
+ },
+ "300": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only names a cast member."
+ },
+ "301": {
+  "label": "NO",
+  "score": 0.36,
+  "sure": false,
+  "why": "Only the month October is given, no day or year."
+ },
+ "302": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a show's subject, with no time reference."
+ },
+ "303": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that Led Zeppelin is a band."
+ },
+ "304": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "\"In a week\" is a duration, not a date."
+ },
+ "305": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Names a first single without saying when."
+ },
+ "306": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Names a debut album without a release date."
+ },
+ "307": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns distance between states, no time reference."
+ },
+ "308": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that the film features actors."
+ },
+ "309": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The number 3 is part of a film title."
+ },
+ "310": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that it is a TV series."
+ },
+ "311": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "\"Morning\" describes the program type, not a date."
+ },
+ "312": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns religious influence, no time reference."
+ },
+ "313": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Ancient Greeks suggests an era, not a date."
+ },
+ "314": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film's character, with no date."
+ },
+ "315": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions a streak record without saying when."
+ },
+ "316": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says she has been on TV, no date."
+ },
+ "317": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that Kafka stars an actor."
+ },
+ "318": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a feud with no time given."
+ },
+ "319": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lists art forms, with no date."
+ },
+ "320": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "\"Used to\" is vague past, not a date."
+ },
+ "321": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a genre, with no date."
+ },
+ "322": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film appearance without a date."
+ },
+ "323": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Says she was born but not when."
+ },
+ "324": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lists films produced, without any years."
+ },
+ "325": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "\"Annual\" gives frequency, not a specific date."
+ },
+ "326": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "\"19th\" numbers the summit, not a date."
+ },
+ "327": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns a middle name, no time reference."
+ },
+ "328": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns declining movie roles, no date."
+ },
+ "329": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions poverty without any time given."
+ },
+ "330": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he has been in films, no date."
+ },
+ "331": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Mentions a candidacy without saying when."
+ },
+ "332": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film role, with no date."
+ },
+ "333": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he acted in movies, no date."
+ },
+ "334": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the year 2014 for the renewal."
+ },
+ "335": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes terrain, with no time reference."
+ },
+ "336": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Says it was released but not when."
+ },
+ "337": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that Hitchcock is a person."
+ },
+ "338": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives the full date June 16, 2012."
+ },
+ "339": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "The only number is an amount of money."
+ },
+ "340": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes tunnel lining, with no date."
+ },
+ "341": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Showtime is a network, not a time."
+ },
+ "342": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film role without a year."
+ },
+ "343": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only an occupation."
+ },
+ "344": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions founding membership without a date."
+ },
+ "345": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only an occupation."
+ },
+ "346": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives January 1977 as the incorporation date."
+ },
+ "347": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions a breakthrough role without saying when."
+ },
+ "348": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a character, with no date."
+ },
+ "349": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions academic study, with no date."
+ },
+ "350": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names music genres played, with no date."
+ },
+ "351": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "\"First\" gives order, not a date."
+ },
+ "352": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions attending an event without a date."
+ },
+ "353": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes an economy, with no date."
+ },
+ "354": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns software, with no time reference."
+ },
+ "355": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only a film's nationality."
+ },
+ "356": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Counts four titles but names no years."
+ },
+ "357": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film role without a date."
+ },
+ "358": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "\"Teen\" describes the audience, not a date."
+ },
+ "359": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "\"Fourth\" orders the album, no date given."
+ },
+ "360": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "\"Days of Future Past\" is only a title."
+ },
+ "361": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only an occupation."
+ },
+ "362": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only an occupation."
+ },
+ "363": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a past occupation without a date."
+ },
+ "364": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Nine counts records, not a date."
+ },
+ "365": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "4chan is a site name, not a date."
+ },
+ "366": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "\"3 months\" is a duration, not a date."
+ },
+ "367": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Names the year 2017 for the MLB draft."
+ },
+ "368": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he directed a movie, no date."
+ },
+ "369": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States band membership without a date."
+ },
+ "370": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns a sport played, with no date."
+ },
+ "371": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions an award without its year."
+ },
+ "372": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Gives cause of death but not when."
+ },
+ "373": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Gives the years 1999 and 2002."
+ },
+ "374": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "\"At one point\" is vague, no date given."
+ },
+ "375": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "\"Has since\" is vague, no date given."
+ },
+ "376": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Concerns colonial history without any date."
+ },
+ "377": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that she performed."
+ },
+ "378": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a location, with no date."
+ },
+ "379": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives the full date November 4, 2016."
+ },
+ "380": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Gives the years 2003-04 for the relaunch."
+ },
+ "381": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a film role without a date."
+ },
+ "382": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns an abbreviation, with no date."
+ },
+ "383": {
+  "label": "NO",
+  "score": 0.4,
+  "sure": false,
+  "why": "Birth date narrowed only to July, no day or year."
+ },
+ "384": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns patronage, with no date."
+ },
+ "385": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions co-founding a website without a date."
+ },
+ "386": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns a film appearance, with no date."
+ },
+ "387": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says only that the work is written."
+ },
+ "388": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns film appearances, with no date."
+ },
+ "389": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States only an occupation."
+ },
+ "390": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States birth in the year 1984."
+ },
+ "391": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns territory, with no date."
+ },
+ "392": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Names a historical war but no date."
+ },
+ "393": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "\"43 million years\" is a length, not a date."
+ },
+ "394": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes an agency's task, with no date."
+ },
+ "395": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Says it was released but not when."
+ },
+ "396": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Mentions a marriage without a date."
+ },
+ "397": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "\"Annually\" gives frequency, not a specific date."
+ },
+ "398": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Mentions world history without any date."
+ },
+ "399": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "\"Initially\" is vague, no date given."
+ },
+ "400": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Concerns store locations, with no date."
+ },
+ "401": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Only an actress and a title; Thirteenth is not a date."
+ },
+ "402": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Compares play lengths; no date or year."
+ },
+ "403": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States authorship only, no date."
+ },
+ "404": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says it is a televised show, no date."
+ },
+ "405": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names a director only, no date."
+ },
+ "406": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a profession only, no date."
+ },
+ "407": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes influence, no time reference."
+ },
+ "408": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Occupation and nationality only, no date."
+ },
+ "409": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he is a fish, no date."
+ },
+ "410": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes Sully as media, no date."
+ },
+ "411": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a film exists, no date."
+ },
+ "412": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Film and actor only, no date."
+ },
+ "413": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Geographic spread only, no date."
+ },
+ "414": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The number 2 is a chapter, not a date."
+ },
+ "415": {
+  "label": "YES",
+  "score": 0.61,
+  "sure": false,
+  "why": "September 11 is a calendar date, though used as event name."
+ },
+ "416": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States release year 2012."
+ },
+ "417": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Hemisphere of origin only, no date."
+ },
+ "418": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he is a person, no date."
+ },
+ "419": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The number 2 is part of a film title."
+ },
+ "420": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Album release mentioned without any date."
+ },
+ "421": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Platinum album mentioned without any date."
+ },
+ "422": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "City sports teams only, no date."
+ },
+ "423": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "BBC show appearance with no date."
+ },
+ "424": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Subject matter only, no date."
+ },
+ "425": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives a place setting, no date."
+ },
+ "426": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Movie nationality only, no date."
+ },
+ "427": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Breakthrough role mentioned without a date."
+ },
+ "428": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Season 3 is a series number, not a date."
+ },
+ "429": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Genre and country only, no date."
+ },
+ "430": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Competition win stated without a year."
+ },
+ "431": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Sainthood stated without a date."
+ },
+ "432": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "500,000 counts workers; no date given."
+ },
+ "433": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Contains the year 2008 describing the rugby champion."
+ },
+ "434": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says he has an album, no date."
+ },
+ "435": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says it is a television series, no date."
+ },
+ "436": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "States release in late 1976."
+ },
+ "437": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Award statement without a year."
+ },
+ "438": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "100 million is a sales figure, not a date."
+ },
+ "439": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Award nomination without a date."
+ },
+ "440": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Team signing without a date."
+ },
+ "441": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Film and actor only, no date."
+ },
+ "442": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a wrestling promotion, no date."
+ },
+ "443": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says it is a movie, no date."
+ },
+ "444": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cast statement only, no date."
+ },
+ "445": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "First refers to spouse order, not a date."
+ },
+ "446": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Gives birth name, not birth date."
+ },
+ "447": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Denies a profession, no date."
+ },
+ "448": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States the album was released in 2014."
+ },
+ "449": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a field's scope, no date."
+ },
+ "450": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Worked with a director, no date."
+ },
+ "451": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says it is a film, no date."
+ },
+ "452": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Documentary mentioned without a date."
+ },
+ "453": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States release in February 1986."
+ },
+ "454": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Competition described without a date."
+ },
+ "455": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Group membership only, no date."
+ },
+ "456": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names parents only, no date."
+ },
+ "457": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives a location only, no date."
+ },
+ "458": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives full date January 10, 2014."
+ },
+ "459": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Citizenship status only, no date."
+ },
+ "460": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Population growth with no time period stated."
+ },
+ "461": {
+  "label": "YES",
+  "score": 1.0,
+  "sure": true,
+  "why": "Gives full date March 27, 1963."
+ },
+ "462": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States album release in 2005."
+ },
+ "463": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "All-Rookie team rejection without a year."
+ },
+ "464": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes gameplay; six is team size."
+ },
+ "465": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Publication place only, no date."
+ },
+ "466": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Denies a profession, no date."
+ },
+ "467": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Twelfth numbers the Doctor, not a date."
+ },
+ "468": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Acting role only, no date."
+ },
+ "469": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Territorial status only, no date."
+ },
+ "470": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Film role without a date."
+ },
+ "471": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Only the month April, without day or year."
+ },
+ "472": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lead role in a show, no date."
+ },
+ "473": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Working relationship only, no date."
+ },
+ "474": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The number 2 is part of a game title."
+ },
+ "475": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States birth year 1965."
+ },
+ "476": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes a population, no date."
+ },
+ "477": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Band nationality and genre only, no date."
+ },
+ "478": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Claims a country name, no date."
+ },
+ "479": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "States filming began in summer of 2013."
+ },
+ "480": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Contract with a promotion, no date."
+ },
+ "481": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States movie appearances in 2013."
+ },
+ "482": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cast statement only, no date."
+ },
+ "483": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Currency use only, no date."
+ },
+ "484": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Gives formation place, not date."
+ },
+ "485": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says parents are people, no date."
+ },
+ "486": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says it is a board game, no date."
+ },
+ "487": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States rule lasted until 2008."
+ },
+ "488": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Citizenship only, no date."
+ },
+ "489": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "666 counts home runs, not a year."
+ },
+ "490": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Only states a movie exists, no date."
+ },
+ "491": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Credited name only, no date."
+ },
+ "492": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Breed registration ranking without a date."
+ },
+ "493": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Two counts films; no date given."
+ },
+ "494": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Names the years 2002 and 2010."
+ },
+ "495": {
+  "label": "NO",
+  "score": 0.32,
+  "sure": false,
+  "why": "Only birth month May, without day or year."
+ },
+ "496": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Names the record label, no date."
+ },
+ "497": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Gives a full name, no date."
+ },
+ "498": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Describes show's origin, no date."
+ },
+ "499": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "States a view on force, no date."
+ },
+ "500": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "States in office since July 2012."
+ }
+}

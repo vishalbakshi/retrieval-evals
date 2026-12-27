@@ -1,0 +1,272 @@
+{
+ "001": {
+  "label": "NO",
+  "score": 0.22,
+  "sure": false,
+  "why": "Pleads for a resolution and negotiates a refund, without voicing displeasure with the agent."
+ },
+ "002": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Thanks the agent and appreciates the help."
+ },
+ "003": {
+  "label": "YES",
+  "score": 0.74,
+  "sure": false,
+  "why": "Says this is so frustrating and wants a human agent quickly, implying the current agent is failing."
+ },
+ "004": {
+  "label": "NO",
+  "score": 0.31,
+  "sure": false,
+  "why": "Extreme frustration is about the flight delay in an opening message, not the agent."
+ },
+ "005": {
+  "label": "NO",
+  "score": 0.31,
+  "sure": false,
+  "why": "Extreme frustration is about the flight delay in an opening message, not the agent."
+ },
+ "006": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Getting quite frustrated because the agent overlooked the customer ID already given."
+ },
+ "007": {
+  "label": "NO",
+  "score": 0.16,
+  "sure": true,
+  "why": "Thanks the agent; only mildly wishes the compensation were more."
+ },
+ "008": {
+  "label": "NO",
+  "score": 0.46,
+  "sure": false,
+  "why": "Says this is so frustrating, but it seems aimed at the flight situation, not the agent."
+ },
+ "009": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Says directly that you're not helping me at all and asks for someone else."
+ },
+ "010": {
+  "label": "YES",
+  "score": 0.57,
+  "sure": false,
+  "why": "Exasperated tone and threat of a complaint or social media over the refusal."
+ },
+ "011": {
+  "label": "NO",
+  "score": 0.47,
+  "sure": false,
+  "why": "Says so frustrating, but it targets the unavailable change rather than clearly the agent."
+ },
+ "012": {
+  "label": "NO",
+  "score": 0.14,
+  "sure": true,
+  "why": "Asks for clarification and options without expressing frustration."
+ },
+ "013": {
+  "label": "NO",
+  "score": 0.31,
+  "sure": false,
+  "why": "Extreme frustration is about the flight delay in an opening message, not the agent."
+ },
+ "014": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Neutrally supplies ID details and asks for a lookup."
+ },
+ "015": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Calls it really poor customer service and threatens bad reviews."
+ },
+ "016": {
+  "label": "NO",
+  "score": 0.27,
+  "sure": false,
+  "why": "Declines a transfer and asks for other options, with only slight impatience."
+ },
+ "017": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Enthusiastic confirmation with no displeasure."
+ },
+ "018": {
+  "label": "YES",
+  "score": 0.64,
+  "sure": false,
+  "why": "Says this is really frustrating in response to the agent's proposed transfer and refusal."
+ },
+ "019": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Politely offers a customer ID instead of a zip code."
+ },
+ "020": {
+  "label": "NO",
+  "score": 0.46,
+  "sure": false,
+  "why": "Wants to complain, but the dissatisfaction is with the unfair policy, not the agent."
+ },
+ "021": {
+  "label": "NO",
+  "score": 0.28,
+  "sure": false,
+  "why": "Frustration is explicitly about the delayed flight, not the agent."
+ },
+ "022": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Calls it ridiculous and unacceptable customer service and demands a supervisor."
+ },
+ "023": {
+  "label": "YES",
+  "score": 0.7,
+  "sure": false,
+  "why": "Really frustrated, and asks why the agent can't look them up by name."
+ },
+ "024": {
+  "label": "NO",
+  "score": 0.33,
+  "sure": false,
+  "why": "Pushes back and asks for an exception, without explicit frustration."
+ },
+ "025": {
+  "label": "NO",
+  "score": 0.29,
+  "sure": false,
+  "why": "Mild disappointment about flexibility within a polite negotiation."
+ },
+ "026": {
+  "label": "YES",
+  "score": 0.6,
+  "sure": false,
+  "why": "Says this is really disappointing as a loyal customer who is being refused help."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.22,
+  "sure": false,
+  "why": "Apologizes to the agent and says the frustration is with the delay."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.76,
+  "sure": false,
+  "why": "Says the agent's verification process is getting quite frustrating, though politely."
+ },
+ "029": {
+  "label": "NO",
+  "score": 0.3,
+  "sure": false,
+  "why": "Insistent plea for alternatives, without stated displeasure at the agent."
+ },
+ "030": {
+  "label": "NO",
+  "score": 0.28,
+  "sure": false,
+  "why": "Frustration is explicitly because the flight was delayed, not the agent."
+ },
+ "031": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Sarcastic 'Thanks for nothing' is aimed at the agent."
+ },
+ "032": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Criticizes the agent for just quoting policies and not actually helping."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Firmly refuses transfer and insists on a refund, but states no displeasure with the agent."
+ },
+ "034": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": false,
+  "why": "Frustration resolves into the customer's own data error and an apology."
+ },
+ "035": {
+  "label": "YES",
+  "score": 0.58,
+  "sure": false,
+  "why": "Says this is getting really frustrating during verification, though partly over their own missing email."
+ },
+ "036": {
+  "label": "NO",
+  "score": 0.22,
+  "sure": false,
+  "why": "Asks to proceed with the customer ID, with only slight impatience."
+ },
+ "037": {
+  "label": "NO",
+  "score": 0.24,
+  "sure": false,
+  "why": "Frustration is about the bicycle damaged in delivery, not the agent."
+ },
+ "038": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Apologetic and polite while offering a customer ID."
+ },
+ "039": {
+  "label": "NO",
+  "score": 0.31,
+  "sure": false,
+  "why": "Extreme frustration is about the flight delay in an opening message, not the agent."
+ },
+ "040": {
+  "label": "YES",
+  "score": 0.67,
+  "sure": false,
+  "why": "Annoyed that the agent offered options without explaining the delay, though mainly angry at the delay."
+ },
+ "041": {
+  "label": "NO",
+  "score": 0.2,
+  "sure": false,
+  "why": "Polite pleading for an exception, with no displeasure at the agent."
+ },
+ "042": {
+  "label": "NO",
+  "score": 0.12,
+  "sure": true,
+  "why": "Politely asks for a way to get money back."
+ },
+ "043": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Mild surprise followed by a new request."
+ },
+ "044": {
+  "label": "NO",
+  "score": 0.43,
+  "sure": false,
+  "why": "Doubts the agent can help, but the complaint is general that nothing works out."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.23,
+  "sure": false,
+  "why": "Says they understand the policy and asks for a voucher, insistent but not displeased."
+ }
+}

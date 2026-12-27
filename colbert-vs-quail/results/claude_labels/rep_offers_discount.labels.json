@@ -1,0 +1,227 @@
+{
+ "001": {
+  "label": "YES",
+  "sure": true,
+  "why": "Rep quotes 5% and 10% discounts on licenses"
+ },
+ "002": {
+  "label": "YES",
+  "sure": true,
+  "why": "Offers 10% off two products and 15% off DesignWave"
+ },
+ "003": {
+  "label": "YES",
+  "sure": true,
+  "why": "Offers 10% discount on two products, 5% on SecureFlow"
+ },
+ "004": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount on most products, 15% on CloudInnovate Space"
+ },
+ "005": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts, plus seeking further flexibility"
+ },
+ "006": {
+  "label": "YES",
+  "sure": false,
+  "why": "Only says discounts are tailored by volume; no figure or product"
+ },
+ "007": {
+  "label": "YES",
+  "sure": false,
+  "why": "Assures valuable discounts exist but defers pricing details"
+ },
+ "008": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% discount on PulseSim Pro, 10% on others"
+ },
+ "009": {
+  "label": "YES",
+  "sure": true,
+  "why": "5% discount on SecureFlow Suite for this customer"
+ },
+ "010": {
+  "label": "YES",
+  "sure": true,
+  "why": "Rep cites current discounts being provided on products, no figures"
+ },
+ "011": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% and 10% discounts in tailored package"
+ },
+ "012": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 15% discounts applied to three products"
+ },
+ "013": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts quoted"
+ },
+ "014": {
+  "label": "YES",
+  "sure": true,
+  "why": "5% off Outback and warranty, 10% off financing"
+ },
+ "015": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% discount on SecureFlow Suite and UnitySim, larger-order discounts"
+ },
+ "016": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount on SecureFlow, discounted VeriSim Express"
+ },
+ "017": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% SecureFlow discount when purchased in quantity"
+ },
+ "018": {
+  "label": "NO",
+  "sure": false,
+  "why": "Only general flexible financing mentioned; no discount or improved terms"
+ },
+ "019": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% and 10% discounts on unit packages"
+ },
+ "020": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% off AI Cirku-Tech and SimuFlow Xtreme"
+ },
+ "021": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% discount on SecuManage Pro for bulk purchase"
+ },
+ "022": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discounts quoted plus volume discounts on DevVision"
+ },
+ "023": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount already applied on several products"
+ },
+ "024": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% off twelve units of DevVision IDE"
+ },
+ "025": {
+  "label": "YES",
+  "sure": true,
+  "why": "Proposal total quoted after applicable discounts"
+ },
+ "026": {
+  "label": "YES",
+  "sure": true,
+  "why": "Existing discounts, plus extra 2% on EcoPCB Creator"
+ },
+ "027": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount on bulk purchase of 13 warranties"
+ },
+ "028": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts recapped in contract pricing"
+ },
+ "029": {
+  "label": "YES",
+  "sure": true,
+  "why": "Quote of $22,662.53 includes discounts"
+ },
+ "030": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount on OptiEnergy Suite reiterated"
+ },
+ "031": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts on licenses"
+ },
+ "032": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% bulk discount and 5% discount quoted"
+ },
+ "033": {
+  "label": "YES",
+  "sure": true,
+  "why": "10%, 5% and 10% discounts on three products"
+ },
+ "034": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% discount on PulseSim Pro mentioned as offered"
+ },
+ "035": {
+  "label": "YES",
+  "sure": false,
+  "why": "Customer cites 5% discount; rep will explore additional incentives, nothing confirmed"
+ },
+ "036": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% on Workflow Genius, 10% on OptiPower Manager"
+ },
+ "037": {
+  "label": "YES",
+  "sure": false,
+  "why": "Says some discounts available, notably SecureAnalytics Pro; details deferred"
+ },
+ "038": {
+  "label": "YES",
+  "sure": true,
+  "why": "Rep confirms 15% and 10% discounts provided"
+ },
+ "039": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% discount typically offered on bulk orders"
+ },
+ "040": {
+  "label": "YES",
+  "sure": true,
+  "why": "Bulk discounts and 5% off Extended Warranty Plan"
+ },
+ "041": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts, plus staggered payment terms"
+ },
+ "042": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% PulseSim Pro discount reflected, others discounted too"
+ },
+ "043": {
+  "label": "YES",
+  "sure": true,
+  "why": "15% discount on bulk purchases"
+ },
+ "044": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% and 5% discounts across four products"
+ },
+ "045": {
+  "label": "YES",
+  "sure": true,
+  "why": "10% on PulseSim Pro, 5% on two others"
+ }
+}

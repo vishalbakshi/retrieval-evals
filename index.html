@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retrieval-evals</title>
+<meta name="description" content="Code and results from evaluating search and document-processing tools.">
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #141414); --ink: light-dark(#000, #eee); --gray: light-dark(#666, #a6a6a6); --rule: light-dark(#000, #666); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 8px 12px 0; border-bottom: 1px solid var(--rule); }
+  h1 { font-size: 1em; margin: 0; }
+  a { color: inherit; }
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 4px; }
+  [role=tab] { padding: 6px 12px; text-decoration: none; border: 1px solid transparent; border-bottom: 0; }
+  [role=tab]:hover { text-decoration: underline; }
+  [role=tab][aria-selected=true] { font-weight: 700; border-color: var(--rule); background: var(--bg); margin-bottom: -1px; padding-bottom: 7px; }
+  #sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 8px 12px 0; border-bottom: 1px solid var(--rule); }
+  #question { margin: 0; color: var(--gray); }
+  main { flex: 1; min-height: 0; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  iframe[hidden] { display: none; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>retrieval-evals</h1>
+  <div id="projects" role="tablist" aria-label="Projects"></div>
+</header>
+<div id="sub">
+  <div id="views" role="tablist" aria-label="Project pages"></div>
+  <p id="question"></p>
+</div>
+<main id="panel" role="tabpanel"></main>
+<script type="module">
+// The holiday frame. Set to false to remove it.
+const HOLIDAY = true;
+// The lights fade on the local copy even if the computer asks for less motion. On the public site they stay still for those visitors.
+document.body.classList.toggle("local", ["localhost", "127.0.0.1"].includes(location.hostname));
+
+// To add a project, add an entry here. Each view is a page in the project's folder.
+const PROJECTS = [
+  {
+    id: "colbert-vs-quail",
+    question: "When is fast search enough, and when should a language model read every row?",
+    views: { code: "colbert-vs-quail/explorers/flow.html", evals: "colbert-vs-quail/explorers/side_by_side_excerpts.html", notes: "colbert-vs-quail/explorers/notes.html" },
+  },
+];
+const LABEL = { code: "Code", evals: "Evals", notes: "Notes", show: "Run of show" };
+// The stream checklist and the Evals page with stream notes are private: git ignores both files, so they only appear on a local copy that has them.
+if (document.body.classList.contains("local") && (await fetch("colbert-vs-quail/explorers/run_of_show.html", { method: "HEAD" }).catch(() => ({}))).ok)
+  Object.assign(PROJECTS[0].views, { evals: "colbert-vs-quail/explorers/side_by_side_stream.html", show: "colbert-vs-quail/explorers/run_of_show.html" });
+const $ = id => document.getElementById(id);
+
+function tabs(el, items, current) {
+  el.replaceChildren(...items.map(({ href, text, id }) => {
+    const a = document.createElement("a");
+    a.href = href; a.textContent = text; a.role = "tab";
+    a.setAttribute("aria-selected", id === current);
+    a.setAttribute("aria-controls", "panel");
+    return a;
+  }));
+}
+
+// The address keeps the open tab, like #colbert-vs-quail/evals, so it can be shared.
+function show() {
+  const [pid, vid] = location.hash.slice(1).split("/");
+  const p = PROJECTS.find(x => x.id === pid) || PROJECTS[0];
+  const v = p.views[vid] ? vid : Object.keys(p.views)[0];
+  tabs($("projects"), PROJECTS.map(x => ({ id: x.id, text: x.id, href: `#${x.id}/${v}` })), p.id);
+  tabs($("views"), Object.keys(p.views).map(k => ({ id: k, text: LABEL[k], href: `#${p.id}/${k}` })), v);
+  $("question").textContent = p.question;
+  document.title = `${p.id}: ${LABEL[v]} | retrieval-evals`;
+  // Load a page the first time its tab opens, then keep it so its state survives switching.
+  const src = p.views[v];
+  for (const f of $("panel").children) f.hidden = f.dataset.src !== src;
+  if (![...$("panel").children].some(f => f.dataset.src === src)) {
+    const f = document.createElement("iframe");
+    f.dataset.src = src; f.title = `${p.id} ${LABEL[v]}`;
+    // Put the file's date in the address, so a changed page always loads fresh instead of from the browser's saved copy.
+    fetch(src, { method: "HEAD", cache: "no-store" })
+      .then(r => r.headers.get("last-modified"), () => null)
+      .then(date => { f.src = date ? `${src}?v=${Date.parse(date)}` : src; });
+    $("panel").append(f);
+  }
+}
+addEventListener("hashchange", show);
+if (HOLIDAY) {  // The frame wraps the page area, and moving that later would reload the open tab, so load it first.
+  const h = document.createElement("script");
+  h.src = "holiday.js?v=3"; h.onload = h.onerror = show;
+  document.head.append(h);
+} else show();
+</script>
+</body>
+</html>

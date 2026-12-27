@@ -1,0 +1,11 @@
+[project]
+name = "colbert-vs-quail"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "modal>=1.7.1",
+    "quail-b",
+]
+
+[tool.uv.sources]
+quail-b = { git = "https://github.com/fsdatalab/quail-bench.git" }

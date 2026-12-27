@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes: how to read the Evals tab</title>
+<style>
+:root{color-scheme:light dark;--dim:light-dark(#595959,#a6a6a6);--line:light-dark(#ccc,#444);--card:light-dark(#fff,#1e1e1e)}
+*{box-sizing:border-box}
+body{font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;padding:20px;max-width:1200px;background:light-dark(#f3f3f3,#141414);color:light-dark(#111,#eee)}
+h1,h2{font-size:1em;margin:0} h2{margin:32px 0 8px} a{color:inherit}
+dl{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 20px;padding:10px 14px} dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:bold} dd{margin:0} p{margin:0 0 10px} .dim{color:var(--dim)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)} table{border-collapse:collapse;width:100%;font-size:.85em}
+th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap} th:first-child,td:first-child{text-align:left} thead th{border-top:0;vertical-align:bottom;white-space:normal}
+.asked td:nth-child(-n+3),.asked th:nth-child(-n+3){text-align:left;white-space:normal;min-width:11em}
+@media(max-width:700px){dl>div{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Notes: how to read the Evals tab</h1>
+<h2>Labels</h2>
+<dl>
+<div><dt>YES / NO</dt><dd>The benchmark's answer key, written by a bigger Qwen model. Quail also runs on Qwen, so the key may favor it, and it has mistakes.</dd></div>
+<div><dt>Opus</dt><dd><p>Opus 5.6 at medium effort, on 8 of the questions, the ones with a fifth column. It read the full text of every row in the other four columns, without seeing the key, the scores or the tool.</p><p>Its column ranks only those rows by its own 0 to 1 score, so it can't show rows the others missed, and it has no ranking score. The exceptions are "Claim contains a date" and "Cited case does not apply", marked * in the question list. There it read all 500 rows, so its top 25 and ranking score compare directly with the others.</p><p>Many rows can tie at the same Opus score. When they do, which of them make its top 25 is random.</p>It is the closest thing here to ground truth, but it is still an AI, and the opinion of one run.</dd></div>
+<div><dt>25 of 25 match Opus</dt><dd>Opus says YES to that many of the tool's top 25. It judged them blind: it didn't see the key, the scores or which tool found the row. "Match Claude" means the same with the older Claude labels.</dd></div>
+<div><dt>Opus Agrees</dt><dd>It gave the same YES or NO as the answer key. On the court cards, click "Opus Disagrees" to see its reason.</dd></div>
+<div><dt>Claude Agrees</dt><dd>Older labels on the other rare yes/no questions (top 25s only), made without seeing the key, the scores or the tool. Claude labeled ColBERT's and Quail's rows, so rows that only BM25 or Shimmer found have no label. They are a second AI opinion, not human gold.</dd></div>
+</dl>
+<h2>Tools and scores</h2>
+<dl>
+<div><dt>BM25</dt><dd>Plain word matching, with the same keywords as ColBERT. It needs no GPU. It can only find rows that contain a keyword, so it sometimes has fewer than 25.</dd></div>
+<div><dt>Shimmer</dt><dd><a href="https://huggingface.co/minishlab/shimmer">minishlab/shimmer</a>, a trained replacement for BM25 (76k parameters), with the same keywords. It needs no GPU. It looks up related words in a fixed table.</dd></div>
+<div><dt>ColBERT</dt><dd>answerai-colbert-small-v1 (33M parameters). It indexes all rows once, then reuses that for every question.</dd></div>
+<div><dt>Quail</dt><dd>AI.SCORE with Qwen3 4B. It reads every row again for each question.</dd></div>
+<div><dt>Ranking score</dt><dd><p>Take one random YES row and one random NO row. The ranking score is how often the tool puts the YES row higher. 0.50 = coin flip, 1.00 = perfect. Its usual name is AUC.</p><p>It covers every row, not just the top 25. On "Discusses the soundtrack", BM25 and ColBERT both get 25 of 25, but BM25's ranking score is 0.62 and ColBERT's is 0.95. Only 165 reviews contain the word "soundtrack", and 686 are YES, so BM25 misses most of them.</p> Movie numbers can differ slightly from the README, which used 80% of the reviews.</dd></div>
+<div><dt>Costs</dt><dd>GPU time at list price, without startup. For "Customer is frustrated" they cover the full table of 3,442 rows.</dd></div>
+</dl>
+<h2>Highlights</h2>
+<dl>
+<div><dt>BM25</dt><dd>The exact keywords it counts.</dd></div>
+<div><dt>Shimmer</dt><dd>The words it counts: the keywords and words its table lists as related, such as "music" for "soundtrack". A stronger color counts more. The numbers under each row add up to its score. The excerpt shows the strongest word for each keyword.</dd></div>
+<div><dt>ColBERT</dt><dd>The words in the text that best match each keyword. When they are far apart, the excerpt shows a few words around each one, with ... between them. A stronger color is a closer match (1.00 is identical). They show where the match landed, not why: each word's vector also reflects the words around it.</dd></div>
+<div><dt>Padding</dt><dd>The rest of ColBERT's score. Every query is filled up to 32 tokens, and the filler tokens match words too. They are most of the score, but on most questions the keywords decide the order.</dd></div>
+<div><dt>Quail</dt><dd>No highlights, because it only returns a score. Its excerpts start near a keyword when the text has one.</dd></div>
+</dl>
+<h2>Each question</h2>
+<p>How many rows are YES in the key, how many YES rows 25 random picks would get, and how many rows each pair of tools has in both top 25s.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Table of questions"><table>__TABLE__</table></div>
+<h2>What each tool was asked, and what it cost</h2>
+<div class="wrap asked" tabindex="0" role="region" aria-label="Table of wording and costs"><table>__ASKED__</table></div>
+<h2>Sources and licenses</h2>
+<p>Rows show short excerpts, not the full texts, except where the text itself is that short. Court cards show the whole row from the dataset, which often starts or ends mid-sentence. For movie reviews and medical reports, "full text" opens the same row in the original dataset on Hugging Face. The texts belong to their sources:
+<a href="https://ai.stanford.edu/~amaas/data/sentiment/">IMDB reviews</a> (no license stated),
+<a href="https://github.com/KarelDO/BioDEX">BioDEX</a> medical papers (license varies by paper),
+<a href="https://huggingface.co/datasets/rmahari/LePaRD">LePaRD</a> court excerpts (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>),
+<a href="https://huggingface.co/datasets/Salesforce/CRMArenaPro">CRMArena-Pro</a> sales calls (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>),
+<a href="https://huggingface.co/datasets/fever/fever">FEVER</a> claims (Wikipedia's terms or <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) and
+<a href="https://github.com/sierra-research/tau-bench">tau-bench</a> support messages (MIT). The questions and answer key come from <a href="https://github.com/fsdatalab/quail-bench">QUAIL-B</a> (MIT).</p>
+</body></html>

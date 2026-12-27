@@ -1,0 +1,212 @@
+{
+ "001": {
+  "label": "YES",
+  "sure": true,
+  "why": "Happy with terms, ready to move forward"
+ },
+ "002": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says everything looks good, ready to proceed"
+ },
+ "003": {
+  "label": "YES",
+  "sure": false,
+  "why": "Says let's move forward, though legal review is pending"
+ },
+ "004": {
+  "label": "YES",
+  "sure": true,
+  "why": "Ready to proceed with the purchase"
+ },
+ "005": {
+  "label": "YES",
+  "sure": true,
+  "why": "Proceeds with terms and asks when to sign contract"
+ },
+ "006": {
+  "label": "YES",
+  "sure": true,
+  "why": "Agrees to terms and asks for draft contract"
+ },
+ "007": {
+  "label": "YES",
+  "sure": true,
+  "why": "Agrees to proceed with final terms"
+ },
+ "008": {
+  "label": "YES",
+  "sure": true,
+  "why": "Satisfied, says let's go with it"
+ },
+ "009": {
+  "label": "NO",
+  "sure": true,
+  "why": "Discovery call; only interest and a follow-up"
+ },
+ "010": {
+  "label": "YES",
+  "sure": false,
+  "why": "Comfortable moving forward, awaits final contract; softly worded"
+ },
+ "011": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says yes, let's proceed with these terms"
+ },
+ "012": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says go ahead, happy with the terms"
+ },
+ "013": {
+  "label": "YES",
+  "sure": true,
+  "why": "Ready to finalize contract, looks forward to receiving it"
+ },
+ "014": {
+  "label": "YES",
+  "sure": true,
+  "why": "Reviewed final agreement, ready to move forward"
+ },
+ "015": {
+  "label": "YES",
+  "sure": false,
+  "why": "Agrees to sign off next week, but revised terms need review"
+ },
+ "016": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says go ahead with purchase, satisfied with agreement"
+ },
+ "017": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says let's proceed with the deal"
+ },
+ "018": {
+  "label": "YES",
+  "sure": false,
+  "why": "Confirms contract pricing, taking next step; no explicit acceptance"
+ },
+ "019": {
+  "label": "NO",
+  "sure": false,
+  "why": "Wants to move forward, but only books a negotiation meeting"
+ },
+ "020": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says go ahead, confirms fleet plan before contract signing"
+ },
+ "021": {
+  "label": "YES",
+  "sure": false,
+  "why": "Contract already signed before call; customer confirms it"
+ },
+ "022": {
+  "label": "NO",
+  "sure": true,
+  "why": "Leaning towards it; still needs to review details"
+ },
+ "023": {
+  "label": "NO",
+  "sure": true,
+  "why": "Only agrees to a negotiation meeting"
+ },
+ "024": {
+  "label": "YES",
+  "sure": true,
+  "why": "Agrees to seal the deal"
+ },
+ "025": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says go ahead and move forward at stated price"
+ },
+ "026": {
+  "label": "YES",
+  "sure": true,
+  "why": "Happy with terms and pricing; final contract coming"
+ },
+ "027": {
+  "label": "YES",
+  "sure": false,
+  "why": "Happy with package, accepts contract being sent, but will review"
+ },
+ "028": {
+  "label": "YES",
+  "sure": true,
+  "why": "Agrees to draft contract, ready to finalize"
+ },
+ "029": {
+  "label": "YES",
+  "sure": false,
+  "why": "Eager to move ahead to signing, but reviewing internally first"
+ },
+ "030": {
+  "label": "NO",
+  "sure": true,
+  "why": "Intro call; books a discovery meeting"
+ },
+ "031": {
+  "label": "YES",
+  "sure": true,
+  "why": "Everything perfect, ready for next steps; accepts contract to sign"
+ },
+ "032": {
+  "label": "YES",
+  "sure": false,
+  "why": "Rep states terms agreed; customer only says perfect"
+ },
+ "033": {
+  "label": "NO",
+  "sure": true,
+  "why": "Satisfied so far but will review with team"
+ },
+ "034": {
+  "label": "YES",
+  "sure": true,
+  "why": "Ready to move forward; accepts agreement for signature"
+ },
+ "035": {
+  "label": "YES",
+  "sure": true,
+  "why": "Happy with terms and pricing, agrees to finalize"
+ },
+ "036": {
+  "label": "NO",
+  "sure": true,
+  "why": "Only agrees to schedule the next meeting"
+ },
+ "037": {
+  "label": "YES",
+  "sure": true,
+  "why": "Happy with agreement, agrees to finalize contract"
+ },
+ "038": {
+  "label": "YES",
+  "sure": false,
+  "why": "Purchase already made before call; customer confirms vehicles"
+ },
+ "039": {
+  "label": "YES",
+  "sure": true,
+  "why": "Says let's proceed and get everything signed off"
+ },
+ "040": {
+  "label": "YES",
+  "sure": true,
+  "why": "Ready to move forward with purchase; contracts coming"
+ },
+ "041": {
+  "label": "YES",
+  "sure": true,
+  "why": "Signs during the call"
+ },
+ "042": {
+  "label": "YES",
+  "sure": true,
+  "why": "Satisfied and ready to sign the paperwork"
+ }
+}

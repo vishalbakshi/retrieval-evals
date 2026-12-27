@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BM25, Shimmer, ColBERT and Quail, side by side</title>
+<style>
+:root{color-scheme:light dark;--bad:light-dark(#b00020,#ff8a8a);--ok:light-dark(#00692b,#7bd88f);--dim:light-dark(#595959,#a6a6a6);--line:light-dark(#ccc,#444);--pick:light-dark(#fff9d6,#2e2a14);--card:light-dark(#fff,#1e1e1e);--note:light-dark(#ffe680,#574a10);--right:light-dark(#e4f6e7,#15301c);--wrong:light-dark(#fde8e8,#3a1a1c)}
+*{box-sizing:border-box}
+body{font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;padding:20px;max-width:1900px;background:light-dark(#f3f3f3,#141414);color:light-dark(#111,#eee)}
+h1,h2{font-size:1em;margin:0}
+select,button{font:inherit;padding:4px 8px;max-width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#tools{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:8px} #tools label{display:flex;gap:6px;align-items:center;cursor:pointer} #tools input{width:16px;height:16px;margin:0;accent-color:currentColor} #tools label:has(:disabled){color:var(--dim);cursor:default}
+.cols{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:20px;font-size:.9em}
+.dim{color:var(--dim)} .dim a{color:inherit} .ok{color:var(--ok)} .bad{color:var(--bad)} .ok,.bad{font-weight:bold}
+.big{font-size:1.5em;font-weight:bold}
+.head{padding-bottom:4px}
+.row{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:12px;background:var(--card)}
+.row>:first-child{overflow-wrap:anywhere} summary{cursor:pointer;list-style:none} summary::-webkit-details-marker{display:none}
+summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid;outline-offset:2px}
+.top{display:flex;gap:8px;align-items:baseline;font-size:.85em;color:var(--dim)} .top>:last-child:not(.ok,.bad){margin-left:auto} .top .diff{color:light-dark(#111,#eee);font-weight:bold}
+.top button{font:inherit;font-weight:bold;padding:0;border:0;background:none;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.tip{position:absolute;inset:auto;margin:0;width:300px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:light-dark(#111,#eee);font-size:14px;line-height:1.5;box-shadow:0 4px 16px #0004}
+.text{font-size:1.08em;line-height:1.5;margin:6px 0 10px} .meta{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:7px;font-size:.8em;line-height:1.5;color:var(--dim)} .meta a{color:inherit}
+.full{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 4px;padding-left:12px;border-left:3px solid var(--line);max-height:60vh;overflow:auto}
+mark{background:color-mix(in srgb,light-dark(#ffd100,#8a7200) var(--s,100%),transparent);color:inherit}
+.row.right{background:var(--right);border-color:color-mix(in srgb,var(--ok) 45%,transparent)} .row.wrong{background:var(--wrong);border-color:color-mix(in srgb,var(--bad) 45%,transparent)} .why{background:var(--note);border-radius:4px;padding:6px 9px;margin-bottom:8px} .pick mark{background:color-mix(in srgb,light-dark(#ffd100,#8a7200) max(55%,var(--s,100%)),transparent)} select.pick,option.pick{background:var(--pick)}
+/* Chrome on a Mac ignores option colors unless the page draws the list itself. Other browsers get a star instead. */
+@supports(appearance:base-select){select,::picker(select){appearance:base-select}::picker(select){max-height:70vh;border:1px solid var(--line);background:light-dark(#fff,#141414);color:inherit}optgroup{font-weight:bold}option{font-weight:normal;padding:2px 8px}option:checked{font-weight:bold}}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.cols{grid-template-columns:1fr;font-size:1em}.head{min-height:0}}
+</style></head><body>
+<h1>BM25 vs SHIMMER vs COLBERT vs QUAIL: same question, each tool's top 25</h1>
+<div class="bar"><button id="prev">&lt; prev</button><select id="q" aria-label="Question"></select><button id="next">next &gt;</button>
+<button id="wrong" aria-pressed="false">show only wrong</button><button id="dis" aria-pressed="false">show only key vs Claude disagreements</button><span id="tools" role="group" aria-label="Columns to show"></span></div>
+<p id="note"></p>
+<div class="cols"><section id="s0"><div class="head" id="h0"></div><div id="l0"></div></section><section id="s1"><div class="head" id="h1"></div><div id="l1"></div></section><section id="s2"><div class="head" id="h2"></div><div id="l2"></div></section><section id="s3"><div class="head" id="h3"></div><div id="l3"></div></section><section id="s4"><div class="head" id="h4"></div><div id="l4"></div></section></div>
+<p class="dim"><a href="../../index.html#colbert-vs-quail/notes" target="_top">Notes</a>: what the labels, scores and highlights mean, plus sources and licenses.<br>* in the question list: Opus read every row, not just the ones the other tools found.</p>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),sel=$('q');let onlyWrong=false,onlyDis=false;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+let g=null;D.questions.forEach((q,i)=>{if(!g||g.label!==q.group){g=el('optgroup');g.label=q.group;sel.append(g)}const p=D.picks[q.id],o=el('option',p&&'pick',(p&&!CSS.supports('appearance','base-select')?'\u2605 ':'')+q.title+(q.tools[4]?.auc!=null?' *':''));o.value=i;g.append(o)});
+const on=['BM25','Shimmer','ColBERT','Quail','Opus'].map(n=>{const l=el('label'),b=el('input');b.type='checkbox';b.checked=true;b.onchange=()=>show();l.append(b,n);$('tools').append(l);return b});
+const shade=v=>Math.round(100*Math.min(1,Math.max(.2,(v-.55)/.4)))+'%';
+const mk=(t,v)=>{const m=el('mark',null,t);m.style.setProperty('--s',shade(v));if(v<1)m.title='strength '+v.toFixed(2)+' (1.00 = the same word)';return m};
+const pieces=(node,list)=>list.forEach(([t,v])=>node.append(v?mk(t,v):t));
+function marked(node,text,marks){let p=0;for(const[a,b,v]of marks){if(a<p)continue;node.append(text.slice(p,a),mk(text.slice(a,b),v));p=b}node.append(text.slice(p))}
+const HF='https://huggingface.co/datasets/';
+function sources(corpus,id){const v=D.links[corpus]?.[id];if(!v)return[];const a=(t,u)=>{const e=el('a',null,t);e.href=u;e.target='_blank';e.rel='noopener';return e};
+  return corpus==='reviews'?[a('full text',`${HF}stanfordnlp/imdb/viewer/plain_text/${v[0]}?row=${v[1]}`)]:[a('full text',`${HF}BioDEX/BioDEX-Reactions/viewer/default/train?row=${v[0]}`),a('paper on PubMed',`https://pubmed.ncbi.nlm.nih.gov/${v[1]}/`)]}
+const matchLine=m=>m.words.map(([w,hit,v,n])=>`${w} \u2192 ${hit.join(', ')||'nothing'} ${v.toFixed(2)}${n>1?` (average of ${n} word pieces)`:''}`).join('  |  ')+(m.other?`  |  padding (${m.other[0]} tokens) ${m.other[1].toFixed(2)}`:'');
+// Court cards only: a click on "Opus Disagrees" shows its reason. The browser closes the box on Escape or a click elsewhere.
+function tip(who,yes,c){const w=el('span'),b=el('button','diff',who+' Disagrees'),t=el('div','tip');t.popover='auto';b.popoverTargetElement=t;b.setAttribute('aria-expanded','false');
+  t.append(el('b',null,`Key: ${yes?'YES':'NO'}. ${who}: ${c[0]?'YES':'NO'}${c[1]?'':' (unsure)'}.`),el('div',null,c[2]));
+  t.addEventListener('toggle',e=>{const open=e.newState==='open';b.setAttribute('aria-expanded',open);if(!open)return;const r=b.getBoundingClientRect();t.style.top=r.bottom+scrollY+6+'px';t.style.left=Math.max(8,Math.min(r.right-t.offsetWidth,innerWidth-t.offsetWidth-8))+scrollX+'px'});
+  w.append(b,t);return w}
+function show(){const q=D.questions[+sel.value];sel.className=D.picks[q.id]?'pick':'';const N=q.tools.map(t=>t.name),R=N.filter(n=>n!=='OPUS'),C=q.opus||q.claude,who=q.opus?'Opus':'Claude';seen=k=>k<N.length&&on[k].checked;on[4].disabled=!q.opus;on.forEach((b,k)=>$('s'+k).hidden=!seen(k));document.querySelector('.cols').style.setProperty('--n',N.length);
+  $('dis').hidden=!C;$('dis').textContent=onlyDis?'show agreements too':`show only key vs ${who} disagreements`;
+  $('note').textContent=q.note&&'NOTE: '+q.note;$('note').hidden=!q.note;
+  q.tools.forEach((t,k)=>{const h=$('h'+k),l=$('l'+k);h.replaceChildren();l.replaceChildren();const right=t.top.filter(r=>r[1]).length;
+    h.append(el('h2',null,N[k]),el('div','big',`${right} of ${t.top.length} match the key`),...(C?[el('div',null,`${t.top.filter(r=>C[r[0]]?.[0]).length} of ${t.top.filter(r=>C[r[0]]).length} match ${who}${t.top.every(r=>C[r[0]])?'':' (rest not labeled)'}`)]:[]),...(t.auc==null?[]:[el('div',null,`ranking score ${t.auc.toFixed(2)}`)]));
+    const rows=t.top.map((r,i)=>[i,...r]).filter(r=>(!onlyWrong||!r[2])&&(!onlyDis||!C||(C[r[1]]&&C[r[1]][0]!==r[2])));if(!rows.length)l.append(el('p',null,t.top.length?'(no rows like that in this top 25)':'(no row contains the keyword)'));
+    for(const[i,id,yes,score,other,ex,info,marks]of rows){const X=D.excerpts,why=D.picks[q.id]?.[N[k]]?.[id],d=el(X?'div':'details',why?`row pick ${why.right?'right':'wrong'}`:'row'),s=el(X?'div':'summary');
+      if(why)s.append(el('div','why',why.note));
+      const top=el('div','top'),text=el('div','text'),meta=el('div','meta'),c=C&&C[id];top.append(el('span',null,'#'+(i+1)),el('span',yes?'ok':'bad',yes?'YES':'NO'));if(c)top.append(q.corpus==='citation_contexts'&&c[0]!==yes?tip(who,yes,c):el('span',c[0]===yes?'':'diff',`${who} ${c[0]===yes?'Agrees':'Disagrees'}`));pieces(text,ex);s.append(top,text,meta);if(X&&q.corpus==='reports')meta.append(el('div',null,'from: '+D.titles[id]));
+      meta.append(el('div',null,`score ${score}  |  `+R.map((n,j)=>j===k?'':other[j]?`${n} #${other[j].toLocaleString()}`:`${n}: ${n==='BM25'?'no keyword':'no related word'}`).filter(Boolean).join('  |  ')));
+      const src=sources(q.corpus,id);if(info)meta.append(el('div',null,matchLine(info)));
+      if(src.length){const x=el('div');src.forEach((a,j)=>x.append(j?'  |  ':'',a));meta.append(x)}d.append(s);
+      if(!X)d.addEventListener('toggle',()=>{if(d.open&&d.childElementCount<2){const f=el('div','full');f.tabIndex=0;marked(f,D.docs[q.corpus][id],marks);d.append(f)}});l.append(d)}});
+  history.replaceState(null,'','#'+encodeURIComponent(q.id))}
+const go=d=>{sel.value=(+sel.value+d+D.questions.length)%D.questions.length;show()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);sel.onchange=show;
+$('wrong').onclick=e=>{onlyWrong=!onlyWrong;e.target.setAttribute('aria-pressed',onlyWrong);e.target.textContent=onlyWrong?'show all 25':'show only wrong';show()};
+$('dis').onclick=e=>{onlyDis=!onlyDis;e.target.setAttribute('aria-pressed',onlyDis);show()};
+addEventListener('keydown',e=>{if(e.target.closest('select,.full')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+const i0=D.questions.findIndex(q=>q.id===decodeURIComponent(location.hash.slice(1)));sel.value=i0<0?D.start:i0;show();
+</script></body></html>

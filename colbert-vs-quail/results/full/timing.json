@@ -1,0 +1,40 @@
+{
+ "gpu": "Tesla T4",
+ "load_s": 24.711596744,
+ "model": "answerdotai/answerai-colbert-small-v1",
+ "query_length": 32,
+ "document_length": 512,
+ "window": 500,
+ "stride": 400,
+ "versions": {
+  "pylate": "1.6.0",
+  "torch": "2.11.0",
+  "sentence-transformers": "5.3.0",
+  "transformers": "5.3.0"
+ },
+ "corpora": {
+  "reviews": {
+   "documents": 5000,
+   "windows": 6012,
+   "docs_split": 788,
+   "doc_vectors": 1396821,
+   "queries": 45,
+   "chunk_s": 1.3071934469999995,
+   "encode_docs_s": 50.62746413799999,
+   "encode_queries_s": 0.04697541400000205,
+   "score_s": 0.5429210690000019
+  },
+  "evidence": {
+   "documents": 287,
+   "windows": 385,
+   "docs_split": 91,
+   "doc_vectors": 103182,
+   "queries": 500,
+   "chunk_s": 0.1664393669999953,
+   "encode_docs_s": 3.731841811999999,
+   "encode_queries_s": 0.3338917849999916,
+   "score_s": 0.31838198899998815
+  }
+ },
+ "function_s": 91.55372474999999
+}

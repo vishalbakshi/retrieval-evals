@@ -1,0 +1,92 @@
+{
+ "support.message.customer_frustrated": {
+  "rows": 38,
+  "agree": 22,
+  "key_no_claude_yes": 13,
+  "key_yes_claude_no": 3,
+  "unsure": 20,
+  "sure_disagreements": 2,
+  "colbert": {
+   "key": 13,
+   "claude": 23,
+   "claude_strict": 12
+  },
+  "quail": {
+   "key": 20,
+   "claude": 22,
+   "claude_strict": 14
+  }
+ },
+ "lepard.excerpt.reasoning_does_not_apply": {
+  "rows": 44,
+  "agree": 32,
+  "key_no_claude_yes": 5,
+  "key_yes_claude_no": 7,
+  "unsure": 8,
+  "sure_disagreements": 5,
+  "colbert": {
+   "key": 6,
+   "claude": 4,
+   "claude_strict": 4
+  },
+  "quail": {
+   "key": 10,
+   "claude": 8,
+   "claude_strict": 4
+  }
+ },
+ "sales.call.customer_commits": {
+  "rows": 42,
+  "agree": 33,
+  "key_no_claude_yes": 9,
+  "key_yes_claude_no": 0,
+  "unsure": 10,
+  "sure_disagreements": 2,
+  "colbert": {
+   "key": 14,
+   "claude": 18,
+   "claude_strict": 13
+  },
+  "quail": {
+   "key": 20,
+   "claude": 25,
+   "claude_strict": 21
+  }
+ },
+ "sales.call.rep_offers_discount": {
+  "rows": 45,
+  "agree": 38,
+  "key_no_claude_yes": 7,
+  "key_yes_claude_no": 0,
+  "unsure": 5,
+  "sure_disagreements": 3,
+  "colbert": {
+   "key": 18,
+   "claude": 24,
+   "claude_strict": 20
+  },
+  "quail": {
+   "key": 24,
+   "claude": 25,
+   "claude_strict": 25
+  }
+ },
+ "fever.claim.contains_date": {
+  "rows": 41,
+  "agree": 40,
+  "key_no_claude_yes": 1,
+  "key_yes_claude_no": 0,
+  "unsure": 4,
+  "sure_disagreements": 0,
+  "colbert": {
+   "key": 17,
+   "claude": 18,
+   "claude_strict": 17
+  },
+  "quail": {
+   "key": 25,
+   "claude": 25,
+   "claude_strict": 25
+  }
+ }
+}

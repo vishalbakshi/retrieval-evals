@@ -1,0 +1,392 @@
+{
+ "001": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep quotes AI Cirku-Tech with a 5% discount and OptiPower Manager with a 10% discount."
+ },
+ "002": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep presents 10% off PulseSim Pro and 5% off OptiPower Max licenses."
+ },
+ "003": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep restates SecureFlow Suite with a 10% discount and VeriSim Express after a discount."
+ },
+ "004": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep cites 10% and 5% discounts and says he will seek additional pricing flexibility."
+ },
+ "005": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep says they are offering 10% off PulseSim Pro and 5% off two other products."
+ },
+ "006": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Rep says they are offering 15%, 10% and 15% discounts on the three products."
+ },
+ "007": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep quotes 10% discounts on two products plus significant volume discounts on DevVision IDE."
+ },
+ "008": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep quotes 15% off PulseSim Pro and 10% off SecureFlow Suite."
+ },
+ "009": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep quotes a 10% bulk discount on OptiPower Max and 5% on CircuitAI Innovator."
+ },
+ "010": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says SecureFlow Suite comes with a 5% discount for BrightField Ventures."
+ },
+ "011": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep recaps 10% off PulseSim Pro and 5% off SecureFlow Suite and CloudLink Designer."
+ },
+ "012": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers 10% off SecureFlow Suite and 15% off OptiPower Max."
+ },
+ "013": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep explains 10% discounts on most products and an increased 15% on CloudInnovate Space."
+ },
+ "014": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep says they are offering 10% off two products and 5% off SecureFlow Suite."
+ },
+ "015": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says 10% discounts are applied to three products and 5% to SecureAnalytics Pro."
+ },
+ "016": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers 15% off 20 units of PulseSim Pro and 10% off two other products."
+ },
+ "017": {
+  "label": "YES",
+  "score": 0.66,
+  "sure": false,
+  "why": "Rep says some discounts are available, especially on SecureAnalytics Pro, but defers all details."
+ },
+ "018": {
+  "label": "NO",
+  "score": 0.45,
+  "sure": false,
+  "why": "Rep only says she can look into some flexibility with her team; no actual concession is offered."
+ },
+ "019": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says the customer gets a 10% discount on the bulk purchase of 13 warranties."
+ },
+ "020": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Rep confirms the 15% and 10% discounts and says they provided them for the partnership."
+ },
+ "021": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep lists licenses with 5% and 10% discounts applied to each product."
+ },
+ "022": {
+  "label": "NO",
+  "score": 0.1,
+  "sure": true,
+  "why": "Rep only acknowledges price feedback and promises to take it back to the team."
+ },
+ "023": {
+  "label": "YES",
+  "score": 0.6,
+  "sure": false,
+  "why": "Rep mentions competitive pricing with valuable discounts, but gives no specifics and defers pricing."
+ },
+ "024": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep has accounted for 15% off CloudLink Designer and 10% off two other products."
+ },
+ "025": {
+  "label": "YES",
+  "score": 0.86,
+  "sure": true,
+  "why": "Rep says the $22,662.53 quote offers great value with the included discounts."
+ },
+ "026": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Rep promotes exact transparent prices instead of discounts and offers no concession."
+ },
+ "027": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Rep cites their discounts, such as 10% on PulseSim Pro."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.72,
+  "sure": false,
+  "why": "Rep says they tailor discounts based on volume, though no specific discount is given."
+ },
+ "029": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers 10%, 5% and 10% discounts on three products in the package."
+ },
+ "030": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Rep offers a 10% discount on additional Extended Warranty Plans bought in bulk."
+ },
+ "031": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Rep says they typically offer a 15% discount on bulk orders of the named products."
+ },
+ "032": {
+  "label": "YES",
+  "score": 0.85,
+  "sure": true,
+  "why": "Rep says the rates include current discounts they are providing, without giving percentages."
+ },
+ "033": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers a 30-unit package at 15% off and an 18-unit package at 10% off."
+ },
+ "034": {
+  "label": "YES",
+  "score": 0.68,
+  "sure": false,
+  "why": "Customer cites an existing 5% discount and rep will explore additional incentives, with nothing confirmed."
+ },
+ "035": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep includes the maintenance plan and roadside assistance, each with a 5% discount."
+ },
+ "036": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Rep confirms prices with 10% off OptiPower Max and 5% off CircuitAI Innovator."
+ },
+ "037": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep applies 10% and 5% discounts across four products."
+ },
+ "038": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Rep offers bulk purchase discounts and 5% off the Extended Warranty Plan."
+ },
+ "039": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep provides an added 10% discount on CloudLink Designer and floats another on OptiPower Manager."
+ },
+ "040": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep says the customer has a 5% discount on the six Audi Q7 vehicles."
+ },
+ "041": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Rep discusses technology, pre-owned options and financing but never offers a discount."
+ },
+ "042": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says they are offering bulk discounts, like 10% off twelve units of DevVision IDE."
+ },
+ "043": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep says a 10% discount has already been applied on several products to address budget."
+ },
+ "044": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep quotes EcoPCB Creator with 10% off and OptiPower Manager after 5% off."
+ },
+ "045": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says they have offered a 15% discount on SecuManage Pro for the bulk purchase."
+ },
+ "046": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Rep says Workflow Genius comes with 15% off and OptiPower Manager with 10% off."
+ },
+ "047": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Rep cites generous large-order discounts, including 15% on SecureFlow Suite and UnitySim Essentials."
+ },
+ "048": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep quotes prices after 10%, 10% and 15% discounts on three products."
+ },
+ "049": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Rep confirms a 15% discount on PulseSim Pro and discounts on two other products."
+ },
+ "050": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep says they have extended a 5% discount on the CircuitMaster Analyzer."
+ },
+ "051": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Rep raises the SecureFlow Suite discount from 5% to 7% during the call."
+ },
+ "052": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep's proposal gives 10% off PulseSim Pro and SecureFlow Suite and 5% off OptiPower Manager."
+ },
+ "053": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers 5% off the Subaru Outback and warranty, plus 10% off financing solutions."
+ },
+ "054": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Rep defends higher upfront prices and mentions flexible financing, but offers no price reduction."
+ },
+ "055": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep recaps proposed 10% and 5% discounts and agrees to pursue staggered payment terms."
+ },
+ "056": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Rep mentions 10% off two products and 15% off DesignWave Automation."
+ },
+ "057": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep states 10% and 5% discounts and will ask finance about extending further benefits."
+ },
+ "058": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Rep admits they are not the lowest priced and mentions only financing, not a discount."
+ },
+ "059": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Rep cites discounts they offer, such as 15% off AI Cirku-Tech and SimuFlow Xtreme."
+ },
+ "060": {
+  "label": "YES",
+  "score": 0.84,
+  "sure": true,
+  "why": "Rep says the proposal totals about $25,109.52 after applicable discounts."
+ },
+ "061": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Rep says SecureFlow Suite comes with a 10% discount when purchased in quantity."
+ },
+ "062": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep cites 10% and 5% discounts and proposes raising EcoPCB Creator to 12%."
+ },
+ "063": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Rep offers 5% off maintenance and roadside assistance and 15% off the extended warranty."
+ },
+ "064": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Rep says they provide a 15% discount on bulk purchases, reflected in the totals."
+ },
+ "065": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Rep cites the discussed discounts, such as 10% on the OptiEnergy Suite."
+ }
+}

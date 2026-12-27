@@ -1,0 +1,368 @@
+{
+ "001": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Calls the film plotless with glacial pacing and says it never starts."
+ },
+ "002": {
+  "label": "YES",
+  "score": 0.92,
+  "sure": true,
+  "why": "Praises the very tight screenplay and says this version is much faster paced than the Telugu one."
+ },
+ "003": {
+  "label": "YES",
+  "score": 0.84,
+  "sure": true,
+  "why": "Lists 'the pacing excellent' as a positive, though qualified by the weak storyline."
+ },
+ "004": {
+  "label": "YES",
+  "score": 0.67,
+  "sure": false,
+  "why": "Admires extreme economy and quick succession of scenes, but never names pacing directly."
+ },
+ "005": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Says the slow and deliberate pacing greatly enhances the proceedings, despite a slightly long ending."
+ },
+ "006": {
+  "label": "NO",
+  "score": 0.45,
+  "sure": false,
+  "why": "'At-times leisurely pace that nevertheless leads to a gripping conclusion' concedes the pace rather than praising it."
+ },
+ "007": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Says the story's progress works perfectly and the rhythm flows smoothly."
+ },
+ "008": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the film lacks dramatic pacing."
+ },
+ "009": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Calls pacing the worst problem with the movie."
+ },
+ "010": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Praises 'incredibly assured pacing' and the film's perfect length."
+ },
+ "011": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Credits the director with moving the piece on at a cracking pace."
+ },
+ "012": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the pacing is unbearably slow."
+ },
+ "013": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Says the slow and deliberate pacing greatly enhances the proceedings, despite a slightly long ending."
+ },
+ "014": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Calls the director's pacing unrelievedly sluggish."
+ },
+ "015": {
+  "label": "NO",
+  "score": 0.4,
+  "sure": false,
+  "why": "Says the pacing is a bit off, but softens it with 'respectable nonetheless'."
+ },
+ "016": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Says there were no slow scenes and everything was paced just right."
+ },
+ "017": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Says acting, writing and pacing are all surprisingly better than expected."
+ },
+ "018": {
+  "label": "NO",
+  "score": 0.28,
+  "sure": false,
+  "why": "Praises tension rising every minute, but does not address pacing itself."
+ },
+ "019": {
+  "label": "YES",
+  "score": 0.83,
+  "sure": true,
+  "why": "Says Runyon's language, pacing and humor come through quite well."
+ },
+ "020": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the director needs schooling in pacing and things drag on and on."
+ },
+ "021": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Says it moves at a quick pace, never stalls, and spaces gags for maximum effect."
+ },
+ "022": {
+  "label": "YES",
+  "score": 0.61,
+  "sure": false,
+  "why": "Defends the slow, sometimes awkward pacing as deliberate and true to life."
+ },
+ "023": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the pacing is deadly and stalls."
+ },
+ "024": {
+  "label": "YES",
+  "score": 0.82,
+  "sure": true,
+  "why": "Praises it as a non-stop roller coaster that barely lets you catch your breath."
+ },
+ "025": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Was bored at times and felt the pacing was a little slow."
+ },
+ "026": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Says the pacing becomes tedious."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.38,
+  "sure": false,
+  "why": "Describes pacing as relatively slow and deliberate, neutrally, within a favourable review."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.84,
+  "sure": true,
+  "why": "Praises the short length, not stretching the story, and wasting little time getting going."
+ },
+ "029": {
+  "label": "YES",
+  "score": 0.8,
+  "sure": false,
+  "why": "Admits it is very slow at points but calls its entire pacing quite refreshing."
+ },
+ "030": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Praises it as fast paced and energetic, moving fast with never a dull spot."
+ },
+ "031": {
+  "label": "NO",
+  "score": 0.24,
+  "sure": false,
+  "why": "Praises how much it accomplishes in a short runtime, but says nothing about pacing."
+ },
+ "032": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says pacing is the main problem and each scene is excruciatingly slow."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Says the film's major flaw is pacing."
+ },
+ "034": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the pacing of the film is terrible and awkward."
+ },
+ "035": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Praises exceptional choices of color, pacing and music that suited the film."
+ },
+ "036": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Names pacing as one of the minor complaints."
+ },
+ "037": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Refers to the film's 'perfectly paced romance'."
+ },
+ "038": {
+  "label": "YES",
+  "score": 0.74,
+  "sure": false,
+  "why": "Praises non-stop drama that gripped throughout with no needless sub-plots, without naming pacing."
+ },
+ "039": {
+  "label": "YES",
+  "score": 0.77,
+  "sure": false,
+  "why": "Enjoys the frantic pace with never a dull moment, though the ending numbers drag it to a halt."
+ },
+ "040": {
+  "label": "YES",
+  "score": 0.95,
+  "sure": true,
+  "why": "Prefers it to its predecessor partly because of its faster pace."
+ },
+ "041": {
+  "label": "YES",
+  "score": 0.91,
+  "sure": true,
+  "why": "Lists the pace first among reasons he knew it would be a terrific movie."
+ },
+ "042": {
+  "label": "NO",
+  "score": 0.32,
+  "sure": false,
+  "why": "Early pacing was fun, but complains it changes halfway, runs long and ends in boredom."
+ },
+ "043": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Says the film succeeds due to a good pace, humor and its stars."
+ },
+ "044": {
+  "label": "YES",
+  "score": 0.96,
+  "sure": true,
+  "why": "Praises it as brisk and a slickly paced crime thriller."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says pacing is about non-existent."
+ },
+ "046": {
+  "label": "NO",
+  "score": 0.27,
+  "sure": false,
+  "why": "Praises clever editing and quick, precise cuts for comedy, not the film's pacing."
+ },
+ "047": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Says it has a good fast pace and never gets stuck in philosophical moments."
+ },
+ "048": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Admits slow points and confused pacing of certain story lines."
+ },
+ "049": {
+  "label": "NO",
+  "score": 0.37,
+  "sure": false,
+  "why": "Only says the action is fast and furious, which describes action rather than overall pacing."
+ },
+ "050": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says the pacing had him shaking his head and scenes dragged badly."
+ },
+ "051": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Lists bad pacing as a flaw and says the movie is too long."
+ },
+ "052": {
+  "label": "YES",
+  "score": 0.93,
+  "sure": true,
+  "why": "Lists 'fast-moving' among the qualities that put the film across."
+ },
+ "053": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Says 'worst of all is the pacing'."
+ },
+ "054": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Only says commercials broke the pacing, in an otherwise negative review."
+ },
+ "055": {
+  "label": "NO",
+  "score": 0.26,
+  "sure": false,
+  "why": "Praises focus, simplicity and brevity, but does not speak about pacing."
+ },
+ "056": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Criticises the pacing sense, wants it 40 minutes shorter, and calls it boring."
+ },
+ "057": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Repeatedly praises it as fast paced, quick moving and never slowing down."
+ },
+ "058": {
+  "label": "YES",
+  "score": 0.99,
+  "sure": true,
+  "why": "Says what really shines is the great pace of the movie."
+ },
+ "059": {
+  "label": "YES",
+  "score": 0.86,
+  "sure": true,
+  "why": "Praises getting right into it from the start with no boring build up."
+ },
+ "060": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Says nothing about pacing; praises looks, scenery and so-bad-it's-good madness."
+ },
+ "061": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Says overall the pacing and direction were very good."
+ }
+}

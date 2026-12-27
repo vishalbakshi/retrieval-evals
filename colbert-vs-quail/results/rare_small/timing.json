@@ -1,0 +1,102 @@
+{
+ "gpu": "Tesla T4",
+ "load_s": 14.308391147,
+ "model": "answerdotai/answerai-colbert-small-v1",
+ "query_length": 32,
+ "document_length": 512,
+ "window": 500,
+ "stride": 400,
+ "versions": {
+  "pylate": "1.6.0",
+  "torch": "2.11.0",
+  "sentence-transformers": "5.3.0",
+  "transformers": "5.3.0"
+ },
+ "corpora": {
+  "support_messages": {
+   "documents": 3442,
+   "windows": 3635,
+   "docs_split": 174,
+   "doc_vectors": 293925,
+   "queries": 3,
+   "chunk_s": 0.3609989500000026,
+   "encode_docs_s": 12.511058001000002,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.02117808599999904,
+   "score_s": 0.11312480299999805
+  },
+  "citation_contexts": {
+   "documents": 500,
+   "windows": 507,
+   "docs_split": 7,
+   "doc_vectors": 82148,
+   "queries": 3,
+   "chunk_s": 0.14560359799999745,
+   "encode_docs_s": 2.8776998350000014,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.014201679999999328,
+   "score_s": 0.009298036000004117
+  },
+  "sales_calls": {
+   "documents": 985,
+   "windows": 2835,
+   "docs_split": 985,
+   "doc_vectors": 903278,
+   "queries": 6,
+   "chunk_s": 0.5277070070000036,
+   "encode_docs_s": 24.108416740000003,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.014421710999997117,
+   "score_s": 0.06369161700000348
+  },
+  "claims": {
+   "documents": 500,
+   "windows": 500,
+   "docs_split": 0,
+   "doc_vectors": 6077,
+   "queries": 3,
+   "chunk_s": 0.08277146799999713,
+   "encode_docs_s": 0.24071174699999887,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.01280267899999643,
+   "score_s": 0.008051660000006677
+  },
+  "reviews": {
+   "documents": 5000,
+   "windows": 6012,
+   "docs_split": 788,
+   "doc_vectors": 1396821,
+   "queries": 24,
+   "chunk_s": 1.1174661570000026,
+   "encode_docs_s": 36.03946920600001,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.019851776999999515,
+   "score_s": 0.22302180299999463
+  },
+  "reports": {
+   "documents": 500,
+   "windows": 5028,
+   "docs_split": 499,
+   "doc_vectors": 2073364,
+   "queries": 150,
+   "chunk_s": 1.1334988880000054,
+   "encode_docs_s": 52.08826521100001,
+   "query_vectors": [
+    32
+   ],
+   "encode_queries_s": 0.08660727299999849,
+   "score_s": 1.393391218000005
+  }
+ },
+ "function_s": 157.767282845
+}

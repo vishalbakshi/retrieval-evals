@@ -1,0 +1,386 @@
+{
+ "001": {
+  "label": "NO",
+  "score": 0.13,
+  "sure": true,
+  "why": "Shock was bradycardic from hyperkalemia and AV-node blockade; hypovolemia is mentioned only as a general precipitant."
+ },
+ "002": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Patient had ascites, edema, anemia and liver cancer, with no volume depletion described."
+ },
+ "003": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Transfusion reaction cohort reports circulatory overload, the opposite of hypovolaemia."
+ },
+ "004": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Three vomiting episodes only; patient was hemodynamically stable with blood pressure 142/70."
+ },
+ "005": {
+  "label": "NO",
+  "score": 0.32,
+  "sure": false,
+  "why": "Marked orthostatic hypotension, low urine sodium and isotonic hydration hint at depletion, but autonomic failure explains hypotension."
+ },
+ "006": {
+  "label": "NO",
+  "score": 0.27,
+  "sure": false,
+  "why": "Polyuria over 5 L/day with renal salt wasting, but blood pressure normal and no volume depletion stated."
+ },
+ "007": {
+  "label": "YES",
+  "score": 0.66,
+  "sure": false,
+  "why": "Several patients had massive bleeding with hemorrhagic shock, a hypovolaemic state, though the word itself is never used."
+ },
+ "008": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Sorafenib after transplant caused GvHD, skin lesions and avascular necrosis; no fluid or blood loss."
+ },
+ "009": {
+  "label": "NO",
+  "score": 0.43,
+  "sure": false,
+  "why": "Bloody diarrhea, BP 90/62, tachycardia, lactate 8 and IV fluids imply volume loss, but hypovolaemia is never stated."
+ },
+ "010": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Report concerns only macular pattern dystrophy in patients on deferoxamine."
+ },
+ "011": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Cisplatin-related atrioventricular block with normal electrolytes; no volume loss described."
+ },
+ "012": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Checkpoint inhibitor meningitis and encephalitis only; no fluid loss or hypotension."
+ },
+ "013": {
+  "label": "NO",
+  "score": 0.44,
+  "sure": false,
+  "why": "Massive hematochezia needed crystalloid resuscitation and transfusion, but no hypotension, shock or hypovolaemia is stated."
+ },
+ "014": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Respiratory failure from mitochondrial myopathy with normal blood pressure and no volume loss."
+ },
+ "015": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Endocarditis patient had no tachycardia or hypotension and no volume depletion reported."
+ },
+ "016": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Mucosal bleeding lowered hemoglobin and needed two units, but no hypotension or volume depletion is described."
+ },
+ "017": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Child had chest wall weakness on metoprolol, with hypertension and normal oral intake."
+ },
+ "018": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "One patient had grade 3-4 diarrhea and mild vomiting, but no dehydration or hypovolaemia is mentioned."
+ },
+ "019": {
+  "label": "NO",
+  "score": 0.12,
+  "sure": true,
+  "why": "Hypotension and tachycardia are attributed to sepsis; no volume loss or hypovolaemia is described."
+ },
+ "020": {
+  "label": "NO",
+  "score": 0.16,
+  "sure": true,
+  "why": "Melena and diarrhoea caused anaemia and dizziness, but no hypotension, dehydration or volume depletion is reported."
+ },
+ "021": {
+  "label": "NO",
+  "score": 0.05,
+  "sure": true,
+  "why": "Collapse was attributed to takotsubo cardiomyopathy after an uneventful procedure, with no bleeding or volume depletion reported."
+ },
+ "022": {
+  "label": "NO",
+  "score": 0.23,
+  "sure": true,
+  "why": "Diarrhoea, low blood pressure and kidney failure occurred, but dehydration was only listed as a differential."
+ },
+ "023": {
+  "label": "YES",
+  "score": 0.63,
+  "sure": false,
+  "why": "Massive gastrointestinal bleeding with pressure 70/45 and eight transfused units implies hypovolaemia, though it is never named."
+ },
+ "024": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The patient was hypertensive with tacrolimus-related encephalopathy and had no sign of volume loss."
+ },
+ "025": {
+  "label": "YES",
+  "score": 0.97,
+  "sure": true,
+  "why": "Authors state impaired renal function given the hypovolemia, after severe diarrhoea, vomiting and dry mucosa."
+ },
+ "026": {
+  "label": "NO",
+  "score": 0.34,
+  "sure": false,
+  "why": "Shock was called septic; diarrhoea and massive terminal bleeding only suggest volume loss, which is never stated."
+ },
+ "027": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Cohort study of nevirapine liver toxicity mentions no hypovolaemia or volume loss in any patient."
+ },
+ "028": {
+  "label": "YES",
+  "score": 0.66,
+  "sure": false,
+  "why": "Hypotension with haemoglobin falling to 5.8 from psoas bleeding, treated with crystalloids and blood, implies hypovolaemia."
+ },
+ "029": {
+  "label": "YES",
+  "score": 0.54,
+  "sure": false,
+  "why": "Severe haemorrhage, vomiting and circulatory collapse imply volume loss, but hypovolaemia is not named and infection contributed."
+ },
+ "030": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The patient was volume overloaded with oedema and raised venous pressure, and improved with diuresis."
+ },
+ "031": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Report states no clinical reference for hypovolemia, and echocardiography showed no signs of hypovolemia."
+ },
+ "032": {
+  "label": "NO",
+  "score": 0.2,
+  "sure": true,
+  "why": "Low-normal pressure, tachycardia and raised urea were attributed to tumour lysis; no volume depletion is described."
+ },
+ "033": {
+  "label": "NO",
+  "score": 0.18,
+  "sure": true,
+  "why": "Severe hypotension with oedema was treated with vasopressor and steroids; volume depletion is never mentioned."
+ },
+ "034": {
+  "label": "NO",
+  "score": 0.13,
+  "sure": true,
+  "why": "Hypotension arose during renal replacement therapy and resisted albumin; no hypovolaemia or fluid loss is described."
+ },
+ "035": {
+  "label": "NO",
+  "score": 0.07,
+  "sure": true,
+  "why": "Only a mild hypotensive state and later brief vomiting are noted, without dehydration or volume depletion."
+ },
+ "036": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "The report describes destructive tuberculosis and terminal sepsis, with no volume loss or dehydration."
+ },
+ "037": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "The infant was stable with normal urine volume and no haemorrhage; the problem was heparin-induced hyperkalaemia."
+ },
+ "038": {
+  "label": "NO",
+  "score": 0.17,
+  "sure": true,
+  "why": "Cohort prescribing study; two inpatients were called dehydrated and one rehydrated, but hypovolaemia is never stated."
+ },
+ "039": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "The report explicitly says there was no evidence of hypovolemia and that it was excluded."
+ },
+ "040": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Myeloma drug trial lists adverse events, none of them hypovolaemia or volume depletion."
+ },
+ "041": {
+  "label": "YES",
+  "score": 0.94,
+  "sure": true,
+  "why": "Low urine output and hypotension were attributed to hypovolemia and dehydration, and urine output improved with fluid boluses."
+ },
+ "042": {
+  "label": "NO",
+  "score": 0.08,
+  "sure": true,
+  "why": "Postoperative hypotension was refractory to fluids and attributed to adrenal insufficiency, not volume loss."
+ },
+ "043": {
+  "label": "YES",
+  "score": 0.63,
+  "sure": false,
+  "why": "Admission diagnosis was dehydration with peripheral circulatory failure causing renal injury, implying hypovolaemia though the word is not used."
+ },
+ "044": {
+  "label": "NO",
+  "score": 0.18,
+  "sure": true,
+  "why": "Hypotension and spontaneous abdominal bleeding occurred, but no hypovolaemia or volume depletion is described."
+ },
+ "045": {
+  "label": "NO",
+  "score": 0.44,
+  "sure": false,
+  "why": "Hyperosmolar state with polyuria, vomiting and systolic pressure 60 implies volume depletion, but it is never stated."
+ },
+ "046": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Patient had hypervolemia treated with diuretics; hypovolemia appears only in a general table."
+ },
+ "047": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Inferior vena cava injury caused 3100 ml blood loss, and the text states resuscitation from hypovolemic shock."
+ },
+ "048": {
+  "label": "NO",
+  "score": 0.03,
+  "sure": true,
+  "why": "Hypotension followed anaesthetic induction with outflow obstruction; preload was optimized and no volume loss was described."
+ },
+ "049": {
+  "label": "NO",
+  "score": 0.33,
+  "sure": false,
+  "why": "Three days of watery diarrhoea with hypotension suggests volume loss, but shock was attributed to sepsis."
+ },
+ "050": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Polyuria, mild hypernatremia and azotemia are noted, but blood pressure was stable and no volume depletion is stated."
+ },
+ "051": {
+  "label": "NO",
+  "score": 0.01,
+  "sure": true,
+  "why": "Report concerns liver disease in Bardet-Biedl syndrome, with no sign of volume loss."
+ },
+ "052": {
+  "label": "NO",
+  "score": 0.36,
+  "sure": false,
+  "why": "Anaphylactic shock with hemoconcentration and left ventricular collapse implies plasma leakage, but hypovolaemia is not stated."
+ },
+ "053": {
+  "label": "NO",
+  "score": 0.34,
+  "sure": false,
+  "why": "Haemoconcentration, anuria and volume resuscitation hint at volume depletion, but renal injury was attributed to rhabdomyolysis."
+ },
+ "054": {
+  "label": "NO",
+  "score": 0.18,
+  "sure": true,
+  "why": "Chronic diarrhoea, raised creatinine and IV fluids hint at volume loss, but hypovolaemia or dehydration is never stated."
+ },
+ "055": {
+  "label": "YES",
+  "score": 0.76,
+  "sure": false,
+  "why": "Massive bleeding dropped blood pressure to 60/40 with tachycardia, and hemorrhagic shock occurred, though hypovolaemia is not named for them."
+ },
+ "056": {
+  "label": "YES",
+  "score": 0.53,
+  "sure": false,
+  "why": "Third patient had severe gastrointestinal bleeding and died of hemorrhagic shock, which implies hypovolaemia without stating it."
+ },
+ "057": {
+  "label": "NO",
+  "score": 0.06,
+  "sure": true,
+  "why": "Alveolar haemorrhage caused respiratory failure; no hypotension, shock or volume depletion is described."
+ },
+ "058": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Aplastic anaemia with purpura and later haemorrhagic stroke; no sign of volume depletion."
+ },
+ "059": {
+  "label": "NO",
+  "score": 0.11,
+  "sure": true,
+  "why": "Septic picture with tachycardia and IV fluids, but blood pressure was normal and no volume loss is described."
+ },
+ "060": {
+  "label": "NO",
+  "score": 0.09,
+  "sure": true,
+  "why": "Hypotension was attributed to metabolic acidosis and electrolyte disturbance; final haemorrhage is not linked to hypovolaemia."
+ },
+ "061": {
+  "label": "YES",
+  "score": 0.98,
+  "sure": true,
+  "why": "Report states a hypovolemic state in case 1 and that the patient was hypovolemic in case 2."
+ },
+ "062": {
+  "label": "NO",
+  "score": 0.04,
+  "sure": true,
+  "why": "Survey of adverse drug reactions lists hypotension, bleeding and diarrhoea but never hypovolaemia or dehydration."
+ },
+ "063": {
+  "label": "NO",
+  "score": 0.02,
+  "sure": true,
+  "why": "Fanconi anaemia siblings with cancer; diarrhoea is mentioned once with no volume depletion."
+ },
+ "064": {
+  "label": "NO",
+  "score": 0.27,
+  "sure": false,
+  "why": "Functional hypovolemia appears only as the general mechanism of epidural hypotension, not as a recorded patient event."
+ }
+}

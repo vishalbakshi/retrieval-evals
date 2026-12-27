@@ -1,0 +1,24 @@
+# Benchmark texts and answer keys. The source texts have their own licenses (see README), so rebuild these with the prep scripts.
+data/
+# This page has the full texts. The site uses side_by_side_excerpts.html.
+explorers/side_by_side.html
+
+# Raw per-document scores. Only the summaries are tracked.
+results/*/scores.json
+results/*/windows.json
+results/*/top50_*.json
+results/colbert_matches.json
+results/shimmer.json
+results/quail_*/
+results/smoke*/
+
+# Private notes
+stream_picks.json
+stream-prep.md
+
+# Private stream checklist, and the Evals page with stream notes. index.html shows them only on localhost.
+explorers/run_of_show.html
+explorers/side_by_side_stream.html
+
+# One-time export. The same labels are in results/opus_labels/.
+results/opus_5_6_medium.json

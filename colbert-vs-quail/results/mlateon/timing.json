@@ -1,0 +1,39 @@
+{
+ "gpu": "Tesla T4",
+ "load_s": 29.359979781,
+ "model": "lightonai/mLateOn",
+ "query_length": 32,
+ "document_length": 512,
+ "window": 500,
+ "stride": 400,
+ "versions": {
+  "pylate": "1.6.0",
+  "torch": "2.11.0",
+  "sentence-transformers": "5.3.0",
+  "transformers": "5.3.0"
+ },
+ "corpora": {
+  "reviews": {
+   "documents": 5000,
+   "windows": 5894,
+   "docs_split": 717,
+   "doc_vectors": 1594203,
+   "queries": 45,
+   "chunk_s": 1.438741837000002,
+   "encode_docs_s": 140.325140063,
+   "query_vectors": [
+    4,
+    5,
+    6,
+    10,
+    11,
+    12,
+    13,
+    15
+   ],
+   "encode_queries_s": 0.05947392799998852,
+   "score_s": 0.3417873939999936
+  }
+ },
+ "function_s": 176.086603624
+}
