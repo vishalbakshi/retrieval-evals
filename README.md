@@ -7,6 +7,7 @@ Code and results from my streams and articles evaluating search and document-pro
 | Project | Question |
 |---|---|
 | [colbert-vs-quail](colbert-vs-quail/) | When is fast search enough, and when should a language model read every row? |
+| [ocr-retrieval-agent](ocr-retrieval-agent/) | Can laptop-sized models answer questions about a 626-page scan? |
 
 ## The site
 

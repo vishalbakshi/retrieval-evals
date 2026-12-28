@@ -1,0 +1,583 @@
+{
+ "cards": {
+  "ocr_modal.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Draw each page as an image and let LightOnOCR-2-1B-base type out what it sees, on an A10 GPU.",
+     "Each finished page is saved at once, so a stopped run carries on where it left off."
+    ]
+   },
+   {
+    "title": "Three models on 10 pages",
+    "head": [
+     "",
+     "Character errors",
+     "Speakers"
+    ],
+    "rows": [
+     [
+      "LightOnOCR-2-1B",
+      "1.09%",
+      "145/150"
+     ],
+     [
+      "LightOnOCR-2-1B-base (used)",
+      "1.11%",
+      "149/150"
+     ],
+     [
+      "Chandra OCR 2",
+      "0.54%",
+      "145/150"
+     ]
+    ]
+   },
+   {
+    "title": "Why not Chandra",
+    "text": [
+     "It made half the errors, but its license also covers the text it writes. LightOnOCR is Apache 2.0, so the text can be published here."
+    ]
+   },
+   {
+    "title": "Cost",
+    "text": [
+     "13 minutes and about $0.22 of GPU time for 626 pages."
+    ]
+   }
+  ],
+  "apollo_chat.py|check": [
+   {
+    "title": "How it works",
+    "text": [
+     "List timestamps that are out of order or badly formed, and speaker codes that don't exist. It never changes them."
+    ]
+   },
+   {
+    "title": "What it found",
+    "head": [
+     "",
+     ""
+    ],
+    "rows": [
+     [
+      "Out of order",
+      "34"
+     ],
+     [
+      "Badly formed",
+      "9"
+     ],
+     [
+      "Out of range",
+      "1"
+     ],
+     [
+      "Unknown speaker codes",
+      "305"
+     ]
+    ]
+   }
+  ],
+  "eval_ocr.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Compare each page with NASA's retyped text. Pages are matched by their words, not their numbers.",
+     "That text is only for scoring. It never goes into the index."
+    ]
+   },
+   {
+    "title": "All pages",
+    "head": [
+     "",
+     ""
+    ],
+    "rows": [
+     [
+      "Character error rate",
+      "0.74%"
+     ],
+     [
+      "Timestamps correct",
+      "98.7%"
+     ],
+     [
+      "Speaker codes correct",
+      "95.8%"
+     ]
+    ]
+   }
+  ],
+  "apollo_chat.py|index": [
+   {
+    "title": "How it works",
+    "text": [
+     "Cut the text into 1,224 chunks of up to 280 tokens, because this model ignores anything after 300.",
+     "Turn every token into a vector, once. Each number is stored in 8 bits."
+    ]
+   },
+   {
+    "title": "Runs on the CPU",
+    "text": [
+     "On this Mac's Radeon GPU the vectors came out wrong, with no error. The CPU takes under 90 seconds."
+    ]
+   },
+   {
+    "title": "Size of the vectors",
+    "head": [
+     "",
+     ""
+    ],
+    "rows": [
+     [
+      "Float",
+      "39.8 MB"
+     ],
+     [
+      "8-bit (used)",
+      "19.9 MB"
+     ],
+     [
+      "1-bit",
+      "2.5 MB"
+     ]
+    ]
+   }
+  ],
+  "eval_search.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "16 practice questions chose the index format. 20 test questions were scored once.",
+     "Each was written from a page picked at random. A tool is right when that page is in its top 4."
+    ]
+   },
+   {
+    "title": "Right page in the top 4",
+    "head": [
+     "",
+     "Meaning",
+     "Timestamp"
+    ],
+    "rows": [
+     [
+      "ColBERT",
+      "9 of 13",
+      "4 of 7"
+     ],
+     [
+      "BM25",
+      "7 of 13",
+      "4 of 7"
+     ],
+     [
+      "find_text",
+      "-",
+      "7 of 7"
+     ]
+    ]
+   }
+  ],
+  "compare_search.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Save the top 4 passages from BM25 and three ColBERT formats, for the search test in the Evals tab."
+    ]
+   },
+   {
+    "title": "See them",
+    "link": [
+     "Evals tab, search test",
+     "../../index.html#ocr-retrieval-agent/evals"
+    ]
+   }
+  ],
+  "apollo_chat.py|chat": [
+   {
+    "title": "How it works",
+    "text": [
+     "qwen3.5:2b gets the question and three tools: search (by meaning), find_text (exact words) and read_page.",
+     "It can call tools for up to 5 rounds, then has to answer."
+    ]
+   },
+   {
+    "title": "What it forgets",
+    "text": [
+     "It sees the last 6 questions and answers, but not the tool results behind them. So \"Are you sure?\" needs a new search."
+    ]
+   },
+   {
+    "title": "Traces",
+    "text": [
+     "Every turn is saved: messages, thinking, tool calls, results, times and token counts."
+    ]
+   }
+  ],
+  "eval_chat.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Hold 10 fixed conversations of 3 questions and save every step.",
+     "A script flags bad tool calls, missing page numbers, and pages or timestamps that no tool returned. It can't tell if an answer is right."
+    ]
+   }
+  ],
+  "chat_modal.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Run the same test on a rented GPU, with the same Ollama version and model file as on a laptop.",
+     "Ollama and the test run in one container, so nothing is open to the internet."
+    ]
+   },
+   {
+    "title": "30 questions",
+    "head": [
+     "",
+     "Thinking off",
+     "Thinking on"
+    ],
+    "rows": [
+     [
+      "Typical turn",
+      "1.4 s",
+      "3.6 s"
+     ],
+     [
+      "No reply",
+      "0",
+      "15"
+     ],
+     [
+      "GPU cost",
+      "about $0.03",
+      "about $0.08"
+     ]
+    ]
+   }
+  ],
+  "make_pages.py": [
+   {
+    "title": "How it works",
+    "text": [
+     "Put the chats, search results and page scans into one page that needs no server or model."
+    ]
+   },
+   {
+    "title": "Notes",
+    "text": [
+     "You can mark and comment on each result there, then export it all as JSON."
+    ]
+   },
+   {
+    "title": "Open it",
+    "link": [
+     "Evals tab",
+     "../../index.html#ocr-retrieval-agent/evals"
+    ]
+   }
+  ]
+ },
+ "flow": {
+  "columns": [
+   "Make it",
+   "Check or use it",
+   "Measure it"
+  ],
+  "rows": [
+   {
+    "title": "Read the scan",
+    "steps": [
+     [
+      {
+       "script": "ocr_modal.py",
+       "text": "Turn 626 scanned pages into text (LightOnOCR-2-1B-base, on a GPU)"
+      }
+     ],
+     [
+      {
+       "script": "apollo_chat.py",
+       "set": "check",
+       "reads": [
+        "pages.jsonl"
+       ],
+       "writes": [],
+       "text": "Flag odd timestamps and speakers (never corrects them)"
+      }
+     ],
+     [
+      {
+       "script": "eval_ocr.py",
+       "text": "Compare with NASA's retyped text (0.74% of characters differ)"
+      }
+     ]
+    ],
+    "more": []
+   },
+   {
+    "title": "Search it",
+    "steps": [
+     [
+      {
+       "script": "apollo_chat.py",
+       "set": "index",
+       "reads": [
+        "pages.jsonl"
+       ],
+       "writes": [
+        "index.pt"
+       ],
+       "text": "Cut into chunks and index them (ColBERT, one vector per token)"
+      }
+     ],
+     [
+      {
+       "script": "eval_search.py",
+       "text": "Is the right page in the top 4? (ColBERT 13 of 20, BM25 11 of 20)"
+      }
+     ],
+     [
+      {
+       "script": "compare_search.py",
+       "text": "Save each tool's top 4 (BM25 and three ColBERT formats)"
+      }
+     ]
+    ],
+    "more": []
+   },
+   {
+    "title": "Chat with it",
+    "steps": [
+     [
+      {
+       "script": "apollo_chat.py",
+       "set": "chat",
+       "reads": [
+        "pages.jsonl",
+        "index.pt"
+       ],
+       "writes": [
+        "traces.jsonl",
+        "the agent"
+       ],
+       "text": "Answer with three tools (qwen3.5:2b decides what to look up)"
+      }
+     ],
+     [
+      {
+       "script": "eval_chat.py",
+       "text": "10 conversations, every step saved (thinking off and on)",
+       "reads": [
+        "pages.jsonl",
+        "index.pt",
+        "the agent"
+       ],
+       "writes": [
+        "results/chats"
+       ]
+      }
+     ],
+     [
+      {
+       "script": "chat_modal.py",
+       "text": "Run the chat test on a GPU (about 1 to 4 seconds a turn)",
+       "reads": [
+        "pages.jsonl",
+        "index.pt",
+        "the agent"
+       ],
+       "writes": [
+        "results/chats"
+       ]
+      }
+     ]
+    ],
+    "more": []
+   }
+  ],
+  "last": {
+   "title": "Read the results",
+   "steps": [
+    {
+     "script": "make_pages.py",
+     "text": "Build the Evals page: read each step, add notes, export JSON"
+    }
+   ]
+  }
+ },
+ "stages": [
+  {
+   "title": "1. Read the scan",
+   "scripts": [
+    "ocr_modal.py",
+    "eval_ocr.py"
+   ]
+  },
+  {
+   "title": "2. Agent: check, index, chat",
+   "scripts": [
+    "apollo_chat.py"
+   ]
+  },
+  {
+   "title": "3. Test search and chat",
+   "scripts": [
+    "eval_search.py",
+    "compare_search.py",
+    "eval_chat.py",
+    "chat_modal.py"
+   ]
+  },
+  {
+   "title": "4. Read the results",
+   "scripts": [
+    "make_pages.py"
+   ]
+  }
+ ],
+ "scripts": {
+  "ocr_modal.py": {
+   "run": "modal run ocr_modal.py",
+   "reads": [
+    "AS11_TEC.PDF"
+   ],
+   "writes": [
+    "pages.jsonl"
+   ]
+  },
+  "eval_ocr.py": {
+   "run": "python eval_ocr.py",
+   "reads": [
+    "pages.jsonl",
+    "NASA retyped text"
+   ],
+   "writes": [
+    "results/ocr.txt"
+   ]
+  },
+  "apollo_chat.py": {
+   "run": "python apollo_chat.py chat",
+   "reads": [
+    "AS11_TEC.PDF",
+    "pages.jsonl",
+    "index.pt"
+   ],
+   "writes": [
+    "pages.jsonl",
+    "index.pt",
+    "traces.jsonl"
+   ]
+  },
+  "eval_search.py": {
+   "run": "python eval_search.py test",
+   "reads": [
+    "questions.json",
+    "pages.jsonl",
+    "index.pt"
+   ],
+   "writes": []
+  },
+  "compare_search.py": {
+   "run": "python compare_search.py index.pt",
+   "reads": [
+    "questions.json",
+    "index.pt"
+   ],
+   "writes": [
+    "results/search.json"
+   ]
+  },
+  "eval_chat.py": {
+   "run": "python eval_chat.py",
+   "reads": [
+    "pages.jsonl",
+    "index.pt"
+   ],
+   "writes": [
+    "results/chats"
+   ]
+  },
+  "chat_modal.py": {
+   "run": "modal run chat_modal.py",
+   "reads": [
+    "pages.jsonl",
+    "index.pt"
+   ],
+   "writes": [
+    "results/chats"
+   ]
+  },
+  "make_pages.py": {
+   "run": "python make_pages.py",
+   "reads": [
+    "results/search.json",
+    "results/chats",
+    "results/claude_reading.json",
+    "AS11_TEC.PDF"
+   ],
+   "writes": [
+    "explorers/evals.html",
+    "explorers/notes.html"
+   ]
+  }
+ },
+ "files": {
+  "AS11_TEC.PDF": {
+   "stage": 0,
+   "outside": true,
+   "doc": "NASA's 626-page scan. Download it with the link in the README."
+  },
+  "NASA retyped text": {
+   "stage": 0,
+   "outside": true,
+   "doc": "NASA's typed copy, used only for scoring."
+  },
+  "pages.jsonl": {
+   "stage": 0,
+   "doc": "One line of raw OCR text per page."
+  },
+  "results/ocr.txt": {
+   "stage": 0,
+   "doc": "OCR scores for every page."
+  },
+  "index.pt": {
+   "stage": 1,
+   "doc": "The chunks and their ColBERT vectors, 8 bits per number."
+  },
+  "traces.jsonl": {
+   "stage": 1,
+   "outside": true,
+   "doc": "One line per turn of your own chats. Stays on your computer."
+  },
+  "questions.json": {
+   "stage": 2,
+   "doc": "16 practice and 20 test questions, each with its page."
+  },
+  "results/search.json": {
+   "stage": 2,
+   "doc": "Each search tool's top 4 passages for the test questions."
+  },
+  "results/chats": {
+   "stage": 2,
+   "paths": [
+    "results/chats_thinking_off.jsonl",
+    "results/chats_thinking_on.jsonl"
+   ],
+   "doc": "Every step of the 10 conversations, one file per run."
+  },
+  "results/claude_reading.json": {
+   "stage": 3,
+   "doc": "What the transcript says for each chat question, and Opus 5.6's judgment of each answer."
+  },
+  "explorers/evals.html": {
+   "stage": 3,
+   "doc": "The Evals tab."
+  },
+  "explorers/notes.html": {
+   "stage": 3,
+   "doc": "The Notes tab."
+  }
+ }
+}

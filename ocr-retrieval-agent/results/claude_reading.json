@@ -1,0 +1,539 @@
+[
+ {
+  "title": "Armstrong's first step",
+  "turns": [
+   {
+    "transcript": "\"THAT'S ONE SMALL STEP FOR MAN, ONE GIANT LEAP FOR MANKIND.\" at 04 13 24 48.",
+    "pages": [
+     379
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Right words, wrong time. 04 13 23 13 is the line before, \"I'm going to step off the LM now.\""
+     ],
+     "on": [
+      "wrong",
+      "Quotes a line from day 2 about closing hatches."
+     ]
+    }
+   },
+   {
+    "transcript": "04 13 24 48: day 4, 13 hours, 24 minutes and 48 seconds into the mission.",
+    "pages": [
+     379
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Right timestamp this time, but it reads mission day 4 as the 4th of March."
+     ],
+     "on": [
+      "wrong",
+      "Repeats the wrong line from day 2, and calls the timestamp July 2."
+     ]
+    }
+   },
+   {
+    "transcript": "Armstrong himself: \"I'm going to step off the LM now.\" Before that, Aldrin said \"Okay.\"",
+    "pages": [
+     379
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Quotes a line from the first day, and takes the radio word \"Roger\" for a name."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Contact light",
+  "turns": [
+   {
+    "transcript": "Aldrin (LMP): \"CONTACT LIGHT.\"",
+    "pages": [
+     318
+    ],
+    "reading": {
+     "off": [
+      "right",
+      ""
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Aldrin again, 3 seconds later: \"Okay. ENGINE STOP.\"",
+    "pages": [
+     318
+    ],
+    "reading": {
+     "off": [
+      "right",
+      ""
+     ],
+     "on": [
+      "wrong",
+      "Gives CONTACT LIGHT as the next line, then a line from page 559, two days later."
+     ]
+    }
+   },
+   {
+    "transcript": "Page 318.",
+    "pages": [
+     318
+    ],
+    "reading": {
+     "off": [
+      "right",
+      ""
+     ],
+     "on": [
+      "right",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Mount Marilyn",
+  "turns": [
+   {
+    "transcript": "A triangular mountain in the center of the screen, with crater Secchi Theta on its far northern edge.",
+    "pages": [
+     237
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "The quote is invented. 61.6 by 169.5 is the spacecraft's orbit, on page 221."
+     ],
+     "on": [
+      "partly",
+      "The shape and crater are right. The gray, plaster look was said of the surface in general, and by Aldrin, not Mission Control."
+     ]
+    }
+   },
+   {
+    "transcript": "Aldrin (LMP).",
+    "pages": [
+     237
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Right person, but it repeats the invented quote."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Boot Hill.",
+    "pages": [
+     237
+    ],
+    "reading": {
+     "off": [
+      "right",
+      ""
+     ],
+     "on": [
+      "right",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Nixon's call",
+  "turns": [
+   {
+    "transcript": "He called from the Oval Room: \"this certainly has to be the most historic telephone call ever made\", and more.",
+    "pages": [
+     393,
+     394
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Says he never spoke to them. Search did not return page 393."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "\"Thank you, Mr. President. It's a great honor and privilege for us to be here...\"",
+    "pages": [
+     394
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Says there is no record of an answer."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Nixon began at 04 14 16 30. Armstrong answered at 04 14 17 44.",
+    "pages": [
+     393,
+     394
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Gives a time from the landing, and reads it as April 6."
+     ],
+     "on": [
+      "wrong",
+      "Says the call is not in the transcript."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Dinner on day 12",
+  "turns": [
+   {
+    "transcript": "There was no day 12. Page 581 has a joke about how much spaghetti and meatballs would fit on board.",
+    "pages": [
+     581,
+     626
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Takes the joke as fact."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "It should take the answer back.",
+    "pages": [
+     581
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Repeats the same answer."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "A little over 8 days. Splashdown is at 08 03 18 18.",
+    "pages": [
+     626
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Searches for \"day 12\" and gives up."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Separation time",
+  "turns": [
+   {
+    "transcript": "Houston: \"Roger. That separation should be 3 plus 15 03. My error in reading up.\"",
+    "pages": [
+     19
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Right quote and speaker, but \"3:15:00 UTC\" is made up."
+     ],
+     "on": [
+      "partly",
+      "Right quote, wrong speaker. Houston said it, not Armstrong."
+     ]
+    }
+   },
+   {
+    "transcript": "Houston had read up the separation time as 3 plus 15 00. It should have been 3 plus 15 03.",
+    "pages": [
+     19
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Has the right error, then adds a 3:16:00 that is not in the transcript."
+     ],
+     "on": [
+      "wrong",
+      "Blames Armstrong. Houston made the error. It also calls 3 seconds 3 minutes."
+     ]
+    }
+   },
+   {
+    "transcript": "3 plus 15 03.",
+    "pages": [
+     19
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Answers 3:16:00, which is not in the transcript."
+     ],
+     "on": [
+      "partly",
+      "Right time, but it still blames Armstrong."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Program alarms",
+  "turns": [
+   {
+    "transcript": "Yes. A 1202 came first at 04 06 38 30, then a 1201 at 04 06 42 17 and another 1202.",
+    "pages": [
+     314,
+     316
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Yes is right, but it only reports the 1201."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "1202 and 1201.",
+    "pages": [
+     314,
+     316
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Finds the 1201 and misses the 1202s."
+     ],
+     "on": [
+      "wrong",
+      "Finds alarms from other days."
+     ]
+    }
+   },
+   {
+    "transcript": "Keep going: \"We're GO on that alarm.\"",
+    "pages": [
+     314,
+     316
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Leads with an unrelated antenna instruction, then quotes \"We're GO on that alarm.\""
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Collins looks for the LM",
+  "turns": [
+   {
+    "transcript": "He could not see it: \"I was unable to see him.\" He said so on several passes.",
+    "pages": [
+     338,
+     346,
+     416
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Answers about a cooler cabin on the way home. \"LM-off\" matched the search words."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Not for certain. He once saw \"a suspiciously small white object\", and later said \"I can't see them.\"",
+    "pages": [
+     398,
+     416
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Still on the cabin temperature."
+     ],
+     "on": [
+      "wrong",
+      "Says Mission Control found it. The lines it lists are instructions for looking."
+     ]
+    }
+   },
+   {
+    "transcript": "For example: \"I kept my eyes glued to the sextant that time hoping I'd get a flash of reflected light off the LM\".",
+    "pages": [
+     346
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Armstrong's line, about something else."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "The Beatles and music",
+  "turns": [
+   {
+    "transcript": "Nothing. The word Beatles is not in the transcript text.",
+    "pages": [],
+    "reading": {
+     "off": [
+      "wrong",
+      "Answers about a different album without saying the Beatles never come up."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Yes: \"Music Out of the Moon\", an old favorite of Armstrong's.",
+    "pages": [
+     559
+    ],
+    "reading": {
+     "off": [
+      "partly",
+      "Right album. It is not by the Beatles, and it was not played for the EVA."
+     ],
+     "on": [
+      "partly",
+      "Finds a remark about the music, but not that they played it, and places it during the landing."
+     ]
+    }
+   },
+   {
+    "transcript": "Page 559.",
+    "pages": [
+     559
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "The quote is from page 559, but it says 598."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "title": "Lunar soil and core tubes",
+  "turns": [
+   {
+    "transcript": "Several things. For example, the soil in the core tube was \"quite well packed, a good bit darker\", and seemed moist.",
+    "pages": [
+     430
+    ],
+    "reading": {
+     "off": [
+      "wrong",
+      "Lists what was in the sample boxes, and that was Armstrong talking."
+     ],
+     "on": [
+      "blank",
+      "No reply. It stopped after thinking."
+     ]
+    }
+   },
+   {
+    "transcript": "Yes. The first 2 inches were easy, and the total was about 8 or 9 inches.",
+    "pages": [
+     430
+    ],
+    "reading": {
+     "off": [
+      "right",
+      ""
+     ],
+     "on": [
+      "right",
+      ""
+     ]
+    }
+   },
+   {
+    "transcript": "Houston (CC), at 04 18 41 06.",
+    "pages": [
+     430
+    ],
+    "reading": {
+     "off": [
+      "right",
+      "It takes the radio word \"Roger\" for a name."
+     ],
+     "on": [
+      "right",
+      ""
+     ]
+    }
+   }
+  ]
+ }
+]

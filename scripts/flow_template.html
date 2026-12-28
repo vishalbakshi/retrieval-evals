@@ -66,13 +66,13 @@ const script = s => DATA.symbols[`${s}:${s}`];
 const boxes = [];
 let picked = null;
 
-// colbert_modal.py runs once per question set, so each of its boxes keeps only that set's files.
+// colbert_modal.py runs once per question set, so each of its boxes keeps only that set's files. A box can also list its own files, and then only those link it.
 function add(parent, b, cls) {
   const s = script(b.script), mine = f => !b.set || f.includes("rare") === (b.set === "rare");
   const el = document.createElement("button");
   el.className = cls;
   el.innerHTML = b.text ? `${esc(b.text).replace(/\(.*\)$/, "<span class=\"note\">$&</span>")}<small>${esc(b.script)}</small>` : esc(b.script);
-  const box = { ...b, el, reads: s.reads.filter(mine), writes: s.writes.filter(mine), imports: s.imports };
+  const box = { ...b, el, own: !!b.reads, reads: b.reads || s.reads.filter(mine), writes: b.writes || s.writes.filter(mine), imports: s.imports };
   el.onclick = () => pick(picked === box ? null : box);
   boxes.push(box); parent.append(el);
 }
@@ -97,7 +97,7 @@ F.last.steps.forEach((b, i) => { const c = div("cell" + (i ? " arrow" : "")); ad
 grid.append(last);
 
 // "a feeds b" when b reads a file a writes, or b imports a.
-const feeds = (a, b) => a !== b && (a.writes.some(f => b.reads.includes(f)) || b.imports.includes(a.script));
+const feeds = (a, b) => a !== b && (a.writes.some(f => b.reads.includes(f)) || (!a.own && b.imports.includes(a.script)));
 
 // A card from pipeline.json: paragraphs, a table or a link.
 function cardHTML(c) {

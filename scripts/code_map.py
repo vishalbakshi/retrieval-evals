@@ -36,7 +36,9 @@ def source(nodes, lines):
 
 
 def names_in(nodes):
-    return {n.id for node in nodes for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+    found = [n for node in nodes for n in ast.walk(node)]
+    return ({n.id for n in found if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+            | {f"{n.value.id}.{n.attr}" for n in found if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)})
 
 
 def constants(node):
@@ -69,6 +71,8 @@ def build(project):
     for s, tree in trees.items():
         imports[s] = {a.asname or a.name: f"{n.module}.py" for n in ast.walk(tree)
                       if isinstance(n, ast.ImportFrom) and f"{n.module}.py" in trees for a in n.names}
+    modules = {s: {a.asname or a.name: f"{a.name}.py" for n in ast.walk(tree) if isinstance(n, ast.Import)
+                   for a in n.names if f"{a.name}.py" in trees} for s, tree in trees.items()}  # import x as y
     shared = {(src, name) for names in imports.values() for name, src in names.items()}
 
     symbols, edges, used_names = {}, {}, {}
@@ -103,7 +107,7 @@ def build(project):
         info = spec["scripts"][s]
         if info["run"]:
             found.insert(0, {"kind": "script", "name": s, "run": info["run"], "reads": info["reads"], "writes": info["writes"],
-                             "imports": sorted({m for m in imports[s].values() if spec["scripts"][m]["run"]}),
+                             "imports": sorted({m for m in [*imports[s].values(), *modules[s].values()] if spec["scripts"][m]["run"]}),
                              "body": source(top, lines), "doc": ast.get_docstring(tree) or ""})
             used_names[f"{s}:{s}"] = names_in(top)
         for f in found:
@@ -139,7 +143,8 @@ def build(project):
     for sid, names in used_names.items():
         s = symbols[sid]["module"]
         for n in names:
-            target = f"{imports[s].get(n, s)}:{n}"
+            module, _, attr = n.partition(".")
+            target = f"{modules[s].get(module)}:{attr}" if attr else f"{imports[s].get(n, s)}:{n}"
             if target in symbols:
                 link(sid, target, "uses" if symbols[target]["kind"] == "constant" else "calls")
     for sid, s in symbols.items():
@@ -155,6 +160,8 @@ def build(project):
 
     listed = set(git(project, "ls-files", "--cached", "--others", "--exclude-standard").stdout.splitlines())
     listed -= {"explorers/code_map.html", "explorers/flow.html"}
+    images = [p for p in listed if p.endswith(".png")]  # one line per folder, not one per image
+    listed = listed - set(images) | {f"{d}/{sum(p.startswith(d + '/') for p in images)} images" for d in {p.rsplit("/", 1)[0] for p in images}}
     by_path = {p: f"file:{n}" for n, f in spec["files"].items() for p in f.get("paths", [n])}
     tree = file_tree(sorted(listed), by_path, set(order))
     return {"root": project.name, "tree": tree, "columns": columns, "flow": spec["flow"], "cards": spec["cards"], "symbols": symbols, "edges": list(edges.values())}

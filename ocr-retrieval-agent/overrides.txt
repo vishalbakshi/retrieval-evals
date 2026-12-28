@@ -1,0 +1,1 @@
+fast-plaid ; sys_platform == 'never'   # no Intel Mac wheels; only needed for PyLate's PLAID index, which we don't use

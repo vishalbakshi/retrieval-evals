@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes: OCR retrieval agent</title>
+<style>
+:root{color-scheme:light dark;--dim:light-dark(#595959,#a6a6a6);--line:light-dark(#ccc,#444);--card:light-dark(#fff,#1e1e1e)}
+*{box-sizing:border-box}
+body{font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;padding:20px;max-width:1200px;background:light-dark(#f3f3f3,#141414);color:light-dark(#111,#eee)}
+h1,h2{font-size:1em;margin:0} h2{margin:32px 0 8px} a{color:inherit}
+dl{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 20px;padding:10px 14px} dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:bold} dd{margin:0} p{margin:0 0 10px} .dim{color:var(--dim)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)} table{border-collapse:collapse;width:100%;font-size:.85em}
+th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap} th:first-child,td:first-child{text-align:left} thead th{border-top:0;vertical-align:bottom;white-space:normal}
+.asked td:nth-child(-n+3),.asked th:nth-child(-n+3){text-align:left;white-space:normal;min-width:11em}
+@media(max-width:700px){dl>div{grid-template-columns:1fr}}
+pre{margin:0;padding:12px 14px;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);line-height:1.35;font-size:.85em}pre.wraps{white-space:pre-wrap}
+</style></head><body>
+<h1>Notes: a small agent that reads a scanned transcript</h1>
+<p style="margin-top:10px">It answers questions about the Apollo 11 air-to-ground transcript, from NASA's 626-page scan, using models small enough for a laptop. The scan reads well. Search finds most pages but misses some, and the 2B chat model often gets the answer wrong.</p>
+<h2>How data moves</h2>
+<pre tabindex="0" role="region" aria-label="Data flow">626 scanned pages (AS11_TEC.PDF)
+   |  ocr_modal.py: LightOnOCR-2-1B-base on a rented GPU
+   v
+pages.jsonl: one line of raw text per page, never corrected
+   |  apollo_chat.py: tidy the layout, cut into chunks of up to 280 tokens
+   v
+1,224 chunks ---> index.pt: one ColBERT vector per token, 8 bits per number
+   |
+   |        you> question
+   |           |
+   |           v
+   |   qwen3.5:2b on Ollama  &lt;-----------------------+
+   |   (rules, last 6 turns, question)               |
+   |           |                                     |
+   |           +-- calls a tool, up to 5 rounds:     |
+   +--------------&gt; search     by meaning, top 4     |  results go back
+   +--------------&gt; find_text  exact words, first 5  |  to the model
+   +--------------&gt; read_page  one whole page -------+
+               |
+               +-- or writes the answer ---&gt; one line in the trace file</pre>
+<h2>Your notes in the Evals tab</h2>
+<dl>
+<div><dt>Where they are kept</dt><dd>In your browser, on this computer only. Nothing is sent anywhere. Clearing site data deletes them, so export now and then.</dd></div>
+<div><dt>Export JSON</dt><dd>Every result you marked or wrote about, with its question, answer, tool calls, tool results, what the transcript says, Claude's reading and your note. The file makes sense without this site.</dd></div>
+<div><dt>Import JSON</dt><dd>Loads an export back, for example on another computer. When both have a note on the same result, the newer one is kept.</dd></div>
+<div><dt>Claude's reading</dt><dd>Hidden until you tick the box, so it doesn't sway yours. Opus 5.6 judged each answer against the transcript. It is one AI's opinion, and it knew which run each answer came from.</dd></div>
+</dl>
+<h2>Reading the scan</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="OCR results"><table><thead><tr><th>All 626 pages</th><th></th></tr></thead><tbody><tr><td>Character error rate</td><td>0.74%</td></tr><tr><td>Timestamps correct</td><td>8,362 of 8,472 (98.7%)</td></tr><tr><td>Speaker codes correct</td><td>7,994 of 8,346 (95.8%)</td></tr><tr><td>Words attached to the wrong timestamp</td><td>22 of 8,336</td></tr><tr><td>GPU time on Modal</td><td>13 minutes, about $0.22</td></tr></tbody></table></div>
+<p style="margin-top:10px">Scored against NASA's own retyped text, which has mistakes too. That text is never indexed. 8 pages had no match in it and are not scored.</p>
+<h2>Search: is the right page in the top 4?</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Search results"><table><thead><tr><th></th><th>By meaning (13)</th><th>Exact timestamp (7)</th><th>Vectors</th></tr></thead><tbody><tr><td>ColBERT 8-bit (used)</td><td>9</td><td>4</td><td>19.9 MB</td></tr><tr><td>ColBERT float</td><td>9</td><td>4</td><td>39.8 MB</td></tr><tr><td>ColBERT 1-bit</td><td>9</td><td>0</td><td>2.5 MB</td></tr><tr><td>BM25</td><td>7</td><td>4</td><td>none</td></tr><tr><td>find_text</td><td>not for this</td><td>7</td><td>none</td></tr></tbody></table></div>
+<p style="margin-top:10px">The pages were picked at random before looking at any results, and the 8-bit format was chosen on 16 other questions. With 20 questions, a difference of one or two means little.</p>
+<h2>Chat: 10 conversations, 30 questions</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Chat results"><table><thead><tr><th>Claude's reading</th><th>Thinking off</th><th>Thinking on</th></tr></thead><tbody><tr><td>Right</td><td>6</td><td>4</td></tr><tr><td>Partly right</td><td>9</td><td>4</td></tr><tr><td>Wrong</td><td>15</td><td>7</td></tr><tr><td>No reply</td><td>0</td><td>15</td></tr><tr><td>No page cited, or no reply</td><td>17</td><td>25</td></tr><tr><td>Tool calls (all valid)</td><td>40</td><td>54</td></tr><tr><td>Typical turn on an A10 GPU</td><td>1.4 s</td><td>3.6 s</td></tr></tbody></table></div>
+<h2>What goes wrong</h2>
+<dl>
+<div><dt>No reply</dt><dd>With thinking on, half the turns end without an answer. The model finishes thinking and stops. In some, the right answer is in the thinking.</dd></div>
+<div><dt>One failure, three wrong answers</dt><dd>Each conversation builds on its first question. When that goes wrong, the next two usually do as well. So these are not 30 independent results.</dd></div>
+<div><dt>Search misses</dt><dd>Nixon's call is on pages 393 and 394, but search returns news items that mention Nixon. The model then says he never called.</dd></div>
+<div><dt>Made-up details</dt><dd>The model quotes Aldrin on the size of Mount Marilyn. The numbers are the spacecraft's orbit.</dd></div>
+<div><dt>Timestamps read as dates</dt><dd>04 13 24 48 means day 4, 13:24:48 into the mission. The model turns it into the 4th of March.</dd></div>
+<div><dt>Wrong speaker</dt><dd>It mixes up who is talking, and sometimes takes the radio word &quot;Roger&quot; for a name.</dd></div>
+<div><dt>Nothing checks the answer</dt><dd>The rules ask for a page number, but the code prints whatever the model writes. The red labels in the Evals tab come from a script that runs afterwards.</dd></div>
+</dl>
+<h2>Known problems in the text</h2>
+<dl>
+<div><dt>LMP misread</dt><dd>Aldrin's code, LMP, was read as IMP 187 times. The model is told what IMP and LMF mean.</dd></div>
+<div><dt>Shifted rows</dt><dd>On pages 312 and 475, some timestamps slipped to a neighboring line.</dd></div>
+<div><dt>Page 151</dt><dd>Its timestamps can't be read, on the scan either.</dd></div>
+<div><dt>Not corrected</dt><dd>The code flags odd timestamps and never changes them. Check the scan before quoting.</dd></div>
+</dl>
+<h2>What the model is told</h2>
+<pre class="wraps">You answer questions about the Apollo 11 air-to-ground transcript.
+Always look things up with a tool before stating a fact from the transcript.
+Cite pages like [page 12]. If the tools don't show the answer, say so.
+CDR is Armstrong, CMP is Collins, LMP is Aldrin, CC is Mission Control.
+Timestamps are days, hours, minutes, seconds since launch.
+The text comes from OCR, so it may contain mistakes. IMP and LMF mean LMP.</pre>
+<h2>Things to know about this test</h2>
+<dl>
+<div><dt>Same questions, one run each</dt><dd>The answers vary between runs. An earlier run on a laptop with thinking off got the core tube depth wrong. This one got it right.</dd></div>
+<div><dt>Speed</dt><dd>The first turn of each run includes loading the model, about a minute. On a 2019 Intel laptop, most turns with thinking off took 10 to 70 seconds.</dd></div>
+<div><dt>Models</dt><dd><a href='https://huggingface.co/lightonai/LightOnOCR-2-1B-base'>LightOnOCR-2-1B-base</a>, <a href='https://huggingface.co/answerdotai/answerai-colbert-small-v1'>answerai-colbert-small-v1</a> through PyLate, and <a href='https://ollama.com/library/qwen3.5'>qwen3.5:2b</a> on Ollama.</dd></div>
+<div><dt>Source</dt><dd>NASA's <a href='https://www.nasa.gov/wp-content/uploads/2026/01/as11-tec.pdf'>scan of the technical air-to-ground transcript</a>.</dd></div>
+</dl>
+</body></html>

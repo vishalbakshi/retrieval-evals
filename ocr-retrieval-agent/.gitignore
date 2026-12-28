@@ -1,0 +1,9 @@
+.venv/
+# Sources: download them with the links in the README.
+*.pdf
+*.PDF
+data/
+models/
+
+# Your own chats
+traces.jsonl

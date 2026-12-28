@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCR retrieval agent: chats and search, step by step</title>
+<style>
+:root{color-scheme:light dark;--bad:light-dark(#b00020,#ff8a8a);--ok:light-dark(#00692b,#7bd88f);--mid:light-dark(#7a5200,#e8b84a);--dim:light-dark(#595959,#a6a6a6);--line:light-dark(#ccc,#444);--card:light-dark(#fff,#1e1e1e);--note:light-dark(#fff9d6,#2e2a14);--right:light-dark(#e4f6e7,#15301c);--wrong:light-dark(#fde8e8,#3a1a1c)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;padding:20px;max-width:1900px;background:light-dark(#f3f3f3,#141414);color:light-dark(#111,#eee)}
+h1,h2,h3{font-size:1em;margin:0} a{color:inherit} p{margin:0 0 8px}
+select,button,textarea{font:inherit;color:inherit} select,button{padding:4px 8px;max-width:100%} button{cursor:pointer}
+:focus-visible{outline:2px solid;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0} .bar label{display:flex;gap:6px;align-items:center;cursor:pointer;margin-left:8px} .bar input{width:16px;height:16px;margin:0;accent-color:currentColor}
+[aria-pressed=true]{font-weight:bold;background:light-dark(#111,#eee);color:light-dark(#fff,#111);border:1px solid}
+.dim{color:var(--dim)} .ok,.right-t{color:var(--ok);font-weight:bold} .bad,.wrong-t,.blank-t{color:var(--bad);font-weight:bold} .partly-t{color:var(--mid);font-weight:bold}
+.cols{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:0 20px;font-size:.9em} .search{align-items:start}
+.ask{grid-column:1/-1;margin-top:28px;font-size:1.1em} .ask b::before{content:"you> ";color:var(--dim)}
+.row{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:12px;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.row.right{background:var(--right)} .row.wrong{background:var(--wrong)}
+.top{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:.85em;color:var(--dim)} .top b{color:light-dark(#111,#eee)} .top button{margin-left:auto}
+.reply{font-size:1.05em;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+summary{cursor:pointer} details{margin:6px 0} .step{border-left:3px solid var(--line);padding-left:12px;margin:10px 0}
+.full{white-space:pre-wrap;margin:6px 0;max-height:22em;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:8px}
+.search .full{max-height:16em;border:0;padding:0}
+mark{background:light-dark(#ffe27a,#6b5900);color:inherit}
+.reading{border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
+.mine{background:var(--note);border-radius:4px;padding:8px 10px;margin-top:10px} .mine>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px} .mine button{padding:2px 8px;font-size:.9em}
+textarea{display:block;width:100%;min-height:2.9em;padding:6px 8px;resize:vertical;field-sizing:content;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#141414)}
+#mybar{position:sticky;top:0;z-index:1;background:var(--note);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+dialog{max-width:min(960px,96vw);max-height:96vh;padding:12px;border:1px solid var(--line);background:var(--card);color:inherit} dialog img{display:block;width:100%;margin-top:8px;background:#fff}
+@media(max-width:1100px){.cols.search{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.cols,.cols.search{grid-template-columns:1fr;font-size:1em}#mybar{position:static}}
+</style></head><body>
+<h1 id="title"></h1>
+<div class="bar"><span role="group" aria-label="What to show"><button id="m-chat">agent chats</button> <button id="m-search">search test</button></span>
+<button id="prev">&lt; prev</button><select id="q"></select><button id="next">next &gt;</button><span id="tools" class="bar" style="margin:0" role="group" aria-label="Columns to show"></span></div>
+<div class="bar" id="mybar"><b id="count" role="status"></b><button id="export">Export JSON</button><button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden><label><input type="checkbox" id="claude"> show Claude's reading</label><span id="msg" class="bad" role="alert"></span></div>
+<p class="dim" id="intro"></p>
+<div class="cols" id="cols"></div>
+<div id="whole"></div>
+<p class="dim" style="margin-top:20px"><a href="../../index.html#ocr-retrieval-agent/notes" target="_top">Notes</a>: how the agent works, the results, and what is wrong with them.</p>
+<dialog id="scan"><form method="dialog"><button>close</button> <span id="cap"></span></form><img id="img" alt=""></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),sel=$('q');
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const S=D.search,hidden=new Set();let mode='chat',at={chat:0,search:0};
+
+// Notes live in this browser only. Each one remembers which answer it was written about.
+const KEY='ocr-retrieval-agent/notes';let notes={};
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(16)};
+const read=()=>{try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch{notes={}}};
+function save(id,part,of){const n={...notes[id],...part,of,updated:new Date().toISOString()};if(n.verdict||n.note?.trim())notes[id]=n;else delete notes[id];store()}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(notes));$('msg').textContent=''}catch{$('msg').textContent='This browser is not saving notes. Export before you leave.'}count()}
+function count(){const n=Object.keys(notes).length;$('count').textContent=`${n} ${n===1?'note':'notes'} saved in this browser`;$('export').disabled=!n}
+function mine(id,of,label,verdicts=true){const b=el('div','mine'),r=el('div'),t=el('textarea'),n=notes[id]||{};r.append(el('span',null,label));
+  if(verdicts)for(const v of['right','partly','wrong','not sure']){const x=el('button',null,v);x.setAttribute('aria-pressed',n.verdict===v);x.onclick=()=>{const on=notes[id]?.verdict!==v;save(id,{verdict:on?v:''},of);for(const y of r.querySelectorAll('button'))y.setAttribute('aria-pressed',on&&y===x)};r.append(x)}
+  t.rows=2;t.value=n.note||'';t.placeholder='What do you notice?';t.setAttribute('aria-label',label);t.oninput=()=>save(id,{note:t.value},of);b.append(r,t);
+  if(n.of&&n.of!==of)b.append(el('p','bad','This note was written about an earlier version of this result.'));return b}
+
+function scan(p){$('img').src=`scans/${p}.png`;$('img').alt=$('cap').textContent=`Scan of PDF page ${p}`;$('scan').showModal()}
+const scanLink=(p,text)=>{const b=el('button','link',text||`page ${p}`);b.setAttribute('aria-label',`Open the scan of page ${p}`);b.onclick=()=>scan(p);return b};
+const bold=(node,s)=>s.split(/\*\*(.+?)\*\*/gs).forEach((x,i)=>node.append(i%2?el('b',null,x):x));
+const stop=new Set('what was the did they who when and for that about with say said from why have them there his him she her how are you'.split(' '));
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function marked(node,text,q){const stamp=q.match(/\d\d \d\d \d\d( \d\d)?/),w=[...new Set(q.toLowerCase().match(/\w+/g)||[])].filter(x=>(x.length>2||/^\d+$/.test(x))&&!stop.has(x));
+  if(!stamp&&!w.length)return node.append(text);text.split(stamp?new RegExp(`(${esc(stamp[0])})`,'g'):new RegExp(`\\b((?:${w.join('|')})\\w*)`,'gi')).forEach((s,i)=>node.append(i%2?el('mark',null,s):s))}
+
+// One tool call: what was asked, then each page of the result with its scan.
+function call(c){const d=el('details'),s=el('summary');let a={};try{a=JSON.parse(c.args)}catch{}const q=String(a.query??a.text??a.page??c.args);const parts=c.result.split(/^\[page (\d+)\] ?/m),pages=parts.filter((_,i)=>i%2);
+  s.append(el('b',null,c.tool),` "${q}" `,el('span','dim',pages.length?`→ pages ${pages.join(', ')}`:a.page?`→ ${c.result.length.toLocaleString()} characters`:'→ '+c.result.slice(0,60)));d.append(s);
+  d.addEventListener('toggle',()=>{if(!d.open||d.childElementCount>1)return;if(a.page)d.append(scanLink(a.page,`scan of page ${a.page}`));const add=t=>{const f=el('div','full');f.tabIndex=0;marked(f,t.trim(),q);d.append(f)};if(parts[0].trim())add(parts[0]);for(let i=1;i<parts.length;i+=2){d.append(scanLink(parts[i]));add(parts[i+1])}});return d}
+
+const shown=()=>mode==='chat'?D.runs.filter(r=>!hidden.has(r.id)):S.tools.filter(t=>!hidden.has(t.id));
+const tokens=(r,k)=>r.rounds.reduce((n,x)=>n+(x[k]||0),0);
+function reading(t,run){const[v,why]=t.reading[run],p=el('p','reading');p.append(el('span','dim','Claude: '),el('span',v+'-t',v),why?'. '+why:'');return p}
+function answer(c,k,t,j,run){const r=t.runs[run.id],row=el('div','row'),top=el('div','top'),blank=r.reply==='(no answer)',calls=r.rounds.flatMap(x=>x.calls).length;
+  top.append(el('b',null,run.name),el('span',null,`${r.seconds} s`),el('span',null,`${tokens(r,'tokens_in').toLocaleString()} tokens read, ${tokens(r,'tokens_out').toLocaleString()} written`));
+  for(const p of r.problems)if(!(blank&&p==='no citation'))top.append(el('span','bad',p));row.append(top);
+  const a=el('div','reply'+(blank?' bad':''));blank?a.append('No reply. The model stopped after thinking.'):bold(a,r.reply);row.append(a);
+  const d=el('details');d.append(el('summary',null,`steps: ${calls} tool ${calls===1?'call':'calls'}`));
+  r.rounds.forEach((x,i)=>{const s=el('div','step');s.append(el('div','dim',`model call ${i+1}: ${x.seconds} s, ${(x.tokens_in||0).toLocaleString()} tokens read, ${(x.tokens_out||0).toLocaleString()} written`));
+    if(x.thinking){const h=el('details'),f=el('div','full',x.thinking);f.tabIndex=0;h.append(el('summary',null,'thinking'),f);s.append(h)}x.calls.forEach(y=>s.append(call(y)));if(!x.calls.length)s.append(el('div',null,blank?'ended without a reply':'wrote the answer'));d.append(s)});row.append(d);
+  if($('claude').checked)row.append(reading(t,run.id));row.append(mine(`chat/${run.id}/c${k+1}/t${j+1}`,hash(r.reply),'My reading:'));return row}
+function chat(k){const c=D.chats[k],R=shown(),box=$('cols');box.className='cols';box.style.setProperty('--n',R.length||1);
+  c.turns.forEach((t,j)=>{const h=el('div','ask'),d=el('details','dim');h.append(el('b',null,t.q));const s=el('summary',null,'what the transcript says');d.append(s,el('p',null,t.transcript));t.pages.forEach((p,i)=>d.append(i?'  ':'',scanLink(p,`scan of page ${p}`)));h.append(d);box.append(h);R.forEach(r=>box.append(answer(c,k,t,j,r)))});
+  $('whole').replaceChildren(mine(`chat/c${k+1}`,hash(c.title),'My notes on the whole conversation:',false))}
+const hit=(t,i)=>t.top[i].some(([p])=>S.questions[i].pages.includes(p));
+function search(i){const q=S.questions[i],box=$('cols'),T=shown();box.className='cols search';box.style.setProperty('--n',T.length||1);
+  const h=el('div','ask');h.append(el('b',null,q.q),' ',scanLink(q.pages[0],`scan of the right page (${q.pages[0]})`));box.append(h);
+  for(const t of T){const s=el('section'),n=S.questions.filter((_,j)=>hit(t,j)).length;s.append(el('h2',null,t.name+(t.bytes?`, ${(t.bytes/1e6).toFixed(1)} MB`:'')),el('div','dim',`${n} of ${S.questions.length} questions${t.id==='int8'?', used in the chats':''}`),el('div',hit(t,i)?'ok':'bad',hit(t,i)?'found the page':'missed the page'));
+    s.append(mine(`search/${t.id}/q${i+1}`,hash(JSON.stringify(t.top[i])),'My reading:'));
+    t.top[i].forEach(([p,text],k)=>{const good=q.pages.includes(p),r=el('div','row '+(good?'right':'wrong')),top=el('div','top'),f=el('div','full');f.tabIndex=0;top.append('#'+(k+1),el('span',good?'ok':'bad',good?'RIGHT PAGE':'OTHER PAGE'),scanLink(p));marked(f,text,q.q);r.append(top,f);s.append(r)});box.append(s)}
+  $('whole').replaceChildren()}
+function show(){at[mode]=+sel.value;$('cols').replaceChildren();mode==='chat'?chat(at.chat):search(at.search);history.replaceState(null,'',`#${mode}-${at[mode]+1}`)}
+function start(m){mode=m;hidden.clear();for(const x of['chat','search'])$('m-'+x).setAttribute('aria-pressed',x===m);$('claude').parentElement.hidden=m!=='chat';
+  $('title').textContent=m==='chat'?'AGENT CHATS: same questions, thinking off vs on':"BM25 vs COLBERT: same question, each tool's top 4";
+  $('intro').textContent=m==='chat'?'10 real conversations with qwen3.5:2b, 3 questions each. Open the steps to see what it searched for and what came back. Each question is followed by what the transcript really says.':'20 questions, each written from one page. A passage counts as right when it comes from that page. Another page can still hold a fair answer. In chats, a separate exact-match tool looks up timestamps.';
+  sel.setAttribute('aria-label',m==='chat'?'Conversation':'Question');sel.replaceChildren(...(m==='chat'?D.chats.map(c=>c.title):S.questions.map(q=>q.q)).map((t,i)=>{const o=el('option',null,`${i+1}. ${t}`);o.value=i;return o}));sel.value=at[m];
+  $('tools').replaceChildren(...(m==='chat'?D.runs:S.tools).map(t=>{const l=el('label'),b=el('input');b.type='checkbox';b.checked=true;b.onchange=()=>{b.checked?hidden.delete(t.id):hidden.add(t.id);show()};l.append(b,t.name);return l}));show()}
+
+// The export stands on its own: question, result, tool calls and the note.
+function item(id){const[kind,a,b,c]=id.split('/'),{of,...annotation}=notes[id],num=s=>+s.slice(1)-1;const out={id,kind,annotation};
+  if(kind==='search'){const t=S.tools.find(t=>t.id===a),i=num(b),q=S.questions[i];if(!t||!q)return out;return{id,kind,tool:t.name,question:q.q,right_pages:q.pages,found:hit(t,i),result:t.top[i].map(([page,text])=>({page,text})),annotation,written_for_this_result:of===hash(JSON.stringify(t.top[i]))}}
+  if(!b){const x=D.chats[num(a)];return x?{id,kind:'conversation',conversation:x.title,questions:x.turns.map(t=>t.q),annotation}:out}
+  const x=D.chats[num(b)],t=x?.turns[num(c)],r=t?.runs[a];if(!r)return out;
+  return{id,kind,run:D.runs.find(z=>z.id===a).name,model:r.model,conversation:x.title,turn:num(c)+1,earlier_turns:x.turns.slice(0,num(c)).map(t=>({question:t.q,reply:t.runs[a].reply})),question:t.q,transcript_says:t.transcript,right_pages:t.pages,reply:r.reply,problems:r.problems,seconds:r.seconds,rounds:r.rounds,claude_reading:t.reading[a],annotation,written_for_this_result:of===hash(r.reply)}}
+$('export').onclick=()=>{const ids=Object.keys(notes).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),out={project:'ocr-retrieval-agent',exported:new Date().toISOString(),results_version:D.version,items:ids.map(item),notes};
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download=`ocr-retrieval-agent-notes-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(x.project!=='ocr-retrieval-agent'||typeof x.notes!=='object'||!x.notes)throw 0;
+  for(const[id,n]of Object.entries(x.notes))if(/^(chat|search)\//.test(id)&&typeof n?.updated==='string'&&(!notes[id]||notes[id].updated<n.updated))notes[id]={verdict:String(n.verdict||''),note:String(n.note||''),of:String(n.of||''),updated:n.updated};store();show()}catch{$('msg').textContent='That file is not an export from this page.'}};
+addEventListener('storage',e=>{if(e.key===KEY){read();count();if(!document.activeElement?.matches('textarea'))show()}});
+
+const go=d=>{sel.selectedIndex=(sel.selectedIndex+d+sel.options.length)%sel.options.length;show();scrollTo(0,0)};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);sel.onchange=show;$('claude').onchange=show;$('m-chat').onclick=()=>start('chat');$('m-search').onclick=()=>start('search');
+addEventListener('keydown',e=>{if(e.target.closest('select,textarea,input,.full,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+read();count();const[,m,n]=location.hash.match(/^#(chat|search)-(\d+)$/)||[,'chat',1];if(n>=1&&n<=(m==='chat'?D.chats:S.questions).length)at[m]=n-1;start(m);
+</script></body></html>

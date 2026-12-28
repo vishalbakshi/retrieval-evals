@@ -1,0 +1,42 @@
+{
+ "practice": [
+  {"q": "Why was it hard for Collins to find two stars for the alignment?", "pages": [48], "type": "meaning"},
+  {"q": "Which holiday are federal employees getting so they can follow the moonwalk?", "pages": [109], "type": "meaning"},
+  {"q": "What bright light inside the cabin showed up on the TV picture beside the window?", "pages": [113], "type": "meaning"},
+  {"q": "What color are the fingertips of the gloves for walking on the Moon?", "pages": [171], "type": "meaning"},
+  {"q": "Could watching stars set be used to measure how high the horizon is?", "pages": [225], "type": "meaning"},
+  {"q": "Was the glow seen on the inner or outer wall of the crater?", "pages": [226], "type": "meaning"},
+  {"q": "Is there a nitrogen pressure difference between the two tanks before lunar orbit insertion?", "pages": [230], "type": "meaning"},
+  {"q": "How smooth was the ride while lifting off from the Moon?", "pages": [462], "type": "meaning"},
+  {"q": "Which countries had not told their people about the landing?", "pages": [525], "type": "meaning"},
+  {"q": "What did the crew do with Aldrin's heart monitor sensors when the signal was erratic?", "pages": [532], "type": "meaning"},
+  {"q": "Who was joking about mission control drinking coffee with their feet up?", "pages": [558], "type": "meaning"},
+  {"q": "What wave height is expected at splashdown?", "pages": [612], "type": "meaning"},
+  {"q": "What was said at 07 13 41 16?", "pages": [603], "type": "timestamp"},
+  {"q": "What happened at 06 11 43 14?", "pages": [547], "type": "timestamp"},
+  {"q": "06 05 05 44", "pages": [531], "type": "timestamp"},
+  {"q": "Who spoke at 04 12 16 59?", "pages": [360], "type": "timestamp"}
+ ],
+ "test": [
+  {"q": "What time was the spacecraft supposed to separate from the booster, and what mistake did Houston make reading it up?", "pages": [19], "type": "meaning"},
+  {"q": "Which star did Collins say was invisible to him?", "pages": [41], "type": "meaning"},
+  {"q": "What problem did the Goldstone TV people see in the picture?", "pages": [100], "type": "meaning"},
+  {"q": "Was there a storm over Houston when the crew looked down?", "pages": [103], "type": "meaning"},
+  {"q": "Why did Houston want to stop the slow roll and begin it again before the sleep period?", "pages": [188], "type": "meaning"},
+  {"q": "What did the astronauts nickname the landmark they pass 20 seconds into the descent?", "pages": [237], "type": "meaning"},
+  {"q": "What was the cabin comfort like for Collins alone in Columbia when he went for a hot drink?", "pages": [349], "type": "meaning"},
+  {"q": "What happened to the landing probe on the lunar module's leg?", "pages": [385], "type": "meaning"},
+  {"q": "When is the next lithium hydroxide canister change due?", "pages": [514], "type": "meaning"},
+  {"q": "Did Armstrong see small craters with blocky rims?", "pages": [537], "type": "meaning"},
+  {"q": "Who teased Houston about getting the wrong planet?", "pages": [546], "type": "meaning"},
+  {"q": "What did Aldrin say about the symbolic meaning of the mission in the TV broadcast?", "pages": [591], "type": "meaning"},
+  {"q": "Why did Houston ask for the hydrogen tank fans to be cycled?", "pages": [620], "type": "meaning"},
+  {"q": "What was said at 00 00 14 33?", "pages": [6], "type": "timestamp"},
+  {"q": "What happened at 00 05 43 25?", "pages": [34], "type": "timestamp"},
+  {"q": "01 00 24 23", "pages": [73], "type": "timestamp"},
+  {"q": "Who spoke at 01 01 48 24?", "pages": [78], "type": "timestamp"},
+  {"q": "What did Houston say at 04 01 24 28?", "pages": [283], "type": "timestamp"},
+  {"q": "What did Aldrin report at 04 02 56 22?", "pages": [292], "type": "timestamp"},
+  {"q": "What was asked at 05 06 05 09?", "pages": [475], "type": "timestamp"}
+ ]
+}

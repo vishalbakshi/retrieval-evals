@@ -1,0 +1,10 @@
+torch==2.2.2          # last PyPI build for Intel Macs
+numpy<2               # torch 2.2.2 was built against numpy 1.x
+transformers==5.0.0   # first release with LightOnOCR-2; later ones need torch>=2.4
+pylate==1.6.0
+pillow
+pypdfium2
+openai
+rapidfuzz             # edit distance for eval_ocr.py
+modal
+pyarrow<22            # newer ones need numpy 2
