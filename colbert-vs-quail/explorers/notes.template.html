@@ -30,7 +30,7 @@ th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--line);white-s
 <div><dt>ColBERT</dt><dd>answerai-colbert-small-v1 (33M parameters). It indexes all rows once, then reuses that for every question.</dd></div>
 <div><dt>Quail</dt><dd>AI.SCORE with Qwen3 4B. It reads every row again for each question.</dd></div>
 <div><dt>Ranking score</dt><dd><p>Take one random YES row and one random NO row. The ranking score is how often the tool puts the YES row higher. 0.50 = coin flip, 1.00 = perfect. Its usual name is AUC.</p><p>It covers every row, not just the top 25. On "Discusses the soundtrack", BM25 and ColBERT both get 25 of 25, but BM25's ranking score is 0.62 and ColBERT's is 0.95. Only 165 reviews contain the word "soundtrack", and 686 are YES, so BM25 misses most of them.</p> Movie numbers can differ slightly from the README, which used 80% of the reviews.</dd></div>
-<div><dt>Costs</dt><dd>GPU time at list price, without startup. For "Customer is frustrated" they cover the full table of 3,442 rows.</dd></div>
+<div><dt>Costs</dt><dd>GPU time at list price, without startup. ColBERT reads a table once and reuses that for every question, and Quail reads it again each time. So on the movie reviews Quail costs about 2 times more for one question, but about 30 times more for all 15 (24 cents vs 0.8). For "Customer is frustrated" they cover the full table of 3,442 rows.</dd></div>
 </dl>
 <h2>Highlights</h2>
 <dl>
@@ -53,4 +53,9 @@ th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--line);white-s
 <a href="https://huggingface.co/datasets/Salesforce/CRMArenaPro">CRMArena-Pro</a> sales calls (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>),
 <a href="https://huggingface.co/datasets/fever/fever">FEVER</a> claims (Wikipedia's terms or <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) and
 <a href="https://github.com/sierra-research/tau-bench">tau-bench</a> support messages (MIT). The questions and answer key come from <a href="https://github.com/fsdatalab/quail-bench">QUAIL-B</a> (MIT).</p>
+<h2>Average ranking score, all 38 questions</h2>
+<p>0.50 = coin flip, 1.00 = perfect. Scored against the answer key. Opus is left out because it read every row on only two questions.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Table of average ranking scores"><table>__OVERALL__</table></div>
+<h2>Average ranking score by question type</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Table of average ranking scores by question type"><table>__BY_TYPE__</table></div>
 </body></html>
