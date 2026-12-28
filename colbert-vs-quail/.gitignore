@@ -13,12 +13,7 @@ results/quail_*/
 results/smoke*/
 
 # Private notes
-stream_picks.json
 stream-prep.md
-
-# Private stream checklist, and the Evals page with stream notes. index.html shows them only on localhost.
-explorers/run_of_show.html
-explorers/side_by_side_stream.html
 
 # One-time export. The same labels are in results/opus_labels/.
 results/opus_5_6_medium.json

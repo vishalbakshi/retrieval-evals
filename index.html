@@ -50,10 +50,25 @@ const PROJECTS = [
   },
 ];
 const LABEL = { code: "Code", evals: "Evals", notes: "Notes", show: "Run of show" };
-// The stream checklist and the Evals page with stream notes are private: git ignores both files, so they only appear on a local copy that has them.
-if (document.body.classList.contains("local") && (await fetch("colbert-vs-quail/explorers/run_of_show.html", { method: "HEAD" }).catch(() => ({}))).ok)
-  Object.assign(PROJECTS[0].views, { evals: "colbert-vs-quail/explorers/side_by_side_stream.html", show: "colbert-vs-quail/explorers/run_of_show.html" });
 const $ = id => document.getElementById(id);
+
+// Show notes: the Run of show tab, plus notes and colors on some Evals cards. Control+Option+N (Control+Alt+N on Windows) shows or hides them.
+// They start hidden on the public site and shown on the local copy. Nothing is downloaded until they are shown.
+let picks = null, notesOn = false;
+const sendNotes = f => f.contentWindow?.setNotes?.(notesOn ? picks : {});
+async function setNotes(on) {
+  if (on && !picks) picks = await fetch("colbert-vs-quail/stream_picks.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  if (on && !picks) return;
+  notesOn = on;
+  if (on) PROJECTS[0].views.show = "colbert-vs-quail/explorers/run_of_show.html"; else delete PROJECTS[0].views.show;
+  for (const f of $("panel").children) sendNotes(f);
+}
+function hotkey(e) {
+  if (!(e.ctrlKey && e.altKey && e.code === "KeyN") || e.repeat) return;
+  e.preventDefault(); setNotes(!notesOn).then(show);
+}
+addEventListener("keydown", hotkey);
+if (document.body.classList.contains("local")) await setNotes(true);
 
 function tabs(el, items, current) {
   el.replaceChildren(...items.map(({ href, text, id }) => {
@@ -80,6 +95,8 @@ function show() {
   if (![...$("panel").children].some(f => f.dataset.src === src)) {
     const f = document.createElement("iframe");
     f.dataset.src = src; f.title = `${p.id} ${LABEL[v]}`;
+    // Key presses inside a page stay in that page, so listen there too.
+    f.onload = () => { f.contentWindow.addEventListener("keydown", hotkey); sendNotes(f); };
     // Put the file's date in the address, so a changed page always loads fresh instead of from the browser's saved copy.
     fetch(src, { method: "HEAD", cache: "no-store" })
       .then(r => r.headers.get("last-modified"), () => null)

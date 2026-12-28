@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run of show</title>
+<style>
+:root{color-scheme:light dark;--dim:light-dark(#5a5049,#b9b3a8);--line:light-dark(#e2d3c3,#3d4a41);--card:light-dark(#fffaf2,#17211b);--red:#b3202c;--green:light-dark(#0b6b34,#7bd88f)}
+*{box-sizing:border-box}
+body{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;padding:18px 20px;max-width:1240px;background:#0c2a22;color:light-dark(#1c1410,#f3eee4)}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px;color:#fff} h1{font-size:1.15em;margin:0;text-shadow:2px 2px 0 var(--red)} #left{margin-right:auto;color:#ffe9a8}
+button{font:inherit;padding:4px 10px;color:#fff;background:var(--red);border:2px solid #fff;border-radius:0;box-shadow:3px 3px 0 #0008;cursor:pointer} button:hover{background:#8d1722}
+.wrap{padding:7px;background:repeating-linear-gradient(135deg,#fff 0 12px,#c9222f 12px 24px);box-shadow:6px 6px 0 #0006} table{border-collapse:collapse;width:100%;background:var(--card)}
+thead{background:#0f5c33;color:#fff} th,td{padding:8px 14px;text-align:left;vertical-align:top} tbody tr+tr td{border-top:2px dotted var(--line)} th:last-child,td:last-child{text-align:right;white-space:nowrap}
+th:first-child,td:first-child{width:44px;padding-right:0} input{width:18px;height:18px;margin:3px 0 0;cursor:pointer;accent-color:var(--green)}
+label{display:block;cursor:pointer} label b{display:block} tr:nth-child(odd) label b{color:light-dark(#a81824,#ff9a94)} tr:nth-child(even) label b{color:var(--green)} label span{color:var(--dim)}
+tr.done label b,tr.done td:last-child{text-decoration:line-through;color:var(--dim)} :focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
+</style></head><body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="bar"><h1>Run of show</h1><span id="left" aria-live="polite"></span><button id="pause">pause snow</button><button id="reset">uncheck all</button></div>
+<div class="wrap"><table><thead><tr><th><span aria-hidden="true">&#10003;</span></th><th>Part and main takeaway</th><th>Minutes</th></tr></thead><tbody id="parts"></tbody></table></div>
+<script>
+// To change the plan, edit this list: [id, part, minutes, main takeaway]. Checks are saved in this browser by id.
+const PARTS=[
+['intro','Intro',5,'We\'re testing when fast search is enough and when a language model should read every row.'],
+['repo','QUAIL-B repo',10,'A bigger AI model (Qwen3 32B) wrote the reference answers we use, so they can be wrong.'],
+['notes','Notes and page layout',5,'Top 25 checks only a tool\'s 25 best guesses. Ranking score checks how it ordered every row.'],
+['date','Easy: Claim contains a date',10,'Keyword search for "date" doesn\'t find dates. A small 4B model ranks them as well as Opus.'],
+['words','Soundtrack and actors',20,'All four tools can get 25 of 25 and still differ a lot on the other rows. ColBERT matches meaning too.'],
+['pacing','Tough: Liked the pacing',15,'Check the answer key before you trust a score. Opus disagrees with it on 16 of 61 rows.'],
+['court','Toughest: Cited case does not apply',10,'When a question needs judgment, keyword search falls apart, but a small model stays close to Opus.'],
+['cost','Cost, using both, when to use which',10,'Quail cost about 30 times more than ColBERT. Pay for it when you need every match or real judgment.'],
+['questions','Viewer questions and wrap-up',5,'Pick the tool by the question: exact words, similar meaning or real judgment.'],
+];
+const KEY='colbert-vs-quail run of show',$=i=>document.getElementById(i);let done;try{done=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch{done=new Set()}
+const el=(t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;return e};
+const boxes=PARTS.map(([id,name,min,take])=>{const tr=el('tr'),b=el('input'),l=el('label'),cells=[el('td'),el('td'),el('td',min)];b.type='checkbox';b.id=l.htmlFor=id;b.onchange=()=>{b.checked?done.add(id):done.delete(id);save()};
+  l.append(el('b',name),el('span',take));cells[0].append(b);cells[1].append(l);tr.append(...cells);$('parts').append(tr);return b});
+function draw(){let left=0;boxes.forEach((b,i)=>{b.checked=done.has(b.id);b.closest('tr').classList.toggle('done',b.checked);if(!b.checked)left+=PARTS[i][2]});$('left').textContent=left?`${left} of ${PARTS.reduce((s,p)=>s+p[2],0)} minutes left`:'all done'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch{}draw()}
+$('reset').onclick=()=>{done.clear();save()};draw();
+</script><script>
+// The pixel scene. One small canvas, 1 pixel per 3 screen pixels, redrawn 10 times a second.
+// It stops completely when another tab is open, the window is hidden or "pause snow" is on.
+(()=>{
+const S=3,FPS=10,cv=document.getElementById('snow'),c=cv.getContext('2d',{alpha:false}),btn=document.getElementById('pause'),KEY='colbert-vs-quail snow paused';
+let bg,W,H,bulbs,stars,flakes,t=0,timer=0;let paused=false;try{paused=localStorage.getItem(KEY)==='1'}catch{}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function build(){
+  W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H;seed=7;bulbs=[];
+  bg=document.createElement('canvas');bg.width=W;bg.height=H;const g=bg.getContext('2d'),px=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x|0,y|0,w,h)};
+  // Shaded shapes: light from the top left, with a checkered blend between shades.
+  const shade=(k,x,y,p)=>p[Math.max(0,Math.min(p.length-1,Math.floor(k*p.length+((x+y)&1?.3:-.3))))];
+  const ball=(cx,cy,rx,ry,p)=>{for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++){const d=(x/(rx+.4))**2+(y/(ry+.4))**2;if(d<=1)px(cx+x,cy+y,1,1,shade(((x/rx+y/ry)*.45+1)/2+d*.12,x,y,p))}};
+  const SKY=['#071d2b','#08262f','#0a2f31','#0d3a33','#114636'];for(let y=0;y<H;y++)for(let x=0;x<W;x+=1)px(x,y,1,1,shade(y/H*.95,x,y,SKY));
+  stars=Array.from({length:Math.round(W/9)},()=>[rnd()*W|0,rnd()*H*.6|0,rnd()*6]);
+  const floor=x=>H-19-Math.round(5*Math.sin(x/38)+3*Math.sin(x/17+1));for(let x=0;x<W;x++){const y=floor(x);px(x,y,1,H-y,'#cfe3ee');px(x,y,1,2,'#fff');for(let k=y+7;k<H;k++)if((x+k)&1)px(x,k,1,1,'#a9c9dc')}
+  const COL=['#ff4b4b','#ffd35c','#5fe08a','#ff9ad0','#7cc8ff'];
+  const tree=(cx,h,wide)=>{const b=floor(cx)+5,top=b-h;px(cx-3,b-7,6,8,'#5b3520');px(cx+1,b-7,2,8,'#3e2213');const n=4,th=(h-7)/n;
+    for(let k=n-1;k>=0;k--){const y0=top+k*th*.9,hh=th*1.35,w1=wide*(k+1.3)/(n+.3);for(let y=0;y<hh&&y0+y<b-6;y++){const w=Math.max(1,w1*(y/hh)|0);for(let x=-w;x<=w;x++)px(cx+x,y0+y,1,1,shade((x/w+1)/2*.7+y/hh*.3,x,y|0,['#4fb56a','#2f9150','#1c7340','#125530','#0c3f26']))}
+      const e=Math.min(y0+hh,b-6)|0;for(let x=-w1|0;x<=w1;x+=1)if((x&7)<5)px(cx+x,e-1,1,(x&3)?1:2,'#eef7fb');
+      for(let i=0,m=k+2;i<m;i++){const f=(i+.5)/m*2-1;bulbs.push([cx+f*w1*.72|0,y0+hh*(.72+.12*(1-f*f))|0,COL[(i+k*2)%5],rnd()*6.3])}}
+    bulbs.push([cx,top-2,'#ffe27a',0,1])};
+  const gift=(x,w,h,a,d,r)=>{const y=floor(x+w/2)+9-h;px(x,y,w,h,a);px(x+w-2,y,2,h,d);px(x,y+h-2,w,2,d);px(x+w/2-1,y,3,h,r);px(x,y+3,w,2,r);px(x+w/2-4,y-3,3,3,r);px(x+w/2+2,y-3,3,3,r)};
+  const hat=(x,y)=>{for(let i=0;i<9;i++)px(x-6+i,y-i,Math.max(2,13-i*1.4|0),1,i%4===3?'#a51522':'#dc2b38');px(x-8,y+1,17,3,'#fff');px(x-8,y+3,17,1,'#c9d8e2');ball(x+5,y-9,2,2,['#fff','#dfe9ef'])};
+  const quail=x=>{const b=floor(x)+5;px(x-3,b-4,1,5,'#e09a3a');px(x+3,b-4,1,5,'#e09a3a');for(let i=0;i<6;i++)px(x+9+i,b-16-i/2,3,5,'#6b4426');ball(x,b-13,12,10,['#d9a066','#b87b45','#8f5a30','#66401f']);ball(x-5,b-11,6,7,['#f7e3bd','#ecd09c','#d3ae74']);for(const[u,v]of[[-7,-13],[-3,-14],[-5,-10],[-8,-9],[-2,-9]])px(x+u,b+v,1,2,'#8f5a30');for(const[u,v]of[[4,-17],[7,-13],[3,-11]])px(x+u,b+v,4,1,'#f0cf98');ball(x-7,b-26,7,6,['#c98f57','#a86d3c','#7d4f2a']);px(x-12,b-28,3,3,'#111');px(x-12,b-28,1,1,'#fff');px(x-17,b-26,4,2,'#ffb347');px(x-12,b-31,8,1,'#f7e3bd');hat(x-6,b-34)};
+  const orn=(x,len,r,p)=>{px(x,0,1,len,'#d9b13b');px(x-1,len-2,3,3,'#ffd35c');ball(x,len+r,r,r,p);px(x-(r/2|0),len+(r/2|0)+1,2,2,'#fff')};
+  const R=['#ff8a80','#e53945','#b3202c','#7d101b'],G=['#9af0b4','#35b562','#1a8443','#0c5429'],Y=['#fff3b8','#ffd35c','#d59c24','#96660f'];
+  // The table sits in the middle, so the big drawings go in the space on each side.
+  const side=Math.max(18,(W-Math.min(1240,innerWidth)/S)/2+4),l=side/2|0,r=W-l;
+  orn(l-14,20,6,R);orn(l+3,42,8,Y);orn(l+18,14,5,G);orn(r+14,24,6,G);orn(r-4,46,8,R);orn(r-19,12,5,Y);
+  tree(l,Math.min(112,H*.5|0),Math.min(24,side*.42|0));gift(l-23,15,13,'#dc2b38','#8d1722','#ffd35c');gift(l+7,17,11,'#2f9150','#125530','#fff');gift(l-6,12,9,'#ffd35c','#b8871d','#dc2b38');
+  tree(r+4,Math.min(112,H*.5|0),Math.min(24,side*.42|0));quail(r-3);{const b=floor(r-3);bulbs=bulbs.filter(([x,y])=>!(x>r-24&&x<r+15&&y>b-42))} // no lights on top of the quail
+ 
+  // Small trees and gifts under the table, only when the window is tall enough to show them.
+  const card=document.querySelector('.wrap').getBoundingClientRect().bottom+scrollY;if(innerHeight-card>120)for(let x=side+24,i=0;x<W-side-20;x+=46,i++)i%3===1?gift(x,14,11,['#dc2b38','#2f9150'][i&1],['#8d1722','#125530'][i&1],'#ffd35c'):i%3===0?tree(x,26,9):0;
+  flakes=Array.from({length:Math.round(W/6)},()=>({x:rnd()*W,y:rnd()*H,v:.5+rnd()*1.1,p:rnd()*6.3}));
+}
+function draw(){
+  c.globalAlpha=1;c.drawImage(bg,0,0);
+  c.fillStyle='#fff';for(const[x,y,p]of stars){c.globalAlpha=.35+.35*Math.sin(t*.12+p);c.fillRect(x,y,1,1)}
+  for(const[x,y,f,p,star]of bulbs){const k=.5+.5*Math.sin(t*.16+p);c.fillStyle=f; // slow fades, no flashing
+    c.globalAlpha=.1+.16*k;c.fillRect(x-3,y-1,7,3);c.fillRect(x-1,y-3,3,7);c.fillRect(x-2,y-2,5,5);
+    c.globalAlpha=.55+.45*k;c.fillRect(x-1,y-1,3,3);if(star){c.fillRect(x-4,y,9,1);c.fillRect(x,y-4,1,9);c.fillRect(x-2,y-1,5,3)}c.globalAlpha=k;c.fillStyle='#fff';c.fillRect(x-(star?0:1),y-(star?0:1),1,1)}
+  c.fillStyle='#fff';for(const f of flakes){f.y+=f.v;if(f.y>H){f.y=-2;f.x=Math.random()*W}const z=f.v>1.1?2:1;c.globalAlpha=z>1?.95:.65;c.fillRect(f.x+3*Math.sin(t*.06+f.p)|0,f.y|0,z,z)}
+}
+const shown=()=>!document.hidden&&!window.frameElement?.hidden&&innerWidth>0;
+function tick(){timer=0;if(paused||!shown())return;t++;draw();timer=setTimeout(()=>requestAnimationFrame(tick),1000/FPS)}
+function wake(){if(!shown())return;if(W!==Math.ceil(innerWidth/S)||H!==Math.ceil(innerHeight/S)){build();draw()}if(!timer)tick()}
+btn.onclick=()=>{paused=!paused;try{localStorage.setItem(KEY,paused?'1':'0')}catch{}label();wake()};
+const label=()=>btn.textContent=paused?'play snow':'pause snow';label();
+addEventListener('resize',wake);document.addEventListener('visibilitychange',wake);
+if(window.frameElement)new MutationObserver(wake).observe(window.frameElement,{attributes:true,attributeFilter:['hidden']});
+wake();
+})();
+</script>
+</body></html>

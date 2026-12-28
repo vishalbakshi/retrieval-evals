@@ -152,20 +152,19 @@ def full_marks(text, marks):
     js = lambda n: len(text[:n].encode("utf-16-le")) // 2
     return [[js(a), js(b), v] for a, b, v in marks]
 links = J("results/source_links.json") if pathlib.Path("results/source_links.json").exists() else {}  # where each full text is online, from source_links.py
-picks = J("stream_picks.json") if pathlib.Path("stream_picks.json").exists() else {}  # rows to read on the stream, shown in faint green or red: {question: {tool: {row id: {"right": what the text says, even if the key differs, "note": what is noteworthy}}}}
+picks = J("stream_picks.json") if pathlib.Path("stream_picks.json").exists() else {}  # The show notes, checked here and loaded by index.html when they are turned on. Rows to read on the stream, shown in faint green or red: {question: {tool: {row id: {"right": what the text says, even if the key differs, "note": what is noteworthy}}}}
 for k, v in picks.items():
     q = next(q for q in out if q["id"] == k)
     for name, ids in v.items(): assert set(ids) <= {r[0] for t in q["tools"] if t["name"] == name for r in t["top"]}, (k, name)
-def write(path, short, picks=picks, **d):
+def write(path, short, **d):
     qs = [dict({k: v for k, v in q.items() if k not in ("run", "keywords", "stems", "every")}, tools=[dict(t, top=list(rows(q, t, short))) for t in q["tools"]]) for q in out]
-    p = pathlib.Path(path); data = json.dumps(dict(d, questions=qs, start=start, links=links, picks=picks), ensure_ascii=False).replace("<", "\\u003c")
+    p = pathlib.Path(path); data = json.dumps(dict(d, questions=qs, start=start, links=links, picks={}), ensure_ascii=False).replace("<", "\\u003c")
     p.write_text(pathlib.Path("explorers/side_by_side.template.html").read_text().replace("__DATA__", data)); print(p, round(p.stat().st_size / 1e6, 1), "MB", len(out), "questions")
 write("explorers/side_by_side.html", False, docs=docs)
 # The excerpts page has no full texts. Most rows show only a few words around each match (BRIEF). Medical rows also name their paper.
 used = {r[0] for q in out if q["corpus"] == "reports" for t in q["tools"] for r in t["top"]}
 titles = {i: re.match(r"TITLE:\s*(.+)", docs["reports"][i]).group(1).strip() for i in sorted(used)}
-write("explorers/side_by_side_excerpts.html", True, picks={}, titles=titles, excerpts=True)
-if picks: write("explorers/side_by_side_stream.html", True, titles=titles, excerpts=True)  # private: the same page with the stream notes and colors, shown only on localhost
+write("explorers/side_by_side_excerpts.html", True, titles=titles, excerpts=True)
 # The Notes tab: the explanations, plus one table row per question.
 PAIRS = [(a, b) for a in range(4) for b in range(a + 1, 4)]; TOOL = ["BM25", "Shimmer", "ColBERT", "Quail"]
 line = lambda tag, cells: "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr>"

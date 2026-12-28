@@ -38,7 +38,10 @@ mark{background:color-mix(in srgb,light-dark(#ffd100,#8a7200) var(--s,100%),tran
 <script>
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),sel=$('q');let onlyWrong=false,onlyDis=false;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-let g=null;D.questions.forEach((q,i)=>{if(!g||g.label!==q.group){g=el('optgroup');g.label=q.group;sel.append(g)}const p=D.picks[q.id],o=el('option',p&&'pick',(p&&!CSS.supports('appearance','base-select')?'\u2605 ':'')+q.title+(q.tools[4]?.auc!=null?' *':''));o.value=i;g.append(o)});
+let g=null;D.questions.forEach((q,i)=>{if(!g||g.label!==q.group){g=el('optgroup');g.label=q.group;sel.append(g)}const o=el('option');o.value=i;g.append(o)});
+const label=()=>{for(const o of sel.options){const q=D.questions[o.value],p=D.picks[q.id];o.className=p?'pick':'';o.textContent=(p&&!CSS.supports('appearance','base-select')?'\u2605 ':'')+q.title+(q.tools[4]?.auc!=null?' *':'')}};
+// index.html calls this when the show notes are turned on or off.
+function setNotes(p){D.picks=p;label();show()}
 const on=['BM25','Shimmer','ColBERT','Quail','Opus'].map(n=>{const l=el('label'),b=el('input');b.type='checkbox';b.checked=true;b.onchange=()=>show();l.append(b,n);$('tools').append(l);return b});
 const shade=v=>Math.round(100*Math.min(1,Math.max(.2,(v-.55)/.4)))+'%';
 const mk=(t,v)=>{const m=el('mark',null,t);m.style.setProperty('--s',shade(v));if(v<1)m.title='strength '+v.toFixed(2)+' (1.00 = the same word)';return m};
@@ -72,5 +75,5 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);sel.onchange=show;
 $('wrong').onclick=e=>{onlyWrong=!onlyWrong;e.target.setAttribute('aria-pressed',onlyWrong);e.target.textContent=onlyWrong?'show all 25':'show only wrong';show()};
 $('dis').onclick=e=>{onlyDis=!onlyDis;e.target.setAttribute('aria-pressed',onlyDis);show()};
 addEventListener('keydown',e=>{if(e.target.closest('select,.full')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-const i0=D.questions.findIndex(q=>q.id===decodeURIComponent(location.hash.slice(1)));sel.value=i0<0?D.start:i0;show();
+const i0=D.questions.findIndex(q=>q.id===decodeURIComponent(location.hash.slice(1)));sel.value=i0<0?D.start:i0;label();show();
 </script></body></html>

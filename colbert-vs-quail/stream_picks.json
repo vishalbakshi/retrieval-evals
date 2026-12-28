@@ -1,0 +1,248 @@
+{
+ "imdb.aspect.the soundtrack": {
+  "BM25": {
+   "rv2410": {
+    "right": true,
+    "note": "The easy case: the review uses the exact keyword."
+   }
+  },
+  "COLBERT": {
+   "rv3188": {
+    "right": true,
+    "note": "Also an exact word match. This reviewer can't find a soundtrack to buy."
+   }
+  },
+  "QUAIL": {
+   "rv3062": {
+    "right": true,
+    "note": "The review says \"sound track\" as two words. BM25 scores it 0, and ColBERT ranks it 593."
+   },
+   "rv1022": {
+    "right": true,
+    "note": "The review says \"musical score\", never \"soundtrack\". BM25 scores it 0, and ColBERT ranks it 678."
+   }
+  }
+ },
+ "imdb.review.mentions_named_actor": {
+  "BM25": {
+   "rv1488": {
+    "right": true,
+    "note": "Right by luck: it matches \"my names Larissa\", the reviewer. The actor named is Alisan Porter."
+   },
+   "rv1177": {
+    "right": false,
+    "note": "Matches the word \"names\", but the review names nobody."
+   },
+   "rv2106": {
+    "right": false,
+    "note": "\"Add our names to the list\" is about fans who want a DVD, not actors."
+   }
+  },
+  "SHIMMER": {
+   "rv2373": {
+    "right": false,
+    "note": "It talks about \"big name actors\" but doesn't name one."
+   }
+  },
+  "COLBERT": {
+   "rv1059": {
+    "right": true,
+    "note": "\"names\" lands on the \"and\" between two actors' names. The word \"names\" isn't there."
+   },
+   "rv381": {
+    "right": true,
+    "note": "\"names\" lands on \"by\", right before Blair Underwood. BM25 scores this row 0."
+   },
+   "rv4624": {
+    "right": true,
+    "note": "The match lands on \"cast are\", right before a list of actors. BM25 scores this row 0."
+   }
+  },
+  "QUAIL": {
+   "rv311": {
+    "right": true,
+    "note": "Names Robert Donat and Greer Garson without using either keyword. ColBERT ranks it 1,154."
+   }
+  }
+ },
+ "support.message.customer_frustrated": {
+  "BM25": {
+   "sp0033/1": {
+    "right": false,
+    "note": "Frustrated, but about a flight delay. The question asks about frustration with the agent."
+   }
+  },
+  "SHIMMER": {
+   "sp0124/13": {
+    "right": true,
+    "note": "Shimmer links \"frustrating\" to \"frustrated\", so this is number 2. BM25 has it at 23."
+   }
+  },
+  "COLBERT": {
+   "sp0013/23": {
+    "right": true,
+    "note": "Compare with the next card. Both say \"really frustrating\", but the key says NO here and Claude says YES."
+   },
+   "sp0014/19": {
+    "right": false,
+    "note": "The customer made the mistake and apologizes, yet the key says YES. Claude says NO."
+   }
+  },
+  "QUAIL": {
+   "sp0127/15": {
+    "right": true,
+    "note": "\"Thanks for nothing\" is sarcasm with no keyword in it. ColBERT ranks it 708."
+   },
+   "sp0087/19": {
+    "right": false,
+    "note": "A plain Quail mistake: the customer is just agreeing."
+   }
+  }
+ },
+ "sales.call.rep_offers_discount": {
+  "BM25": {
+   "sc00776": {
+    "right": false,
+    "note": "They discuss discount systems, but the rep says their clients prefer exact prices."
+   },
+   "sc00009": {
+    "right": true,
+    "note": "Marked wrong, but the rep quotes 5% and 10% discounts. The key looks wrong."
+   }
+  },
+  "SHIMMER": {
+   "sc00009": {
+    "right": true,
+    "note": "Shimmer's top row is marked wrong, but the rep quotes 5% and 10% discounts. The key looks wrong."
+   }
+  },
+  "COLBERT": {
+   "sc00675": {
+    "right": true,
+    "note": "\"discount\" lands on the competitors' discounts. The rep's real offer, 5% off a warranty plan, comes later."
+   },
+   "sc00345": {
+    "right": false,
+    "note": "The customer mentions discounts they saw elsewhere. This rep doesn't offer one."
+   }
+  },
+  "QUAIL": {
+   "sc00009": {
+    "right": true,
+    "note": "The same call as BM25 number 3 and Shimmer number 1. Quail looks right, and the key looks wrong."
+   }
+  }
+ },
+ "fever.claim.contains_date": {
+  "BM25": {
+   "cl107": {
+    "right": false,
+    "note": "It has the word \"date\" but only gives a month."
+   },
+   "cl146": {
+    "right": false,
+    "note": "It has the word \"date\", and says there isn't one."
+   }
+  },
+  "SHIMMER": {
+   "cl215": {
+    "right": false,
+    "note": "\"50 First Dates\" is a movie title."
+   },
+   "cl278": {
+    "right": false,
+    "note": "\"43 million years\" is a length of time, not a date."
+   }
+  },
+  "COLBERT": {
+   "cl44": {
+    "right": true,
+    "note": "\"date\" lands on \"on\", right before the real date. BM25 scores this row 0."
+   },
+   "cl312": {
+    "right": true,
+    "note": "Does \"before 2000\" count as a date? The key says NO, and Claude says YES."
+   }
+  },
+  "QUAIL": {
+   "cl362": {
+    "right": true,
+    "note": "A simple \"born in 1965\". ColBERT ranks it 150, and BM25 scores it 0."
+   },
+   "cl316": {
+    "right": true,
+    "note": "A simple \"died in 1977\". ColBERT ranks it 351, and BM25 scores it 0."
+   }
+  }
+ },
+ "imdb.positive.the pacing": {
+  "BM25": {
+   "rv2885": {
+    "right": false,
+    "note": "The key says they liked the pacing, but they call it \"unbearably slow\". Quail ranks it 4,378 of 5,000."
+   }
+  },
+  "SHIMMER": {
+   "rv4802": {
+    "right": false,
+    "note": "Later the review says the pacing \"is terrible\", yet the key says YES. Quail ranks it 3,297."
+   }
+  },
+  "COLBERT": {
+   "rv4310": {
+    "right": false,
+    "note": "The pacing is \"the main problem\", yet the key says YES. Quail ranks it 3,104."
+   },
+   "rv988": {
+    "right": false,
+    "note": "\"pacing\" lands on an actor's last name, Di Pace."
+   }
+  },
+  "QUAIL": {
+   "rv2316": {
+    "right": true,
+    "note": "Real praise: the slow, deliberate pacing makes the film better."
+   },
+   "rv3177": {
+    "right": true,
+    "note": "Real praise: \"incredibly assured pacing\"."
+   }
+  }
+ },
+ "biodex.reaction.tm715": {
+  "SHIMMER": {
+   "rp371": {
+    "right": false,
+    "note": "\"hypokalemia\" is low potassium, not low blood volume. The words only share pieces."
+   },
+   "rp487": {
+    "right": false,
+    "note": "\"nivolumab\" is a cancer drug. It only shares a word piece with the keyword."
+   }
+  },
+  "COLBERT": {
+   "rp335": {
+    "right": true,
+    "note": "The patient was treated for \"hypovolemic shock\", but the key says NO. The key may be wrong."
+   },
+   "rp184": {
+    "right": false,
+    "note": "The report says \"no signs of hypovolemia\". ColBERT finds the word and misses the \"no\". Quail ranks it 102."
+   },
+   "rp416": {
+    "right": true,
+    "note": "A correct match that BM25 misses, because the report uses the US spelling. Quail has it at 5."
+   }
+  },
+  "QUAIL": {
+   "rp17": {
+    "right": true,
+    "note": "One of its two patients bled to a blood pressure of 60/40 and died of hemorrhagic shock. That is severe blood loss, but the key says NO."
+   },
+   "rp416": {
+    "right": true,
+    "note": "The same report as ColBERT number 24. Quail puts it at 5."
+   }
+  }
+ }
+}
