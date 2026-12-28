@@ -11,7 +11,7 @@ The questions, texts and answer key come from [QUAIL-B](https://github.com/fsdat
 
 - **An AI model wrote the answer key.** It was Qwen3 32B. Quail also runs a Qwen model, so the key may favor it. Read "correct" below as "matches the key".
 - **The key has mistakes.** For "is the customer frustrated?", 31 of its 76 YES rows are system output such as usernames and prices.
-- **Costs are GPU time at list price.** They leave out startup, which took Quail about two to three minutes per run.
+- **Costs are GPU time at list price.** They leave out startup, which took Quail about two to three minutes per run. ColBERT reads a table once for all questions, and Quail reads it again for each one. So Quail costs about 2 times more for one movie question, but about 30 times more for all 15.
 - **These results are for this setup.** Every ColBERT model got the same 500-token windows, which may not suit the larger ones.
 
 ## Results

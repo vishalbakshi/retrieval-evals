@@ -27,7 +27,7 @@ const PARTS=[
 ['words','Soundtrack and actors',20,'All four tools can get 25 of 25 and still differ a lot on the other rows. ColBERT matches meaning too.'],
 ['pacing','Tough: Liked the pacing',15,'Check the answer key before you trust a score. Opus disagrees with it on 16 of 61 rows.'],
 ['court','Toughest: Cited case does not apply',10,'When a question needs judgment, keyword search falls apart, but a small model stays close to Opus.'],
-['cost','Cost, using both, when to use which',10,'Quail cost about 30 times more than ColBERT. Pay for it when you need every match or real judgment.'],
+['cost','Cost, using both, when to use which',10,'One movie question: Quail costs about 2 times more. All 15: about 30 times more, because ColBERT reads the reviews only once. Pay for Quail when you need every match or real judgment.'],
 ['questions','Viewer questions and wrap-up',5,'Pick the tool by the question: exact words, similar meaning or real judgment.'],
 ];
 const KEY='colbert-vs-quail run of show',$=i=>document.getElementById(i);let done;try{done=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch{done=new Set()}
