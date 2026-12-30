@@ -53,8 +53,13 @@ const PROJECTS = [
     question: "Can laptop-sized models answer questions about a 626-page scan?",
     views: { code: "ocr-retrieval-agent/explorers/flow.html", evals: "ocr-retrieval-agent/explorers/evals.html", notes: "ocr-retrieval-agent/explorers/notes.html" },
   },
+  {
+    id: "youtube-shorts-evals",
+    question: "When SQL groups by a model's answer, does it make a snapshot of the table?",
+    views: { trace: "youtube-shorts-evals/explorer.html" },
+  },
 ];
-const LABEL = { code: "Code", evals: "Evals", notes: "Notes", show: "Run of show" };
+const LABEL = { trace: "Step by step", code: "Code", evals: "Evals", notes: "Notes", show: "Run of show" };
 const $ = id => document.getElementById(id);
 
 // Show notes: the Run of show tab, plus notes and colors on some Evals cards. Control+Option+N (Control+Alt+N on Windows) shows or hides them.
