@@ -1,0 +1,255 @@
+[
+ {
+  "id": "step",
+  "page": 379,
+  "box": [
+   5,
+   479,
+   810,
+   537
+  ],
+  "verdict": "right",
+  "title": "Pen marks around the most famous line",
+  "entries": [
+   "04 13 24 48",
+   "04 13 24 48"
+  ],
+  "scan_says": null,
+  "why": "The words are right despite the pen marks. The model also added its own remark about the handwriting at the end of the page, which the clean-up step removes."
+ },
+ {
+  "id": "odd-time",
+  "page": 379,
+  "box": [
+   85,
+   330,
+   810,
+   480
+  ],
+  "verdict": "right",
+  "title": "A wrong time in the original",
+  "entries": [
+   "04 13 23 38",
+   "04 13 23 13"
+  ],
+  "scan_says": null,
+  "why": "The time goes backwards, from 23 38 to 23 13. That is what the page says, so copying it is right. The check step flags it and nothing changes it."
+ },
+ {
+  "id": "landing",
+  "page": 318,
+  "box": [
+   40,
+   575,
+   640,
+   870
+  ],
+  "verdict": "right",
+  "title": "A tilted page during the landing",
+  "entries": [
+   "04 06 45 31",
+   "04 06 45 43"
+  ],
+  "scan_says": null,
+  "why": "Every time, speaker and word is right on a crooked, speckled page."
+ },
+ {
+  "id": "laser",
+  "page": 125,
+  "box": [
+   85,
+   668,
+   815,
+   802
+  ],
+  "verdict": "right",
+  "title": "Speckles over the text",
+  "entries": [
+   "01 11 30 42",
+   "01 11 30 53"
+  ],
+  "scan_says": null,
+  "why": "Dust and scratches run through the ends of the lines, and every word is right."
+ },
+ {
+  "id": "numbers",
+  "page": 505,
+  "box": [
+   80,
+   450,
+   800,
+   710
+  ],
+  "verdict": "right",
+  "title": "A long list of numbers",
+  "entries": [
+   "05 14 01 16",
+   "05 14 01 16"
+  ],
+  "scan_says": null,
+  "why": "Numbers for the burn that brings them home. No surrounding meaning helps with these, and they are all right."
+ },
+ {
+  "id": "typo",
+  "page": 393,
+  "box": [
+   80,
+   380,
+   800,
+   462
+  ],
+  "verdict": "right",
+  "title": "The typist's spelling kept",
+  "entries": [
+   "04 14 14 38",
+   "04 14 14 38"
+  ],
+  "scan_says": null,
+  "why": "The page says \"kangeroo\". A model that tidies as it reads would have fixed the spelling."
+ },
+ {
+  "id": "lmp",
+  "page": 251,
+  "box": [
+   80,
+   130,
+   800,
+   350
+  ],
+  "verdict": "wrong",
+  "title": "LMP read as IMP",
+  "entries": [
+   "03 11 11 09",
+   "03 11 11 33"
+  ],
+  "scan_says": "03 11 11 09     LMP    Roger. I'm all ready to switch to high bit rate if that's okay with you.\n03 11 11 13     CC     Would you please stand by, Eagle. We want to get to the proper sleep attitude before we proceed on with the COMM check. Over.\n03 11 11 23     LMP    Standing by.\n03 11 11 33     LMP    Houston, Eagle. We'll go ahead with the camera checkout. I'm still on low taps, and I assume there's no problem doing that. Over.",
+  "why": "The print is clear, but the L and M nearly touch. This is the most common speaker error: 189 entries say IMP. The chat model is told that IMP means LMP."
+ },
+ {
+  "id": "percent",
+  "page": 318,
+  "box": [
+   130,
+   980,
+   850,
+   1032
+  ],
+  "verdict": "wrong",
+  "title": "A wrong word that looks right",
+  "entries": [
+   "04 06 45 47",
+   "04 06 45 47"
+  ],
+  "scan_says": "04 06 45 47 LMP (EAGLE) MODE CONTROL - both AUTO. DESCENT ENGINE COMMAND OVERRIDE - OFF. ENGINE ARM - OFF.",
+  "why": "The start of DESCENT is faded, and the model filled in PERCENT. Nothing in the text hints that it is wrong."
+ },
+ {
+  "id": "shifted",
+  "page": 312,
+  "box": [
+   95,
+   372,
+   850,
+   705
+  ],
+  "verdict": "wrong",
+  "title": "Words moved to the wrong time",
+  "entries": [
+   "04 06 34 13",
+   "04 06 34 34"
+  ],
+  "scan_says": "04 06 34 13     CMP    Okay. You should have him now, Houston. (COLUMBIA)\n04 06 34 16     CC     Eagle, we've got you now. It's looking good. Over.\n04 06 34 23     CC     Eagle - -\n04 06 34 24     LMP    - - descent looks good. (EAGLE)\n04 06 34 25     CC     Eagle, Houston. Everything is looking good here. Over.\n04 06 34 29     LMP    Roger. Copy. (EAGLE)\n04 06 34 34     CC     Eagle, Houston. After yaw around, angles: S-band pitch, minus 9, yaw plus 18.",
+  "why": "It joined two entries at 34 23, so the words after that sit one row too high. Aldrin now says what Houston said. Every word is there, so the character error rate barely moves.",
+  "by_entry": true
+ },
+ {
+  "id": "ghost",
+  "page": 125,
+  "box": [
+   85,
+   895,
+   815,
+   998
+  ],
+  "verdict": "wrong",
+  "title": "A half-erased time used instead of the real one",
+  "entries": [
+   "01 11 34 04",
+   "01 11 27 27"
+  ],
+  "scan_says": "01 11 34 04     CC     It's bluish-green.\n01 11 36 48     CC     11, Houston. We got some shaft and trunnion for you that might tweak it up a little bit. Shaft of 141.5, trunnion of 39.5. Over.",
+  "why": "The typist erased 01 11 27 27 and typed 01 11 36 48 below it. The model kept the erased one. It is out of order, so the check step flags it."
+ },
+ {
+  "id": "dropped",
+  "page": 505,
+  "box": [
+   80,
+   105,
+   760,
+   192
+  ],
+  "verdict": "wrong",
+  "title": "A faint line left out",
+  "entries": [
+   "05 14 00 09",
+   "05 14 00 09"
+  ],
+  "scan_says": "05 13 54 25     CMP    ...\n05 14 00 09     CC     Apollo 11, Houston. We got the load in. You can have the computer - -",
+  "why": "The top entry is broken but readable. The model skipped it without a sign."
+ },
+ {
+  "id": "faded",
+  "page": 581,
+  "box": [
+   100,
+   398,
+   810,
+   496
+  ],
+  "verdict": "wrong",
+  "title": "The end of a sentence lost",
+  "entries": [
+   "07 05 52 57",
+   "07 05 53 05"
+  ],
+  "scan_says": "07 05 52 57     CMP    We're trying to calculate how much spaghetti and meatballs we can get on board for [unreadable].\n07 05 53 05     CC     I'm not sure the spacecraft will take that much extra weight. Have you made any estimates?",
+  "why": "Something follows \"on board for\", too faded to read. The model stopped there without saying so. A later line on the page suggests the missing words are \"Al Bean\"."
+ },
+ {
+  "id": "times",
+  "page": 151,
+  "box": [
+   95,
+   70,
+   815,
+   332
+  ],
+  "verdict": "wrong",
+  "title": "A damaged column of times",
+  "entries": [
+   "AA AA 35 34",
+   "AA AA 39 32"
+  ],
+  "scan_says": "02 06 35 34     LMP    When you work up an attitude to get high gain, is there any way that we could get partial Sun in one of the two LM front windows?\n02 06 35 45     CC     This is Houston. We'll have a look at it.\n02 06 39 14     CC     Apollo 11, this is Houston. Over.\n02 06 39 20     CDR    Go ahead, Houston.\n02 06 39 21     CC     Roger. We have a TV attitude for you if you're ready to copy.\n02 06 39 32     CMP    Go ahead. Ready to copy.",
+  "why": "The left columns are damaged on the scan. The words are right, but find_text can't find any time on this page. The times under \"scan says\" are a best guess from the shapes."
+ },
+ {
+  "id": "note",
+  "page": 125,
+  "box": [
+   85,
+   1040,
+   815,
+   1115
+  ],
+  "verdict": "wrong",
+  "title": "A comment the model made up",
+  "entries": [
+   "01 11 38 55",
+   null
+  ],
+  "scan_says": "01 11 38 55     CC     Apollo 11, Houston. If you see it, it should be coming up - appear to be coming up through the clouds. McDonald reports that there's a break in",
+  "why": "The page ends mid-sentence, and the model added a paragraph about the document. It did this on 5 pages. The clean-up step removes these before indexing."
+ }
+]

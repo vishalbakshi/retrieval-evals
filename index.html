@@ -51,7 +51,8 @@ const PROJECTS = [
   {
     id: "ocr-retrieval-agent",
     question: "Can laptop-sized models answer questions about a 626-page scan?",
-    views: { code: "ocr-retrieval-agent/explorers/flow.html", evals: "ocr-retrieval-agent/explorers/evals.html", notes: "ocr-retrieval-agent/explorers/notes.html" },
+    labels: { evals: "RAG Evals" },
+    views: { code: "ocr-retrieval-agent/explorers/flow.html", ocr: "ocr-retrieval-agent/explorers/evals.html?view=ocr", evals: "ocr-retrieval-agent/explorers/evals.html", flowchart: "ocr-retrieval-agent/explorers/flowchart.html", notes: "ocr-retrieval-agent/explorers/notes.html" },
   },
   {
     id: "youtube-shorts-evals",
@@ -59,7 +60,8 @@ const PROJECTS = [
     views: { trace: "youtube-shorts-evals/explorer.html" },
   },
 ];
-const LABEL = { trace: "Step by step", code: "Code", evals: "Evals", notes: "Notes", show: "Run of show" };
+const LABEL = { trace: "Step by step", code: "Code", ocr: "OCR Evals", evals: "Evals", flowchart: "Flowchart", notes: "Notes", show: "Run of show" };
+const label = (p, k) => p.labels?.[k] || LABEL[k];
 const $ = id => document.getElementById(id);
 
 // Show notes: the Run of show tab, plus notes and colors on some Evals cards. Control+Option+N (Control+Alt+N on Windows) shows or hides them.
@@ -96,21 +98,21 @@ function show() {
   const p = PROJECTS.find(x => x.id === pid) || PROJECTS[0];
   const v = p.views[vid] ? vid : Object.keys(p.views)[0];
   tabs($("projects"), PROJECTS.map(x => ({ id: x.id, text: x.id, href: `#${x.id}/${v}` })), p.id);
-  tabs($("views"), Object.keys(p.views).map(k => ({ id: k, text: LABEL[k], href: `#${p.id}/${k}` })), v);
+  tabs($("views"), Object.keys(p.views).map(k => ({ id: k, text: label(p, k), href: `#${p.id}/${k}` })), v);
   $("question").textContent = p.question;
-  document.title = `${p.id}: ${LABEL[v]} | retrieval-evals`;
+  document.title = `${p.id}: ${label(p, v)} | retrieval-evals`;
   // Load a page the first time its tab opens, then keep it so its state survives switching.
   const src = p.views[v];
   for (const f of $("panel").children) f.hidden = f.dataset.src !== src;
   if (![...$("panel").children].some(f => f.dataset.src === src)) {
     const f = document.createElement("iframe");
-    f.dataset.src = src; f.title = `${p.id} ${LABEL[v]}`;
+    f.dataset.src = src; f.title = `${p.id} ${label(p, v)}`;
     // Key presses inside a page stay in that page, so listen there too.
     f.onload = () => { f.contentWindow.addEventListener("keydown", hotkey); sendNotes(f); };
     // Put the file's date in the address, so a changed page always loads fresh instead of from the browser's saved copy.
     fetch(src, { method: "HEAD", cache: "no-store" })
       .then(r => r.headers.get("last-modified"), () => null)
-      .then(date => { f.src = date ? `${src}?v=${Date.parse(date)}` : src; });
+      .then(date => { f.src = date ? `${src}${src.includes("?") ? "&" : "?"}v=${Date.parse(date)}` : src; });
     $("panel").append(f);
   }
 }

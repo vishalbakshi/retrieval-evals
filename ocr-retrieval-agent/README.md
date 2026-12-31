@@ -105,13 +105,15 @@ modal run chat_modal.py --effort none --out results/chats.jsonl
 
 ## The site
 
-The Evals tab shows every step of the 60 chat turns, and the search test. You can mark and comment on each result, then export it all as JSON. Your notes stay in your browser.
+The OCR Evals tab shows 14 pieces of the scan next to what the OCR model wrote: 6 it read right and 8 it got wrong. They were picked by hand, so they are not a score. The RAG Evals tab shows every step of the 60 chat turns, and the search test.
+
+In both tabs you can mark each result, select any text to comment on it, and export it all as JSON. Your notes stay in your browser.
 
 ```bash
 python make_pages.py
 ```
 
-This rebuilds the Evals and Notes tabs from `results/`. It reads `results/chats_thinking_off.jsonl` and `results/chats_thinking_on.jsonl`, so move new chat runs there first. `results/claude_reading.json` judges those exact answers, so new runs need new readings. To redo the search comparison, see `compare_search.py`.
+This rebuilds the two Evals tabs and the Notes tab from `results/`. The OCR examples are listed in `results/ocr_examples.json`. It reads `results/chats_thinking_off.jsonl` and `results/chats_thinking_on.jsonl`, so move new chat runs there first. `results/claude_reading.json` judges those exact answers, so new runs need new readings. To redo the search comparison, see `compare_search.py`.
 
 The Code tab comes from `pipeline.json`. From the repo's main folder:
 

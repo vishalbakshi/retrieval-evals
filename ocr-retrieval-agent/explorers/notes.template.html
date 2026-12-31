@@ -38,10 +38,11 @@ pages.jsonl: one line of raw text per page, never corrected
    +--------------&gt; read_page  one whole page -------+
                |
                +-- or writes the answer ---&gt; one line in the trace file</pre>
-<h2>Your notes in the Evals tab</h2>
+<h2>Your notes in the OCR Evals and RAG Evals tabs</h2>
 <dl>
 <div><dt>Where they are kept</dt><dd>In your browser, on this computer only. Nothing is sent anywhere. Clearing site data deletes them, so export now and then.</dd></div>
-<div><dt>Export JSON</dt><dd>Every result you marked or wrote about, with its question, answer, tool calls, tool results, what the transcript says, Claude's reading and your note. The file makes sense without this site.</dd></div>
+<div><dt>Highlights</dt><dd>Select any text in a question, a tool call, a tool result, the thinking, a reply or the OCR text, then press Comment. Click a highlight to change or delete it.</dd></div>
+<div><dt>Export JSON</dt><dd>Every result you marked, highlighted or wrote about, from both tabs. Each comes with its question, answer, tool calls, tool results, what the transcript says, Claude's reading and your comments. The file makes sense without this site.</dd></div>
 <div><dt>Import JSON</dt><dd>Loads an export back, for example on another computer. When both have a note on the same result, the newer one is kept.</dd></div>
 <div><dt>Claude's reading</dt><dd>Hidden until you tick the box, so it doesn't sway yours. Opus 5.6 judged each answer against the transcript. It is one AI's opinion, and it knew which run each answer came from.</dd></div>
 </dl>
@@ -61,7 +62,7 @@ pages.jsonl: one line of raw text per page, never corrected
 <div><dt>Made-up details</dt><dd>The model quotes Aldrin on the size of Mount Marilyn. The numbers are the spacecraft's orbit.</dd></div>
 <div><dt>Timestamps read as dates</dt><dd>04 13 24 48 means day 4, 13:24:48 into the mission. The model turns it into the 4th of March.</dd></div>
 <div><dt>Wrong speaker</dt><dd>It mixes up who is talking, and sometimes takes the radio word &quot;Roger&quot; for a name.</dd></div>
-<div><dt>Nothing checks the answer</dt><dd>The rules ask for a page number, but the code prints whatever the model writes. The red labels in the Evals tab come from a script that runs afterwards.</dd></div>
+<div><dt>Nothing checks the answer</dt><dd>The rules ask for a page number, but the code prints whatever the model writes. The red labels in the RAG Evals tab come from a script that runs afterwards.</dd></div>
 </dl>
 <h2>Known problems in the text</h2>
 <dl>

@@ -402,7 +402,7 @@
    "steps": [
     {
      "script": "make_pages.py",
-     "text": "Build the Evals page: read each step, add notes, export JSON"
+     "text": "Build the Evals pages: compare OCR with the scan, read each step, comment, export JSON"
     }
    ]
   }
@@ -512,6 +512,8 @@
   "make_pages.py": {
    "run": "python make_pages.py",
    "reads": [
+    "pages.jsonl",
+    "results/ocr_examples.json",
     "results/search.json",
     "results/chats",
     "results/claude_reading.json",
@@ -567,13 +569,17 @@
    ],
    "doc": "Every step of the 10 conversations, one file per run."
   },
+  "results/ocr_examples.json": {
+   "stage": 3,
+   "doc": "14 pieces of the scan picked by hand, with what each one says and why it is there."
+  },
   "results/claude_reading.json": {
    "stage": 3,
    "doc": "What the transcript says for each chat question, and Opus 5.6's judgment of each answer."
   },
   "explorers/evals.html": {
    "stage": 3,
-   "doc": "The Evals tab."
+   "doc": "The OCR Evals and RAG Evals tabs."
   },
   "explorers/notes.html": {
    "stage": 3,

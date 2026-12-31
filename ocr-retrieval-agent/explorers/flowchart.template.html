@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCR retrieval agent: flowchart</title>
+<style>
+:root{color-scheme:light dark;--in:light-dark(#d6e8ff,#16314f);--in-l:light-dark(#2f6db5,#6aa9ee);--out:light-dark(#d5f2da,#153a20);--out-l:light-dark(#2c8543,#66c17e);--tool:light-dark(#ffeb99,#4a3c08);--tool-l:light-dark(#a07800,#dcb63a);--data:light-dark(#e2e2e2,#363636);--data-l:light-dark(#777,#999);--model:light-dark(#fff,#1e1e1e);--model-l:light-dark(#444,#bbb);--bad:light-dark(#b00020,#ff8a8a);--ok:light-dark(#00692b,#7bd88f);--dim:light-dark(#555,#adadad);--line:light-dark(#ccc,#444);--card:light-dark(#fff,#1e1e1e);--note:light-dark(#fff9d6,#2e2a14)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{height:100%} body{display:flex;flex-direction:column;margin:0;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#f7f7f7,#141414);color:light-dark(#111,#eee)}
+button,select,textarea{font:inherit;color:inherit} button,select{padding:4px 8px;max-width:100%} button{cursor:pointer} p{margin:0 0 8px} h2{font-size:1em;margin:0}
+:focus-visible{outline:2px solid;outline-offset:2px}
+header{padding:10px 14px;border-bottom:1px solid var(--line)} .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center} #q{flex:0 1 560px;min-width:0}
+[aria-pressed=true]{font-weight:bold;background:light-dark(#111,#eee);color:light-dark(#fff,#111);border:1px solid}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--dim)} .key i{display:inline-block;width:12px;height:12px;margin-right:5px;border:1px solid var(--l);background:var(--c);vertical-align:-1px}
+.dim{color:var(--dim)} .bad{color:var(--bad);font-weight:bold} .ok{color:var(--ok);font-weight:bold}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#chart{position:relative;overflow:auto;padding:18px 14px 40px} #flow{position:relative;max-width:820px;margin:0 auto}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible} #lines path{fill:none;stroke:var(--dim);stroke-width:1.5} #lines marker path{fill:var(--dim);stroke:none}
+.rank{position:relative;display:flex;justify-content:center;gap:12px;margin-bottom:36px} .rank:last-child{margin-bottom:0}
+.box{position:relative;display:block;width:min(460px,100%);padding:9px 11px;text-align:left;border:1.5px solid var(--l);border-radius:6px;background:var(--c);overflow-wrap:anywhere}
+.box b{display:block} .box .txt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
+.box[aria-pressed=true]{background:var(--c);color:inherit;font-weight:normal;border:1.5px solid var(--l);outline:3px solid var(--l);outline-offset:1px}
+.many .box{flex:1 1 0;width:auto;min-width:0;max-width:260px;font-size:12px} .box img{display:block;width:100%;height:64px;object-fit:cover;object-position:top;margin:5px 0;background:#fff;border:1px solid var(--line)}
+.input{--c:var(--in);--l:var(--in-l)} .output{--c:var(--out);--l:var(--out-l)} .tool{--c:var(--tool);--l:var(--tool-l)} .data{--c:var(--data);--l:var(--data-l)} .model{--c:var(--model);--l:var(--model-l)}
+.badge{position:absolute;top:-10px;right:-6px;padding:0 7px;border-radius:10px;background:light-dark(#111,#eee);color:light-dark(#fff,#111);font-size:12px;font-weight:bold}
+#panel{overflow:auto;padding:14px 16px 40px;border-left:1px solid var(--line);background:var(--card)} #ptitle{padding:6px 10px;border-left:6px solid var(--l);background:var(--c);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+#pclose{display:none}
+.sec{margin:14px 0 4px;color:var(--dim)} .full{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fcfcfc,#171717)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start} .shot{display:block;width:100%;padding:0;border:0;background:none} .shot img{display:block;width:100%;background:#fff;border:1px solid var(--line)}
+.pair .full{font-size:12px;position:relative;max-height:72vh;overflow:auto} .hit{background:light-dark(#cfe3ff,#1d3c61);color:inherit}
+mark.hl{background:light-dark(#ffd54a,#8a6a00);color:inherit;cursor:pointer;border-bottom:2px solid light-dark(#a07800,#ffd54a)}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-align:left} .hls{list-style:none;margin:8px 0;padding:0} .hls:empty{display:none} .hls li{background:var(--note);padding:6px 9px;margin-top:5px;border-radius:4px}
+#add{position:fixed;z-index:5;box-shadow:0 2px 10px #0005} #edit{position:fixed;inset:auto;margin:0;width:min(380px,94vw);padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--note);color:light-dark(#111,#eee);box-shadow:0 4px 20px #0005} #edit>div{display:flex;gap:8px;margin-top:8px}
+#edit .quote{display:block;border-left:3px solid var(--in-l);padding-left:8px;margin:0 0 8px;max-height:6em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{display:block;width:100%;min-height:3em;padding:6px 8px;resize:vertical;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#141414)}
+.mine{background:var(--note);border-radius:4px;padding:8px 10px;margin-top:14px} .mine>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px} .mine button{padding:2px 8px}
+dialog{width:min(980px,96vw);max-width:none;max-height:96vh;padding:12px;border:1px solid var(--line);background:var(--card);color:inherit} dialog img{display:block;width:100%;margin-top:8px;background:#fff}
+@media(max-width:1150px){.pair{grid-template-columns:1fr}}
+@media(max-width:800px){main{display:block;overflow:auto}#chart{overflow:visible}#panel{position:fixed;inset:0;z-index:3;border:0}#pclose{display:block}body:not(.open) #panel{display:none}.many{flex-wrap:wrap;gap:8px}.many .box{flex:1 1 40%}}
+</style></head><body>
+<header>
+<div class="bar"><button id="prev">&lt; prev</button><select id="q" aria-label="Question"></select><button id="next">next &gt;</button><span id="runs" class="bar" role="group" aria-label="Run"></span><span id="count" class="dim" role="status"></span><span id="msg" class="bad" role="alert"></span></div>
+<div class="key"><span class="input"><i></i>input</span><span class="model"><i></i>model step</span><span class="tool"><i></i>tool call</span><span class="data"><i></i>data that came back</span><span class="output"><i></i>output</span><span>Click a box to open it. Select text to comment.</span></div>
+</header>
+<main><section id="chart" aria-label="Flowchart"><div id="flow"></div></section><section id="panel" aria-label="Selected box"></section></main>
+<button id="add" hidden>Comment</button>
+<div id="edit" popover role="dialog" aria-label="Comment on highlighted text"><span class="quote" id="quote"></span><textarea id="comment" rows="3" aria-label="Comment" placeholder="What do you notice?"></textarea><div><button id="done">done</button><button id="remove">delete</button></div></div>
+<dialog id="scan"><form method="dialog"><button>close</button> <span id="cap"></span></form><img id="img" alt=""></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),sel=$('q');
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const TURNS=D.chats.flatMap((c,k)=>c.turns.map((t,j)=>({c,k,t,j})));
+let at=0,run=D.runs[0].id,open=0,boxes=[],edges=[];
+
+// Comments use the same browser storage, ids and format as the RAG Evals tab, so both tabs show the
+// same ones and its Export button covers these too. "on" is the result, "part" says which text it is.
+const KEY='ocr-retrieval-agent/notes';let notes={};
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(16)};
+const read=()=>{try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch{notes={}}};
+function store(){try{localStorage.setItem(KEY,JSON.stringify(notes));$('msg').textContent=''}catch{$('msg').textContent='This browser is not saving comments.'}badges()}
+const isMark=id=>id.startsWith('mark/');
+const marks=f=>Object.entries(notes).filter(([id,n])=>isMark(id)&&f.some(([on,part])=>n.on===on&&n.part===part)).sort((a,b)=>a[1].start-b[1].start);
+function field(node,on,part){node.dataset.on=on;node.dataset.part=part;paint(node);return node}
+function paint(node){node.querySelectorAll('mark.hl').forEach(m=>m.replaceWith(...m.childNodes));node.normalize();
+  for(const[id,n]of marks([[node.dataset.on,node.dataset.part]])){if(node.textContent.slice(n.start,n.end)!==n.quote)continue;
+    const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),hits=[];let pos=0,t;while(t=w.nextNode()){const s=Math.max(n.start-pos,0),e=Math.min(n.end-pos,t.length);if(s<e)hits.push([t,s,e]);pos+=t.length}
+    hits.forEach(([t,s,e],i)=>{if(e<t.length)t.splitText(e);if(s)t=t.splitText(s);const m=el('mark','hl');m.dataset.id=id;m.title=n.note||'highlight without a comment';if(!i){m.tabIndex=0;m.setAttribute('role','button')}t.replaceWith(m);m.append(t);m.onclick=()=>{if(getSelection().isCollapsed)edit(id,m)};m.onkeydown=x=>{if(x.key==='Enter'){x.preventDefault();edit(id,m)}}})}}
+function refresh(){$('panel').querySelectorAll('[data-on]').forEach(paint);comments();badges()}
+function comments(){const u=$('hls');if(!u)return;u.replaceChildren(...marks(boxes[open].fields).map(([id,n])=>{const l=el('li'),q=n.quote.replace(/\s+/g,' '),b=el('button','link',`"${q.length>70?q.slice(0,67)+'...':q}"`);
+  b.onclick=()=>{const m=$('panel').querySelector(`mark.hl[data-id="${id}"]`);m?.scrollIntoView({block:'center'});edit(id,m||b)};l.append(b,el('div',n.note?'':'dim',n.note||'no comment yet'));return l}))}
+function badges(){for(const b of boxes){b.node.querySelector('.badge')?.remove();const n=marks(b.fields).length;if(n){const s=el('span','badge',n);s.setAttribute('aria-label',`${n} comments`);b.node.append(s)}}
+  const n=marks(boxes.flatMap(b=>b.fields)).length;$('count').textContent=n?`${n} comment${n===1?'':'s'} here`:''}
+let editing=null;
+function edit(id,by){editing=id;$('add').hidden=true;$('quote').textContent=notes[id].quote;$('comment').value=notes[id].note;const e=$('edit');e.showPopover();const r=by.getBoundingClientRect();
+  e.style.left=Math.max(8,Math.min(r.left,innerWidth-e.offsetWidth-8))+'px';e.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-e.offsetHeight-8))+'px';$('comment').focus({preventScroll:true})}
+$('comment').oninput=()=>{const n=notes[editing];if(n){n.note=$('comment').value;n.updated=new Date().toISOString();store()}};
+$('done').onclick=()=>$('edit').hidePopover();
+$('remove').onclick=()=>{delete notes[editing];store();$('edit').hidePopover();refresh()};
+$('edit').addEventListener('toggle',e=>{if(e.newState==='closed')refresh()});
+// The selected text, cut to the piece it starts in.
+function picked(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0),up=n=>(n.nodeType===1?n:n.parentElement)?.closest('[data-on]'),f=up(r.startContainer);if(!f)return null;
+  const to=(n,o)=>{const x=document.createRange();x.setStart(f,0);x.setEnd(n,o);return x.toString().length},text=f.textContent;let a=to(r.startContainer,r.startOffset),b=f.contains(r.endContainer)?to(r.endContainer,r.endOffset):text.length;
+  while(a<b&&/\s/.test(text[a]))a++;while(b>a&&/\s/.test(text[b-1]))b--;return a<b?{f,a,b,text,box:r.getBoundingClientRect()}:null}
+let pick=null,timer;
+document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(()=>{pick=picked();const b=$('add');b.hidden=!pick;if(!pick)return;b.style.left=Math.max(8,Math.min(pick.box.left,innerWidth-b.offsetWidth-8))+'px';b.style.top=Math.max(8,Math.min(pick.box.bottom+8,innerHeight-b.offsetHeight-8))+'px'},150)});
+addEventListener('scroll',()=>{$('add').hidden=true},{capture:true,passive:true});
+$('add').onpointerdown=$('add').onmousedown=e=>e.preventDefault();
+$('add').onclick=()=>{if(!pick)return;const{f,a,b,text}=pick,id='mark/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{on,part}=f.dataset;
+  notes[id]={on,part,start:a,end:b,quote:text.slice(a,b),before:text.slice(Math.max(0,a-60),a),after:text.slice(b,b+60),note:'',updated:new Date().toISOString()};store();getSelection().removeAllRanges();refresh();const m=f.querySelector(`mark.hl[data-id="${id}"]`);if(m)edit(id,m)};
+
+function scan(p){$('img').src=`scans/${p}.png`;$('img').alt=$('cap').textContent=`Scan of PDF page ${p}`;$('scan').showModal()}
+const bold=(node,s)=>{s.split(/\*\*(.+?)\*\*/gs).forEach((x,i)=>node.append(i%2?el('b',null,x):x));return node};
+const num=n=>(n||0).toLocaleString();
+
+// One box: its kind (which sets the color), a title, a preview, and what the side panel shows.
+// Each text in "parts" is [label, on, part, text or a function that fills the node].
+function box(kind,title,preview,parts,extra={}){const n=el('button','box '+kind);n.append(el('b',null,title));if(extra.page)n.append(Object.assign(el('img'),{src:`scans/${extra.page}.png`,alt:'',loading:'lazy'}));
+  if(extra.tag)n.append(el('span',extra.tag[0],extra.tag[1]));n.append(el('span','txt',preview));const b={kind,title,node:n,parts,fields:parts.map(p=>[p[1],p[2]]),...extra};b.i=boxes.push(b)-1;n.onclick=()=>choose(b.i,true);return b}
+function rank(list,from){const r=el('div','rank'+(list.length>1?' many':''));for(const b of list){r.append(b.node);for(const f of from)edges.push([f,b])}$('flow').append(r);return list}
+
+function draw(){const{c,k,t,j}=TURNS[at],r=t.runs[run],on=`chat/${run}/c${k+1}/t${j+1}`,qOn=`chat/c${k+1}/t${j+1}`;boxes=[];edges=[];$('flow').replaceChildren();
+  const past=r.messages.slice(1,-1),before=past.length/2;
+  let last=rank([box('input','Prompt',t.q,[['question',qOn,'question',t.q],...past.map((m,i)=>[`earlier in this chat, ${m.role==='user'?'question':'reply'} ${(i>>1)+1}`,on,`prompt, earlier ${m.role==='user'?'question':'reply'} ${(i>>1)+1}`,m.content]),['instructions (system prompt)','chat/system','instructions',D.system],['tools the model can call','chat/system','tool definitions',D.tools]],
+    {tag:['dim',`instructions, 3 tools${before?`, ${before} earlier question${before>1?'s':''} and repl${before>1?'ies':'y'}`:''}`]})],[]);
+  r.rounds.forEach((x,i)=>{const parts=[];if(x.thinking)parts.push(['thinking',on,`thinking, model call ${i+1}`,x.thinking]);if(x.calls.length&&x.content.trim())parts.push(['text written before the tool call',on,`message, model call ${i+1}`,x.content]);
+    last=rank([box('model',`Model step ${i+1}`,x.thinking||(x.calls.length?'Decides to call a tool. No thinking recorded.':'Writes the answer. No thinking recorded.'),parts,{tag:['dim',`${x.seconds} s, ${num(x.tokens_in)} tokens read, ${num(x.tokens_out)} written`]})],last);
+    const model=last,ends=[];
+    x.calls.forEach((y,n)=>{const no=`${i+1}.${n+1}`,R=`tool call ${no}, result`;let a={};try{a=JSON.parse(y.args)}catch{}const q=String(a.query??a.text??a.page??y.args);
+      const call=rank([box('tool',y.tool,`"${q}"`,[['arguments',on,`tool call ${no}, arguments`,y.args]])],model);
+      const got=y.passages.map((p,m)=>box('data',`PDF page ${p.page}`,p.text,[['what the model was given',on,y.tool==='read_page'?`${R}, page ${p.page}`:`${R} ${m+1}, page ${p.page}`,p.text]],{page:p.page,at:p.at,on,tool:y.tool,tag:t.pages.includes(p.page)?['ok','page with the answer']:null}));
+      got.forEach(b=>b.fields.push([on,`pages.jsonl, page ${b.page}`]));
+      ends.push(...rank(got.length?got:[box('data','Nothing found',y.result,[['what the model was given',on,R,y.result]])],call))});
+    if(ends.length)last=ends});
+  const blank=r.reply==='(no answer)',flags=r.problems.filter(p=>!(blank&&p==='no citation'));
+  rank([box('output',blank?'No answer':'Answer',blank?'The model stopped without replying.':r.reply.replace(/\*\*/g,''),blank?[]:[['answer',on,'reply',n=>bold(n,r.reply)]],{tag:flags.length?['bad',flags.join('; ')]:null,flags,final:true})],last);
+  choose(Math.min(open,boxes.length-1));badges();lines()}
+
+function choose(i,click){open=i;const b=boxes[i],P=$('panel'),{t,k,j}=TURNS[at];boxes.forEach((x,n)=>x.node.setAttribute('aria-pressed',n===i));$('add').hidden=true;
+  const h=el('div',b.kind),head=el('h2',null,b.title),x=el('button',null,'close');h.id='ptitle';x.id='pclose';x.onclick=()=>{document.body.classList.remove('open');b.node.focus()};h.append(head,x);const list=el('ul','hls');list.id='hls';P.replaceChildren(h);if(b.tag)P.append(el('p',b.tag[0],b.tag[1]));P.append(list);
+  if(b.page)P.append(stored(b));
+  for(const[label,on,part,text]of b.parts){const f=el('div','full');typeof text==='function'?text(f):f.append(text);P.append(el('div','sec',label),field(f,on,part))}
+  if(!b.parts.length)P.append(el('p','dim',b.final?'There is no reply to show. The model stopped without writing one.':'This run has thinking turned off, so the only record of this step is its time and size. The next box shows what it did.'));
+  if(b.final)P.append(...judge(t,`chat/${run}/c${k+1}/t${j+1}`,`chat/c${k+1}/t${j+1}`));
+  if(click)document.body.classList.add('open');P.scrollTop=0;comments();const hit=P.querySelector('.hit');if(hit)hit.parentElement.scrollTop=hit.offsetTop-40}
+
+// A retrieved page: the scan, and the stored line of pages.jsonl with the retrieved part marked.
+function stored(b){const w=el('div'),pair=el('div','pair'),l=el('div'),r=el('div'),s=el('button','shot'),img=el('img'),raw=D.pages[b.page],f=el('div','full');
+  img.src=`scans/${b.page}.png`;img.alt=`Scan of PDF page ${b.page}`;s.setAttribute('aria-label',`Enlarge the scan of page ${b.page}`);s.onclick=()=>scan(b.page);s.append(img);l.append(el('div','sec','original scan (click to enlarge)'),s);
+  if(b.at)f.append(raw.slice(0,b.at[0]),el('mark','hit',raw.slice(...b.at)),raw.slice(b.at[1]));else f.append(raw);
+  r.append(el('div','sec','stored in pages.jsonl'),field(f,b.on,`pages.jsonl, page ${b.page}`));f.tabIndex=0;pair.append(l,r);
+  w.append(el('p','dim',`Blue marks the part of the stored page that ${b.tool} returned. The model got a cleaned copy of it, shown at the bottom.`),pair);return w}
+
+// The answer box: what the transcript really says, and the same verdict buttons as the RAG Evals tab.
+function judge(t,on,qOn){const r=t.runs[run],of=hash(r.reply),out=[el('div','sec','what the transcript says'),field(el('div','full',t.transcript),qOn,'what the transcript says')],p=el('p');
+  t.pages.forEach(n=>{const b=el('button','link',`scan of page ${n}`);b.onclick=()=>scan(n);p.append(b,' ')});p.style.marginTop='6px';out.push(p);
+  const m=el('div','mine'),row=el('div'),a=el('textarea'),save=part=>{const n={...notes[on],...part,of,updated:new Date().toISOString()};if(n.verdict||n.note?.trim())notes[on]=n;else delete notes[on];store()};row.append('My reading:');
+  for(const v of['right','partly','wrong','not sure']){const x=el('button',null,v);x.setAttribute('aria-pressed',notes[on]?.verdict===v);x.onclick=()=>{const yes=notes[on]?.verdict!==v;save({verdict:yes?v:''});for(const y of row.querySelectorAll('button'))y.setAttribute('aria-pressed',yes&&y===x)};row.append(x)}
+  a.value=notes[on]?.note||'';a.placeholder='What do you notice?';a.setAttribute('aria-label','My reading');a.oninput=()=>save({note:a.value});m.append(row,a);if(notes[on]?.of&&notes[on].of!==of)m.append(el('p','bad','This note was written about an earlier version of this answer.'));out.push(m);
+  const d=el('details'),[v,why]=t.reading[run];d.style.marginTop='12px';d.append(el('summary',null,"Claude's reading"),el('p',null,`${v}. ${why||''}`));out.push(d);return out}
+
+function lines(){const f=$('flow'),o=f.getBoundingClientRect(),NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');$('lines')?.remove();s.id='lines';s.setAttribute('aria-hidden','true');
+  let h='<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>';
+  for(const[a,b]of edges){const p=a.node.getBoundingClientRect(),q=b.node.getBoundingClientRect(),x1=p.left+p.width/2-o.left,x2=q.left+q.width/2-o.left,y1=p.bottom-o.top,y2=q.top-o.top-2,m=y2-18;h+=`<path d="M${x1} ${y1}V${m}H${x2}V${y2}" marker-end="url(#tip)"/>`}
+  s.innerHTML=h;f.prepend(s)}
+new ResizeObserver(()=>lines()).observe($('flow'));
+
+function show(){sel.value=at;for(const b of $('runs').children)b.setAttribute('aria-pressed',b.dataset.run===run);draw();history.replaceState(null,'',`#${run}-${at+1}`)}
+const go=d=>{at=(at+d+TURNS.length)%TURNS.length;open=0;document.body.classList.remove('open');show();$('chart').scrollTop=0;document.querySelector('main').scrollTop=0};
+D.chats.forEach((c,k)=>{const g=el('optgroup');g.label=`Chat ${k+1}: ${c.title}`;TURNS.forEach((x,i)=>{if(x.k===k){const o=el('option',null,`${i+1}. ${x.t.q}`);o.value=i;g.append(o)}});sel.append(g)});
+for(const r of D.runs){const b=el('button',null,r.name);b.dataset.run=r.id;b.onclick=()=>{run=r.id;open=0;show()};$('runs').append(b)}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);sel.onchange=()=>{at=+sel.value;go(0)};
+addEventListener('keydown',e=>{if(e.target.closest('select,textarea,dialog,#edit')||!getSelection().isCollapsed||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')document.body.classList.remove('open')});
+addEventListener('storage',e=>{if(e.key===KEY){read();if(!document.activeElement?.matches('textarea'))refresh()}});
+read();const[,h,n]=location.hash.match(/^#(\w+)-(\d+)$/)||[];if(D.runs.some(r=>r.id===h)&&TURNS[n-1]){run=h;at=n-1}show();
+</script></body></html>

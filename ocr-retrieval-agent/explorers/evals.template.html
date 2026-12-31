@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OCR retrieval agent: chats and search, step by step</title>
+<title>OCR retrieval agent: evals</title>
 <style>
 :root{color-scheme:light dark;--bad:light-dark(#b00020,#ff8a8a);--ok:light-dark(#00692b,#7bd88f);--mid:light-dark(#7a5200,#e8b84a);--dim:light-dark(#595959,#a6a6a6);--line:light-dark(#ccc,#444);--card:light-dark(#fff,#1e1e1e);--note:light-dark(#fff9d6,#2e2a14);--right:light-dark(#e4f6e7,#15301c);--wrong:light-dark(#fde8e8,#3a1a1c)}
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -22,28 +22,40 @@ summary{cursor:pointer} details{margin:6px 0} .step{border-left:3px solid var(--
 .full{white-space:pre-wrap;margin:6px 0;max-height:22em;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:8px}
 .search .full{max-height:16em;border:0;padding:0}
 mark{background:light-dark(#ffe27a,#6b5900);color:inherit}
+mark.hl{background:light-dark(#bfe3ff,#0f4a73);border-bottom:2px solid light-dark(#0067b0,#7cc4ff);cursor:pointer} mark.hl mark{background:none}
+mark.diff{background:light-dark(#ffc9c9,#7a2328)}
+#add{position:fixed;z-index:5;padding:6px 12px;font-weight:bold;background:light-dark(#111,#eee);color:light-dark(#fff,#111);border:0;border-radius:6px;box-shadow:0 2px 10px #0006}
+#edit{position:absolute;inset:auto;margin:0;width:min(380px,94vw);padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--note);color:light-dark(#111,#eee);font-size:15px;box-shadow:0 4px 20px #0005} #edit>div{display:flex;gap:8px;margin-top:8px}
+.quote{border-left:3px solid light-dark(#0067b0,#7cc4ff);padding-left:8px;margin-bottom:8px;max-height:6em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.hls:empty{display:none} .hls{margin:6px 0 0;padding:0;list-style:none;font-size:.95em} .hls li{margin-top:6px} .hls button{text-align:left}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px} .pair img{display:block;max-width:100%;background:#fff;border:1px solid var(--line)} .pair .full{max-height:none;margin:0;font-size:.85em} .shot{display:block;padding:0;border:0;background:none;text-align:left}
 .reading{border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
 .mine{background:var(--note);border-radius:4px;padding:8px 10px;margin-top:10px} .mine>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px} .mine button{padding:2px 8px;font-size:.9em}
 textarea{display:block;width:100%;min-height:2.9em;padding:6px 8px;resize:vertical;field-sizing:content;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#141414)}
 #mybar{position:sticky;top:0;z-index:1;background:var(--note);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
 dialog{max-width:min(960px,96vw);max-height:96vh;padding:12px;border:1px solid var(--line);background:var(--card);color:inherit} dialog img{display:block;width:100%;margin-top:8px;background:#fff}
+@media(max-width:1400px){.pair{grid-template-columns:1fr}}
 @media(max-width:1100px){.cols.search{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.cols,.cols.search{grid-template-columns:1fr;font-size:1em}#mybar{position:static}}
 </style></head><body>
 <h1 id="title"></h1>
-<div class="bar"><span role="group" aria-label="What to show"><button id="m-chat">agent chats</button> <button id="m-search">search test</button></span>
+<div class="bar" id="nav"><span role="group" aria-label="What to show"><button id="m-chat">agent chats</button> <button id="m-search">search test</button></span>
 <button id="prev">&lt; prev</button><select id="q"></select><button id="next">next &gt;</button><span id="tools" class="bar" style="margin:0" role="group" aria-label="Columns to show"></span></div>
+<div class="bar" id="ocrbar" role="group" aria-label="Examples to show"></div>
 <div class="bar" id="mybar"><b id="count" role="status"></b><button id="export">Export JSON</button><button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden><label><input type="checkbox" id="claude"> show Claude's reading</label><span id="msg" class="bad" role="alert"></span></div>
 <p class="dim" id="intro"></p>
+<details class="dim" id="system"><summary>instructions sent with every question</summary></details>
 <div class="cols" id="cols"></div>
 <div id="whole"></div>
 <p class="dim" style="margin-top:20px"><a href="../../index.html#ocr-retrieval-agent/notes" target="_top">Notes</a>: how the agent works, the results, and what is wrong with them.</p>
+<button id="add" hidden>Comment</button>
+<div id="edit" popover role="dialog" aria-label="Comment on highlighted text"><div class="quote" id="quote" style="display:block"></div><textarea id="comment" rows="3" aria-label="Comment" placeholder="What do you notice?"></textarea><div><button id="done">done</button><button id="remove">delete</button></div></div>
 <dialog id="scan"><form method="dialog"><button>close</button> <span id="cap"></span></form><img id="img" alt=""></dialog>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),sel=$('q');
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const S=D.search,hidden=new Set();let mode='chat',at={chat:0,search:0};
+const S=D.search,hidden=new Set();const OCR=new URLSearchParams(location.search).get('view')==='ocr';let mode='chat',at={chat:0,search:0};
 
 // Notes live in this browser only. Each one remembers which answer it was written about.
 const KEY='ocr-retrieval-agent/notes';let notes={};
@@ -51,10 +63,42 @@ const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return 
 const read=()=>{try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch{notes={}}};
 function save(id,part,of){const n={...notes[id],...part,of,updated:new Date().toISOString()};if(n.verdict||n.note?.trim())notes[id]=n;else delete notes[id];store()}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(notes));$('msg').textContent=''}catch{$('msg').textContent='This browser is not saving notes. Export before you leave.'}count()}
-function count(){const n=Object.keys(notes).length;$('count').textContent=`${n} ${n===1?'note':'notes'} saved in this browser`;$('export').disabled=!n}
+const isMark=id=>id.startsWith('mark/'),plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function count(){const ids=Object.keys(notes),m=ids.filter(isMark).length;$('count').textContent=`${plural(ids.length-m,'note')} and ${plural(m,'highlight')} saved in this browser`;$('export').disabled=!ids.length}
+
+// Highlights. field() makes a piece of text selectable: "on" is the result it belongs to, "part" says which text it is.
+function field(node,on,part){node.dataset.on=on;node.dataset.part=part;paint(node);return node}
+const marks=on=>Object.entries(notes).filter(([id,n])=>isMark(id)&&n.on===on).sort((a,b)=>a[1].part.localeCompare(b[1].part,'en',{numeric:true})||a[1].start-b[1].start);
+function paint(node){node.querySelectorAll('mark.hl').forEach(m=>m.replaceWith(...m.childNodes));node.normalize();
+  for(const[id,n]of marks(node.dataset.on)){if(n.part!==node.dataset.part||node.textContent.slice(n.start,n.end)!==n.quote)continue;
+    const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),hits=[];let at=0,t;while(t=w.nextNode()){const s=Math.max(n.start-at,0),e=Math.min(n.end-at,t.length);if(s<e)hits.push([t,s,e]);at+=t.length}
+    hits.forEach(([t,s,e],i)=>{if(e<t.length)t.splitText(e);if(s)t=t.splitText(s);const m=el('mark','hl');m.dataset.id=id;m.title=n.note||'highlight without a comment';if(!i){m.tabIndex=0;m.setAttribute('role','button')}t.replaceWith(m);m.append(t);m.onclick=x=>{x.stopPropagation();x.preventDefault();if(getSelection().isCollapsed)edit(id,m)};m.onkeydown=x=>{if(x.key==='Enter'){x.preventDefault();edit(id,m)}}})}}
+const short=s=>{s=s.replace(/\s+/g,' ');return s.length>60?s.slice(0,57)+'...':s};
+function list(on){const u=el('ul','hls');u.dataset.list=on;fill(u);return u}
+function fill(u){u.replaceChildren(...marks(u.dataset.list).map(([id,n])=>{const l=el('li'),b=el('button','link',`"${short(n.quote)}"`);b.onclick=()=>jump(id,b);l.append(b,el('span','dim',` in ${n.part}`));if(n.note)l.append(el('div',null,n.note));return l}))}
+function refresh(on){document.querySelectorAll('[data-on]').forEach(f=>f.dataset.on===on&&paint(f));document.querySelectorAll('[data-list]').forEach(u=>u.dataset.list===on&&fill(u))}
+function jump(id,from){const n=notes[id];if(!n)return;document.querySelectorAll('details').forEach(d=>d.fill?.());const m=[...document.querySelectorAll('mark.hl')].find(m=>m.dataset.id===id);
+  if(m){for(let d=m.closest('details');d;d=d.parentElement.closest('details'))d.open=true;m.scrollIntoView({block:'center'})}edit(id,m||from)}
+let editing=null;
+function edit(id,by){editing=id;$('add').hidden=true;$('quote').textContent=notes[id].quote;$('comment').value=notes[id].note;const e=$('edit');e.showPopover();const r=by.getBoundingClientRect();
+  e.style.left=Math.max(8,Math.min(r.left,innerWidth-e.offsetWidth-8))+scrollX+'px';e.style.top=(r.bottom+e.offsetHeight+8>innerHeight&&r.top>e.offsetHeight+8?r.top-e.offsetHeight-6:r.bottom+6)+scrollY+'px';$('comment').focus({preventScroll:true})}
+$('comment').oninput=()=>{const n=notes[editing];if(n){n.note=$('comment').value;n.updated=new Date().toISOString();store()}};
+$('done').onclick=()=>$('edit').hidePopover();
+$('remove').onclick=()=>{const on=notes[editing]?.on;delete notes[editing];store();$('edit').hidePopover();if(on)refresh(on)};
+$('edit').addEventListener('toggle',e=>{if(e.newState==='closed'&&notes[editing])refresh(notes[editing].on)});
+// The selected text, cut to the piece it starts in.
+function picked(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0),up=n=>(n.nodeType===1?n:n.parentElement)?.closest('[data-on]'),f=up(r.startContainer);if(!f)return null;
+  const to=(n,o)=>{const x=document.createRange();x.setStart(f,0);x.setEnd(n,o);return x.toString().length},text=f.textContent;let a=to(r.startContainer,r.startOffset),b=f.contains(r.endContainer)?to(r.endContainer,r.endOffset):text.length;
+  while(a<b&&/\s/.test(text[a]))a++;while(b>a&&/\s/.test(text[b-1]))b--;return a<b?{f,a,b,text,box:r.getBoundingClientRect()}:null}
+let pick=null,timer;
+document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(()=>{pick=picked();const b=$('add');b.hidden=!pick;if(!pick)return;b.style.left=Math.max(8,Math.min(pick.box.left,innerWidth-b.offsetWidth-8))+'px';b.style.top=Math.max(8,Math.min(pick.box.bottom+8,innerHeight-b.offsetHeight-8))+'px'},200)});
+addEventListener('scroll',()=>{$('add').hidden=true},{capture:true,passive:true});
+$('add').onpointerdown=e=>e.preventDefault();$('add').onmousedown=e=>e.preventDefault();
+$('add').onclick=()=>{if(!pick)return;const{f,a,b,text}=pick,id='mark/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{on,part}=f.dataset;
+  notes[id]={on,part,start:a,end:b,quote:text.slice(a,b),before:text.slice(Math.max(0,a-60),a),after:text.slice(b,b+60),note:'',updated:new Date().toISOString()};store();getSelection().removeAllRanges();refresh(on);const m=f.querySelector(`mark.hl[data-id="${id}"]`);if(m)edit(id,m)};
 function mine(id,of,label,verdicts=true){const b=el('div','mine'),r=el('div'),t=el('textarea'),n=notes[id]||{};r.append(el('span',null,label));
   if(verdicts)for(const v of['right','partly','wrong','not sure']){const x=el('button',null,v);x.setAttribute('aria-pressed',n.verdict===v);x.onclick=()=>{const on=notes[id]?.verdict!==v;save(id,{verdict:on?v:''},of);for(const y of r.querySelectorAll('button'))y.setAttribute('aria-pressed',on&&y===x)};r.append(x)}
-  t.rows=2;t.value=n.note||'';t.placeholder='What do you notice?';t.setAttribute('aria-label',label);t.oninput=()=>save(id,{note:t.value},of);b.append(r,t);
+  t.rows=2;t.value=n.note||'';t.placeholder='What do you notice?';t.setAttribute('aria-label',label);t.oninput=()=>save(id,{note:t.value},of);b.append(r,t,list(id));
   if(n.of&&n.of!==of)b.append(el('p','bad','This note was written about an earlier version of this result.'));return b}
 
 function scan(p){$('img').src=`scans/${p}.png`;$('img').alt=$('cap').textContent=`Scan of PDF page ${p}`;$('scan').showModal()}
@@ -66,53 +110,71 @@ function marked(node,text,q){const stamp=q.match(/\d\d \d\d \d\d( \d\d)?/),w=[..
   if(!stamp&&!w.length)return node.append(text);text.split(stamp?new RegExp(`(${esc(stamp[0])})`,'g'):new RegExp(`\\b((?:${w.join('|')})\\w*)`,'gi')).forEach((s,i)=>node.append(i%2?el('mark',null,s):s))}
 
 // One tool call: what was asked, then each page of the result with its scan.
-function call(c){const d=el('details'),s=el('summary');let a={};try{a=JSON.parse(c.args)}catch{}const q=String(a.query??a.text??a.page??c.args);const parts=c.result.split(/^\[page (\d+)\] ?/m),pages=parts.filter((_,i)=>i%2);
+function call(c,on,no){const d=el('details'),s=el('summary');let a={};try{a=JSON.parse(c.args)}catch{}const q=String(a.query??a.text??a.page??c.args);const parts=c.result.split(/^\[page (\d+)\] ?/m),pages=parts.filter((_,i)=>i%2);
   s.append(el('b',null,c.tool),` "${q}" `,el('span','dim',pages.length?`→ pages ${pages.join(', ')}`:a.page?`→ ${c.result.length.toLocaleString()} characters`:'→ '+c.result.slice(0,60)));d.append(s);
-  d.addEventListener('toggle',()=>{if(!d.open||d.childElementCount>1)return;if(a.page)d.append(scanLink(a.page,`scan of page ${a.page}`));const add=t=>{const f=el('div','full');f.tabIndex=0;marked(f,t.trim(),q);d.append(f)};if(parts[0].trim())add(parts[0]);for(let i=1;i<parts.length;i+=2){d.append(scanLink(parts[i]));add(parts[i+1])}});return d}
+  d.fill=()=>{d.fill=null;d.append(el('div','dim','arguments'),field(el('div','full',c.args),on,`tool call ${no}, arguments`),el('div','dim','result'));if(a.page)d.append(scanLink(a.page,`scan of page ${a.page}`));
+    const add=(t,part)=>{const f=el('div','full');f.tabIndex=0;marked(f,t.trim(),q);d.append(field(f,on,part))},R=`tool call ${no}, result`;if(parts[0].trim())add(parts[0],a.page?`${R}, page ${a.page}`:R);for(let i=1;i<parts.length;i+=2){d.append(scanLink(parts[i]));add(parts[i+1],`${R} ${(i+1)/2}, page ${parts[i]}`)}};
+  d.addEventListener('toggle',()=>{if(d.open)d.fill?.()});return d}
 
 const shown=()=>mode==='chat'?D.runs.filter(r=>!hidden.has(r.id)):S.tools.filter(t=>!hidden.has(t.id));
 const tokens=(r,k)=>r.rounds.reduce((n,x)=>n+(x[k]||0),0);
 function reading(t,run){const[v,why]=t.reading[run],p=el('p','reading');p.append(el('span','dim','Claude: '),el('span',v+'-t',v),why?'. '+why:'');return p}
-function answer(c,k,t,j,run){const r=t.runs[run.id],row=el('div','row'),top=el('div','top'),blank=r.reply==='(no answer)',calls=r.rounds.flatMap(x=>x.calls).length;
+function answer(c,k,t,j,run){const on=`chat/${run.id}/c${k+1}/t${j+1}`,r=t.runs[run.id],row=el('div','row'),top=el('div','top'),blank=r.reply==='(no answer)',calls=r.rounds.flatMap(x=>x.calls).length;
   top.append(el('b',null,run.name),el('span',null,`${r.seconds} s`),el('span',null,`${tokens(r,'tokens_in').toLocaleString()} tokens read, ${tokens(r,'tokens_out').toLocaleString()} written`));
   for(const p of r.problems)if(!(blank&&p==='no citation'))top.append(el('span','bad',p));row.append(top);
-  const a=el('div','reply'+(blank?' bad':''));blank?a.append('No reply. The model stopped after thinking.'):bold(a,r.reply);row.append(a);
+  const a=el('div','reply'+(blank?' bad':''));blank?a.append('No reply. The model stopped after thinking.'):bold(a,r.reply);row.append(a);if(!blank)field(a,on,'reply');
   const d=el('details');d.append(el('summary',null,`steps: ${calls} tool ${calls===1?'call':'calls'}`));
   r.rounds.forEach((x,i)=>{const s=el('div','step');s.append(el('div','dim',`model call ${i+1}: ${x.seconds} s, ${(x.tokens_in||0).toLocaleString()} tokens read, ${(x.tokens_out||0).toLocaleString()} written`));
-    if(x.thinking){const h=el('details'),f=el('div','full',x.thinking);f.tabIndex=0;h.append(el('summary',null,'thinking'),f);s.append(h)}x.calls.forEach(y=>s.append(call(y)));if(!x.calls.length)s.append(el('div',null,blank?'ended without a reply':'wrote the answer'));d.append(s)});row.append(d);
-  if($('claude').checked)row.append(reading(t,run.id));row.append(mine(`chat/${run.id}/c${k+1}/t${j+1}`,hash(r.reply),'My reading:'));return row}
+    if(x.thinking){const h=el('details'),f=el('div','full',x.thinking);f.tabIndex=0;h.append(el('summary',null,'thinking'),f);field(f,on,`thinking, model call ${i+1}`);s.append(h)}x.calls.forEach((y,n)=>s.append(call(y,on,`${i+1}.${n+1}`)));if(!x.calls.length)s.append(el('div',null,blank?'ended without a reply':'wrote the answer'));d.append(s)});row.append(d);
+  if($('claude').checked)row.append(reading(t,run.id));row.append(mine(on,hash(r.reply),'My reading:'));return row}
 function chat(k){const c=D.chats[k],R=shown(),box=$('cols');box.className='cols';box.style.setProperty('--n',R.length||1);
-  c.turns.forEach((t,j)=>{const h=el('div','ask'),d=el('details','dim');h.append(el('b',null,t.q));const s=el('summary',null,'what the transcript says');d.append(s,el('p',null,t.transcript));t.pages.forEach((p,i)=>d.append(i?'  ':'',scanLink(p,`scan of page ${p}`)));h.append(d);box.append(h);R.forEach(r=>box.append(answer(c,k,t,j,r)))});
+  c.turns.forEach((t,j)=>{const h=el('div','ask'),d=el('details','dim'),on=`chat/c${k+1}/t${j+1}`;h.append(field(el('b',null,t.q),on,'question'));const s=el('summary',null,'what the transcript says');d.append(s,field(el('p',null,t.transcript),on,'what the transcript says'));t.pages.forEach((p,i)=>d.append(i?'  ':'',scanLink(p,`scan of page ${p}`)));h.append(d,list(on));box.append(h);R.forEach(r=>box.append(answer(c,k,t,j,r)))});
   $('whole').replaceChildren(mine(`chat/c${k+1}`,hash(c.title),'My notes on the whole conversation:',false))}
 const hit=(t,i)=>t.top[i].some(([p])=>S.questions[i].pages.includes(p));
 function search(i){const q=S.questions[i],box=$('cols'),T=shown();box.className='cols search';box.style.setProperty('--n',T.length||1);
-  const h=el('div','ask');h.append(el('b',null,q.q),' ',scanLink(q.pages[0],`scan of the right page (${q.pages[0]})`));box.append(h);
+  const h=el('div','ask');h.append(field(el('b',null,q.q),`search/q${i+1}`,'question'),' ',scanLink(q.pages[0],`scan of the right page (${q.pages[0]})`),list(`search/q${i+1}`));box.append(h);
   for(const t of T){const s=el('section'),n=S.questions.filter((_,j)=>hit(t,j)).length;s.append(el('h2',null,t.name+(t.bytes?`, ${(t.bytes/1e6).toFixed(1)} MB`:'')),el('div','dim',`${n} of ${S.questions.length} questions${t.id==='int8'?', used in the chats':''}`),el('div',hit(t,i)?'ok':'bad',hit(t,i)?'found the page':'missed the page'));
     s.append(mine(`search/${t.id}/q${i+1}`,hash(JSON.stringify(t.top[i])),'My reading:'));
-    t.top[i].forEach(([p,text],k)=>{const good=q.pages.includes(p),r=el('div','row '+(good?'right':'wrong')),top=el('div','top'),f=el('div','full');f.tabIndex=0;top.append('#'+(k+1),el('span',good?'ok':'bad',good?'RIGHT PAGE':'OTHER PAGE'),scanLink(p));marked(f,text,q.q);r.append(top,f);s.append(r)});box.append(s)}
+    t.top[i].forEach(([p,text],k)=>{const good=q.pages.includes(p),r=el('div','row '+(good?'right':'wrong')),top=el('div','top'),f=el('div','full');f.tabIndex=0;top.append('#'+(k+1),el('span',good?'ok':'bad',good?'RIGHT PAGE':'OTHER PAGE'),scanLink(p));marked(f,text,q.q);field(f,`search/${t.id}/q${i+1}`,`passage ${k+1}, page ${p}`);r.append(top,f);s.append(r)});box.append(s)}
   $('whole').replaceChildren()}
-function show(){at[mode]=+sel.value;$('cols').replaceChildren();mode==='chat'?chat(at.chat):search(at.search);history.replaceState(null,'',`#${mode}-${at[mode]+1}`)}
-function start(m){mode=m;hidden.clear();for(const x of['chat','search'])$('m-'+x).setAttribute('aria-pressed',x===m);$('claude').parentElement.hidden=m!=='chat';
+// The OCR examples: the scan on the left, what the model wrote on the right.
+let only='';
+function ocr(){const box=$('cols');box.className='';for(const e of D.ocr.filter(e=>!only||e.verdict===only)){const on=`ocr/${e.id}`,row=el('div','row'),top=el('div','top'),pair=el('div','pair'),b=el('button','shot'),img=el('img');
+    top.append(el('span',e.verdict+'-t',e.verdict.toUpperCase()),el('b',null,e.title),scanLink(e.page,`whole page ${e.page}`));img.src=`spans/${e.id}.png`;img.loading='lazy';img.width=e.box[2]-e.box[0];img.height=e.box[3]-e.box[1];img.style.height='auto';img.alt=`Crop of the scan, page ${e.page}. It says: ${e.scan_says||e.ocr}`;b.onclick=()=>scan(e.page);b.setAttribute('aria-label',`Open the scan of page ${e.page}`);b.append(img);
+    const text=(parts,part)=>{const f=el('div','full');parts.forEach(([s,d])=>f.append(d?el('mark','diff',s):s));return field(f,on,part)},l=el('div'),r=el('div');
+    l.append(el('div','dim','original scan'),b);if(e.scan_parts)l.append(el('div','dim','scan says'),text(e.scan_parts,'scan says'));r.append(el('div','dim','OCR text'),text(e.ocr_parts,'OCR text'));pair.append(l,r);
+    row.append(top,pair,field(el('p','reading',e.why),on,'explanation'),mine(on,hash(e.ocr),'My reading:'));box.append(row)}}
+function show(){if(mode==='ocr'){$('cols').replaceChildren();return ocr()}at[mode]=+sel.value;$('cols').replaceChildren();mode==='chat'?chat(at.chat):search(at.search);history.replaceState(null,'',`#${mode}-${at[mode]+1}`)}
+if(OCR){const n=v=>D.ocr.filter(e=>!v||e.verdict===v).length;for(const[v,t]of[['','all'],['right','read right'],['wrong','read wrong']]){const b=el('button',null,`${t} (${n(v)})`);b.setAttribute('aria-pressed',!v);b.onclick=()=>{only=v;for(const x of $('ocrbar').children)x.setAttribute('aria-pressed',x===b);show()};$('ocrbar').append(b)}}
+$('system').append(field(el('div','full',D.system),'chat/system','instructions'),list('chat/system'));
+function start(m){mode=m;$('nav').hidden=m==='ocr';$('ocrbar').hidden=m!=='ocr';$('system').hidden=m!=='chat';
+  if(m==='ocr'){$('claude').parentElement.hidden=true;$('title').textContent='OCR: the scan vs what the model wrote';$('intro').textContent=`${D.ocr.length} spans picked by hand to show what goes right and what goes wrong, so don't count them as a score. Over all 626 pages, 0.74% of characters differ. Red marks a difference. Select any text to comment on it.`;return show()}hidden.clear();for(const x of['chat','search'])$('m-'+x).setAttribute('aria-pressed',x===m);$('claude').parentElement.hidden=m!=='chat';
   $('title').textContent=m==='chat'?'AGENT CHATS: same questions, thinking off vs on':"BM25 vs COLBERT: same question, each tool's top 4";
-  $('intro').textContent=m==='chat'?'10 real conversations with qwen3.5:2b, 3 questions each. Open the steps to see what it searched for and what came back. Each question is followed by what the transcript really says.':'20 questions, each written from one page. A passage counts as right when it comes from that page. Another page can still hold a fair answer. In chats, a separate exact-match tool looks up timestamps.';
+  $('intro').textContent=m==='chat'?'10 real conversations with qwen3.5:2b, 3 questions each. Open the steps to see what it searched for and what came back. Under each question is what the transcript really says. Select any text to comment on it.':'20 questions, each written from one page. A passage counts as right when it comes from that page. Another page can still hold a fair answer. In chats, a separate exact-match tool looks up timestamps. Select any text to comment on it.';
   sel.setAttribute('aria-label',m==='chat'?'Conversation':'Question');sel.replaceChildren(...(m==='chat'?D.chats.map(c=>c.title):S.questions.map(q=>q.q)).map((t,i)=>{const o=el('option',null,`${i+1}. ${t}`);o.value=i;return o}));sel.value=at[m];
   $('tools').replaceChildren(...(m==='chat'?D.runs:S.tools).map(t=>{const l=el('label'),b=el('input');b.type='checkbox';b.checked=true;b.onchange=()=>{b.checked?hidden.delete(t.id):hidden.add(t.id);show()};l.append(b,t.name);return l}));show()}
 
 // The export stands on its own: question, result, tool calls and the note.
-function item(id){const[kind,a,b,c]=id.split('/'),{of,...annotation}=notes[id],num=s=>+s.slice(1)-1;const out={id,kind,annotation};
-  if(kind==='search'){const t=S.tools.find(t=>t.id===a),i=num(b),q=S.questions[i];if(!t||!q)return out;return{id,kind,tool:t.name,question:q.q,right_pages:q.pages,found:hit(t,i),result:t.top[i].map(([page,text])=>({page,text})),annotation,written_for_this_result:of===hash(JSON.stringify(t.top[i]))}}
-  if(!b){const x=D.chats[num(a)];return x?{id,kind:'conversation',conversation:x.title,questions:x.turns.map(t=>t.q),annotation}:out}
+function item(id){const[kind,a,b,c]=id.split('/'),{of,...rest}=notes[id]||{},annotation=notes[id]?rest:null,num=s=>+s.slice(1)-1,highlights=marks(id).map(([,n])=>({in:n.part,quote:n.quote,before:n.before,after:n.after,comment:n.note,updated:n.updated}));
+  return{...result(),annotation,highlights};
+  function result(){const out={id,kind};
+  if(kind==='ocr'){const e=D.ocr.find(e=>e.id===a);return e?{id,kind,title:e.title,page:e.page,verdict:e.verdict,ocr_text:e.ocr,scan_says:e.scan_says||e.ocr,explanation:e.why,...(of&&{written_for_this_result:of===hash(e.ocr)})}:out}
+  if(id==='chat/system')return{id,kind:'instructions',instructions:D.system};
+  if(kind==='search'&&!b){const q=S.questions[num(a)];return q?{id,kind:'search question',question:q.q,right_pages:q.pages}:out}
+  if(kind==='chat'&&b&&!c){const x=D.chats[num(a)],t=x?.turns[num(b)];return t?{id,kind:'question',conversation:x.title,turn:num(b)+1,question:t.q,transcript_says:t.transcript,right_pages:t.pages}:out}
+  if(kind==='search'){const t=S.tools.find(t=>t.id===a),i=num(b),q=S.questions[i];if(!t||!q)return out;return{id,kind,tool:t.name,question:q.q,right_pages:q.pages,found:hit(t,i),result:t.top[i].map(([page,text])=>({page,text})),...(of&&{written_for_this_result:of===hash(JSON.stringify(t.top[i]))})}}
+  if(!b){const x=D.chats[num(a)];return x?{id,kind:'conversation',conversation:x.title,questions:x.turns.map(t=>t.q)}:out}
   const x=D.chats[num(b)],t=x?.turns[num(c)],r=t?.runs[a];if(!r)return out;
-  return{id,kind,run:D.runs.find(z=>z.id===a).name,model:r.model,conversation:x.title,turn:num(c)+1,earlier_turns:x.turns.slice(0,num(c)).map(t=>({question:t.q,reply:t.runs[a].reply})),question:t.q,transcript_says:t.transcript,right_pages:t.pages,reply:r.reply,problems:r.problems,seconds:r.seconds,rounds:r.rounds,claude_reading:t.reading[a],annotation,written_for_this_result:of===hash(r.reply)}}
-$('export').onclick=()=>{const ids=Object.keys(notes).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),out={project:'ocr-retrieval-agent',exported:new Date().toISOString(),results_version:D.version,items:ids.map(item),notes};
+  return{id,kind,run:D.runs.find(z=>z.id===a).name,model:r.model,conversation:x.title,turn:num(c)+1,earlier_turns:x.turns.slice(0,num(c)).map(t=>({question:t.q,reply:t.runs[a].reply})),question:t.q,transcript_says:t.transcript,right_pages:t.pages,reply:r.reply,problems:r.problems,seconds:r.seconds,rounds:r.rounds,claude_reading:t.reading[a],...(of&&{written_for_this_result:of===hash(r.reply)})}}}
+$('export').onclick=()=>{const ids=[...new Set(Object.entries(notes).map(([id,n])=>isMark(id)?n.on:id))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),out={project:'ocr-retrieval-agent',exported:new Date().toISOString(),results_version:D.version,items:ids.map(item),notes};
   const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download=`ocr-retrieval-agent-notes-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(x.project!=='ocr-retrieval-agent'||typeof x.notes!=='object'||!x.notes)throw 0;
-  for(const[id,n]of Object.entries(x.notes))if(/^(chat|search)\//.test(id)&&typeof n?.updated==='string'&&(!notes[id]||notes[id].updated<n.updated))notes[id]={verdict:String(n.verdict||''),note:String(n.note||''),of:String(n.of||''),updated:n.updated};store();show()}catch{$('msg').textContent='That file is not an export from this page.'}};
-addEventListener('storage',e=>{if(e.key===KEY){read();count();if(!document.activeElement?.matches('textarea'))show()}});
+  for(const[id,n]of Object.entries(x.notes)){if(!/^(chat|search|ocr|mark)\//.test(id)||typeof n?.updated!=='string'||notes[id]?.updated>=n.updated)continue;const s=k=>String(n[k]||'');notes[id]=isMark(id)?{on:s('on'),part:s('part'),start:+n.start||0,end:+n.end||0,quote:s('quote'),before:s('before'),after:s('after'),note:s('note'),updated:n.updated}:{verdict:s('verdict'),note:s('note'),of:s('of'),updated:n.updated}}store();show();refresh('chat/system')}catch{$('msg').textContent='That file is not an export from this page.'}};
+addEventListener('storage',e=>{if(e.key===KEY){read();count();if(!document.activeElement?.matches('textarea')){show();refresh('chat/system')}}});
 
 const go=d=>{sel.selectedIndex=(sel.selectedIndex+d+sel.options.length)%sel.options.length;show();scrollTo(0,0)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);sel.onchange=show;$('claude').onchange=show;$('m-chat').onclick=()=>start('chat');$('m-search').onclick=()=>start('search');
-addEventListener('keydown',e=>{if(e.target.closest('select,textarea,input,.full,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-read();count();const[,m,n]=location.hash.match(/^#(chat|search)-(\d+)$/)||[,'chat',1];if(n>=1&&n<=(m==='chat'?D.chats:S.questions).length)at[m]=n-1;start(m);
+addEventListener('keydown',e=>{if(e.target.closest('select,textarea,input,.full,dialog,#edit')||mode==='ocr'||!getSelection().isCollapsed||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+read();count();refresh('chat/system');const[,m,n]=location.hash.match(/^#(chat|search)-(\d+)$/)||[,'chat',1];if(n>=1&&n<=(m==='chat'?D.chats:S.questions).length)at[m]=n-1;start(OCR?'ocr':m);
 </script></body></html>
